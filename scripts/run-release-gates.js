@@ -26,6 +26,7 @@ const COMMANDS = [
   command('postgres-integration', 'npm run test:postgres', npm('run', 'test:postgres'), { databaseOnly: true }),
   command('r2-integration', 'npm run test:r2', npm('run', 'test:r2'), { r2Only: true }),
   command('full-test-suite', 'npm test', npm('test')),
+  command('my-deals', 'node --test test/v6956-my-deals.test.js', [process.execPath, ['--test', 'test/v6956-my-deals.test.js']]),
   command('v6954-buyer-evidence-proposal-alignment', 'npm run test:v6954', npm('run', 'test:v6954')),
   command('v6953-jpp-date-boundary', 'npm run test:v6953', npm('run', 'test:v6953')),
   command('v6952-jpp-date-only', 'npm run test:v6952', npm('run', 'test:v6952')),
@@ -62,7 +63,7 @@ const COMMANDS = [
 
 function parseOutput(output = '') {
   const sum = label => [...output.matchAll(new RegExp(`^(?:#|ℹ) ${label} (\\d+)$`, 'gm'))].reduce((n, match) => n + Number(match[1]), 0);
-  return { passed: sum('pass'), failed: sum('fail'), skipped: sum('skipped') };
+  return { passed: sum('pass'), failed: sum('fail'), cancelled: sum('cancelled'), skipped: sum('skipped') };
 }
 
 function npmVersion() {
@@ -105,11 +106,11 @@ function writePostgresResult(gates) {
   const suite = gates.find(gate => gate.name === 'postgres-integration');
   const identity = databaseIdentity();
   const available = identity.databaseUrlPresent;
-  const suites = ['test/routes.test.js', 'test/v653-postgres-integration.test.js', 'test/v663-postgres-authorization.test.js', 'test/v664-postgres-product-identity.test.js', 'test/v6930-postgres-value-application.test.js', 'test/v6934-postgres-customer-creation.test.js', 'test/v6935-postgres-ownership-transfer.test.js', 'test/v6936-postgres-admin-cleanup.test.js', 'test/v6937-postgres-roi-assumptions.test.js', 'test/v6941-postgres-solution-fit-stabilization.test.js', 'test/v6944-postgres-solution-fit-evidence.test.js', 'test/v6945-postgres-ps-turnover.test.js', 'test/v6947-postgres-corrective.test.js', 'test/v6948-postgres-executive-authority.test.js', 'test/v6950-postgres-production-integrity.test.js', 'test/v6953-postgres-jpp-date-boundary.test.js', 'test/v6954-postgres-buyer-evidence.test.js', 'test/v6955-postgres-buyer-evidence.test.js'];
+  const suites = require('../package.json').scripts['test:postgres'].match(/\btest\/\S+\.test\.js\b/g) || [];
   const notTested = available ? Number(suite?.notTested || 0) : suites.length;
   const result = { release, generatedAt: new Date().toISOString(), ...identity, node: process.version,
     migration: { executed: Boolean(available && migration?.executed), exitCode: available ? migration?.exitCode : null, result: available ? (migration?.exitCode === 0 ? 'PASS' : 'FAIL') : 'NOT TESTED' },
-    command: 'npm run test:postgres', suites, passed: available ? Number(suite?.passed || 0) : 0, failed: available ? Number(suite?.failed || 0) : 0, skipped: available ? Number(suite?.skipped || 0) : 0, notTested, durationMs: Number(suite?.durationMs || 0),
+    command: 'npm run test:postgres', suites, passed: available ? Number(suite?.passed || 0) : 0, failed: available ? Number(suite?.failed || 0) : 0, cancelled: available ? Number(suite?.cancelled || 0) : 0, skipped: available ? Number(suite?.skipped || 0) : 0, notTested, durationMs: Number(suite?.durationMs || 0),
     result: available && migration?.exitCode === 0 && suite?.exitCode === 0 && !suite.skipped && !notTested ? 'PASS' : available ? 'FAIL' : 'NOT TESTED' };
   fs.writeFileSync(path.join(root, `POSTGRES_INTEGRATION_RESULTS_v${release}.json`), JSON.stringify(result, null, 2) + '\n');
   return result;
@@ -158,7 +159,10 @@ function run() {
       try { outputResults = readOutputResults(); } catch (error) { exitCode = 1; process.stdout.write(`\n${error.message}\n`); }
     }
     process.stdout.write(`\n[${name}] ${resultLabel} (${Date.now() - started}ms)\n`);
-    if (exitCode !== 0 && exitCode !== null) process.stdout.write(output.slice(-12000));
+    if (exitCode !== 0 && exitCode !== null) {
+      const problems = output.split(/\r?\n/).filter(line=>/^\s*(?:not ok\b|error:|failureType:)/.test(line));
+      process.stdout.write(problems.slice(0,35).join('\n')+'\n'+output.slice(-12000));
+    }
     gates.push({ name, command: display, executedCommand: DIRECT_NODE && (display.startsWith('npm run ')||display==='npm test') ? `node scripts/run-node-package-script.js ${name==='full-test-suite'?'test':display.replace(/^npm run /,'')}` : name === 'production-dependencies' && LOCAL_PNPM ? 'pnpm install --prod --lockfile=false' : display, executed: true, exitCode, passed: counts.passed, failed: counts.failed + (exitCode !== 0 && exitCode !== null && counts.failed === 0 ? 1 : 0), skipped: counts.skipped, notTested, durationMs: Date.now() - started, result: resultLabel, ...(name === 'active-output-runtime-matrix' ? { outputResults } : {}) });
   }
   const postgres = writePostgresResult(gates);

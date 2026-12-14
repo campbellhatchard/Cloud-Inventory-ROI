@@ -32,7 +32,7 @@ test('SE-only access cannot create ROI customers or save ROI scenarios',()=>{
 });
 
 test('governed contract payback is used consistently',()=>{
-  const manager=read('src/routes/sales-manager.js'),scenarios=read('src/routes/scenarios.js'),app=read('public/app.js');
+  const manager=read('src/shared/deal-health.js'),scenarios=read('src/routes/scenarios.js'),app=read('public/app.js');
   assert.match(manager,/data\.contractPayback \?\? data\.paybackFromSigning \?\? data\.payback/);
   assert.match(scenarios,/data->>'totalContractRoi'/);
   assert.match(scenarios,/data->>'totalContractNpv'/);

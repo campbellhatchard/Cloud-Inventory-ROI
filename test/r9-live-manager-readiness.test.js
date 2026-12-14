@@ -39,7 +39,8 @@ test('live summary exposes explainable management fields and exact blockers',()=
 
 test('Sales Manager and switcher consume batched live readiness, never Stage History',()=>{
  const manager=read('src/routes/sales-manager.js'),auth=read('src/authorization.js'),service=read('src/shared/stage-readiness-service.js'),ui=read('public/sales-manager.js');
- assert.match(manager,/evaluateLiveStageReadinessBatch/);assert.doesNotMatch(manager,/FROM scenario_stage_history|historyByScenario|latestStage/);
+ const portfolio=read('src/shared/deal-portfolio-service.js'),health=read('src/shared/deal-health.js');
+ assert.match(manager,/loadDealPortfolio/);assert.match(portfolio,/loadStageReadinessContexts\(scenarios\)/);assert.match(health,/deriveStageReadiness\(context/);assert.doesNotMatch(manager+portfolio+health,/FROM scenario_stage_history|historyByScenario|latestStage/);
  const search=auth.slice(auth.indexOf('async function searchAuthorizedCustomers'),auth.indexOf('async function getTeamUsers'));
  assert.match(search,/evaluateLiveStageReadinessBatch/);assert.doesNotMatch(search,/FROM scenario_stage_history|JOIN LATERAL \(SELECT evidence_supported_stage/);
  assert.match(service,/Stage History is deliberately excluded/);assert.doesNotMatch(ui,/\/api\/stage-readiness\//);
@@ -56,7 +57,7 @@ test('management GET is read-only and closed opportunities leave active readines
  const route=read('src/routes/sales-manager.js'),ui=read('public/sales-manager.js');
  const get=route.slice(route.indexOf("router.get('/dashboard'"),route.indexOf("router.post('/actions'"));
  assert.doesNotMatch(get,/INSERT INTO scenario_stage_history|UPDATE scenario_stage_history|UPDATE scenario_stage_governance|UPDATE scenarios/);
- assert.match(ui,/filters\.state==='closed'.*stageGovernance\?\.outcome/s);assert.match(route,/if\(g\.outcome\)return\{level:'No Intervention Needed'/);
+ assert.match(ui,/filters\.state==='closed'.*stageGovernance\?\.outcome/s);assert.match(read('src/shared/deal-health.js'),/if \(!deal\.active\) return \{ level: 'No Intervention Needed'/);
 });
 
 test('Help distinguishes live readiness from immutable Stage History',()=>{

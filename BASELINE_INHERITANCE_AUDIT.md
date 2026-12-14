@@ -1,5 +1,9 @@
 # Cloud Inventory ROI v6.9.55 Baseline Inheritance Audit
 
+## v6.9.56 authoritative import
+
+Exact parent archive cloud-inventory-roi-v6.9.55-render-ready.zip. SHA-256 E5A7D5B09391AF43A739691CA29849EE70193D8A715F9FE499E0D2DAB06F9DD8. Archive listed and extracted in isolation. Imported Git state aea828fc33fdca9b8b93272d48a013ee28524375. Baseline package and lineage both declare 6.9.55. Model 28, Brand/Knowledge/Christie 1.0, migration 046 and inherited output paths remain the release authorities. v6.9.55 live evidence applies to that version only.
+
 ## Authoritative v6.9.55 package
 
 - Exact baseline: `cloud-inventory-roi-v6.9.54-render-ready.zip`

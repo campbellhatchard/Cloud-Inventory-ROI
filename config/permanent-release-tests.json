@@ -86,5 +86,7 @@
     ,{"invariant":"v6.9.55 every active Buyer Evidence requirement has one server-owned proof type, adaptive field projection, explicit blockers and governed navigation","path":"test/v6955-buyer-evidence-requirements.test.js"}
     ,{"invariant":"v6.9.55 qualifying Commercial scope customer evidence completes without a Proposal artifact while artifact-only state remains incomplete","path":"test/v6955-buyer-evidence-requirements.test.js"}
     ,{"invariant":"v6.9.55 real PostgreSQL adaptive Commercial evidence validates required fields, persists, reloads and remains independent of Proposal artifact state","path":"test/v6955-postgres-buyer-evidence.test.js"}
+    ,{"invariant":"v6.9.56 personal portfolio chronology, shared health facts, applicable gaps, currency totals and server-owned recommendations","path":"test/v6956-my-deals.test.js"}
+    ,{"invariant":"v6.9.56 real PostgreSQL personal portfolio access, same-deal manager parity and stable opportunity/source identity","path":"test/v6956-postgres-my-deals.test.js"}
   ]
 }

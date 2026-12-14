@@ -23,7 +23,7 @@ async function api(route, { method = 'GET', body, auth = token } = {}) {
 }
 
 function evidence(id) {
-  return { criterionId: id, status: 'Complete', quality: 'strong', confidence: 'High', evidence: `Customer confirmed ${id}`, stakeholder: 'Pat Buyer', evidenceDate: '2026-10-30', customerValidated: true, source: 'Customer meeting', amount: '$100,000', timing: 'Q1' };
+  return { criterionId: id, status: 'Complete', quality: 'strong', confidence: 'High', evidence: `Customer confirmed ${id}`, stakeholder: 'Pat Buyer', evidenceDate: require('../src/shared/evidence-freshness').todayDateOnly().text, customerValidated: true, source: 'Customer meeting', amount: '$100,000', timing: 'Q1' };
 }
 
 function solutionFitData() {

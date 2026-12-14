@@ -1,8 +1,8 @@
 {
-  "applicationVersion": "6.9.55",
-  "parentVersion": "6.9.54",
-  "parentArchive": "cloud-inventory-roi-v6.9.54-render-ready.zip",
-  "parentSha256": "C9A1665F16393E421E181727F04C6FAABBF6D35E4427F3CFF7716B1DC62B0915",
+  "applicationVersion": "6.9.56",
+  "parentVersion": "6.9.55",
+  "parentArchive": "cloud-inventory-roi-v6.9.55-render-ready.zip",
+  "parentSha256": "E5A7D5B09391AF43A739691CA29849EE70193D8A715F9FE499E0D2DAB06F9DD8",
   "parentCommit": null,
   "roiModelVersion": 28,
   "brandSystemVersion": "1.0",

@@ -51,7 +51,7 @@ async function fetchScenarios() {
     else renderList();
     if (typeof refreshCalcScenarioPicker === 'function') refreshCalcScenarioPicker();
     window.maybeShowOnboarding?.();
-    if(!window._activeCustomerRestoreAttempted&&!window._calcScenarioId)window.restoreLastCustomerContext?.();
+    if(location.hash!=='#my-deals'&&!window._activeCustomerRestoreAttempted&&!window._calcScenarioId)window.restoreLastCustomerContext?.();
   } catch(e) {
     console.error('fetchScenarios error:', e.message);
   } finally {
@@ -121,7 +121,7 @@ function persistSaved(arr)   { savedScenarios = arr; updateSavedBadge(); }
 /* ════════════════════════════════════════
    Navigation
    ════════════════════════════════════════ */
-const ALL_TABS = ['calc','disc','comp','exec','proposal','coach','readiness','saved','compare','sensitivity','analytics','manager','map','stake','solfit','admincustomers','admin','help','impact','profile'];
+const ALL_TABS = ['calc','disc','comp','exec','proposal','coach','readiness','saved','compare','sensitivity','analytics','manager','mydeals','map','stake','solfit','admincustomers','admin','help','impact','profile'];
 
 function switchTab(name) {
   ALL_TABS.forEach(n => {
@@ -138,6 +138,13 @@ function switchTab(name) {
   if (name === 'sensitivity') renderSensitivity();
   if (name === 'analytics')   renderAnalytics();
   if (name === 'manager' && typeof initSalesManagerDashboard === 'function') initSalesManagerDashboard();
+  if (name === 'mydeals') {
+    if(location.hash!=='#my-deals')history.replaceState(history.state,'','#my-deals');
+    window.CIMyDeals?.open();
+  } else {
+    if(location.hash==='#my-deals')history.replaceState(history.state,'',location.pathname+location.search);
+    window.CIMyDeals?.leave();
+  }
   if (name === 'admin')       adminUnlocked && renderAdminEditor();
   if (name === 'coach')       renderDealCoach();
   if (name === 'readiness' && typeof renderBuyerReadiness === 'function') renderBuyerReadiness();
@@ -997,10 +1004,10 @@ async function _doSave(v, dataBlob, baseId, note) {
 async function loadScenario(id, options = {}) {
   try {
     window._workspaceLoading = true;
-    window._appliedValueDrafts = {};
+    if (!options.discardWorkingChanges) window._appliedValueDrafts = {};
     /* Finish any pending narrative write against the scenario being left
        before changing the active scenario id. */
-    if (window._calcScenarioId && typeof persistThreeWhys === 'function') {
+    if (!options.discardWorkingChanges && window._calcScenarioId && typeof persistThreeWhys === 'function') {
       await persistThreeWhys();
     }
     const workspaceToken = options.workspaceToken || window.CIWorkspaceContext?.begin({
@@ -1031,6 +1038,7 @@ async function loadScenario(id, options = {}) {
     await fetchScenarios();
     if (!workspaceCurrent()) return false;
     if (!inputs) { window._workspaceLoading=false; showToast('Scenario data not found.'); return false; }
+    if (options.discardWorkingChanges) window.clearAllWorkingDirty?.();
     /* Establish scenario identity and its customer-level feature flags before
        loadFromObject recalculates ROI. Previously the prior customer's flag
        could be used for that first calculation; a later product selection then

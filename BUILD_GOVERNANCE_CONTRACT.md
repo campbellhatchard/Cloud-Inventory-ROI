@@ -671,3 +671,7 @@ Buyer Evidence is saved one criterion at a time through the authorized server ro
 ## COMMERCIAL BUYER EVIDENCE INVARIANT
 
 “Commercial scope agreed” is satisfied by current, strong, customer-confirmed, criterion-specific evidence containing the governed commercial term. A Proposal artifact is neither required nor sufficient. The Proposal remains the contextual source surface, but completion belongs to the `commercial` evidence record and its normal strength, stakeholder, source, date, freshness, and customer-confirmation rules.
+
+## DEAL PORTFOLIO AUTHORITY INVARIANT
+
+Sales Manager and My Deals use the same server-owned Deal Health projection. Authorization precedes deduplication and aggregation. The current saved scenario represents each stable opportunity base ID. Joint Project Plans follow their stable opportunity across versions. A legacy association that cannot be resolved uniquely must be shown as unresolved. Customer-owned sources retain their account scope.

@@ -64,8 +64,11 @@ test('server and browser consume the same opportunity authority before manager a
   const client=read('public/sales-manager.js');
   const html=read('public/index.html');
   assert.match(shared,/public\/sales-manager-opportunity-authority/);
-  assert.ok(route.indexOf('dedupeCurrentScenarioRows(scenarios.rows)')<route.indexOf('evaluateLiveStageReadinessBatch(currentScenarios)'));
-  assert.ok(route.indexOf('dedupeCurrentScenarioRows(scenarios.rows)')<route.indexOf('const deals = currentScenarios.map'));
+  const service=read('src/shared/deal-portfolio-service.js');
+  assert.match(route,/loadDealPortfolio/);
+  const dedupe=service.indexOf('const scenarios = dedupeCurrentScenarioRows(result.rows)');
+  assert.ok(dedupe>=0&&dedupe<service.indexOf('loadStageReadinessContexts(scenarios)'));
+  assert.ok(dedupe<service.indexOf('const deals = scenarios.map'));
   assert.match(client,/summarizeOpportunityValues\(xs\)/);
   assert.match(client,/const canonicalDeals=opportunityAuthority\.dedupeCurrentScenarioRows\(next\.deals\)/);
   assert.match(client,/model=\{\.\.\.next,deals:canonicalDeals\}/);

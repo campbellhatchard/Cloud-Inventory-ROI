@@ -30,7 +30,7 @@ function evidence(id, overrides = {}) {
     confidence: 'High',
     evidence: `Customer confirmed ${id}`,
     stakeholder: 'Pat Buyer',
-    evidenceDate: '2026-10-30',
+    evidenceDate: require('../src/shared/evidence-freshness').todayDateOnly().text,
     customerValidated: true,
     source: 'Customer meeting',
     amount: '$100,000',

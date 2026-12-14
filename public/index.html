@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="customer-switcher.css"/>
 <link rel="stylesheet" href="customer-setup-alerts.css"/>
 <link rel="stylesheet" href="brand-tokens.css"/>
+<link rel="stylesheet" href="my-deals.css"/>
 <!-- Auth helper must load before app scripts -->
 <script src="src/client/api.js"></script>
 <script>
@@ -124,9 +125,10 @@
   <button class="nav-item" onclick="switchTab('compare')" id="nav-compare"><span class="nav-icon">▥</span>Compare</button>
 
   <div class="sidebar-section-label">Portfolio</div>
+  <button class="nav-item" onclick="switchTab('mydeals')" id="nav-mydeals" style="display:none;"><span class="nav-icon">▤</span>My Deals</button>
   <button class="nav-item" onclick="switchTab('saved')" id="nav-saved"><span class="nav-icon">▣</span>Saved Scenarios<span class="nav-badge" id="savedCount">0</span></button>
-  <button class="nav-item" onclick="switchTab('manager')" id="nav-manager" style="display:none;"><span class="nav-icon">▥</span>Sales Manager</button>
   <button class="nav-item" onclick="switchTab('analytics')" id="nav-analytics"><span class="nav-icon">▥</span>Analytics</button>
+  <button class="nav-item" onclick="switchTab('manager')" id="nav-manager" style="display:none;"><span class="nav-icon">▥</span>Sales Manager</button>
 
   <div class="sidebar-section-label">Administration / Support</div>
   <button class="nav-item" onclick="switchTab('admincustomers')" id="nav-admincustomers" style="display:none;"><span class="nav-icon">○</span>Customers</button>
@@ -1015,6 +1017,9 @@
 </div>
 
 <!-- ═══ SALES MANAGER ═══ -->
+<section id="tab-mydeals" class="pane" aria-label="My Deals">
+  <div id="myDealsDashboard"></div>
+</section>
 <div id="tab-manager" class="pane">
   <div id="salesManagerDashboard"><div class="empty-state"><p>Loading sales management workspace…</p></div></div>
 </div>
@@ -1563,7 +1568,7 @@
 <script src="companies.js"></script>
 <script src="customer-gate.js"></script>
 <script src="ux-enhancements.js"></script>
-<script>const APP_VERSION="6.9.55";</script>
+<script>const APP_VERSION="6.9.56";</script>
 <script src="version-history.js"></script>
 <script src="calc-wizard.js"></script>
 <script src="ai-session.js"></script>
@@ -1598,6 +1603,7 @@
 <script src="comp-research.js"></script>
 <script src="sales-manager-opportunity-authority.js"></script>
 <script src="sales-manager.js"></script>
+<script src="my-deals.js"></script>
 <script>
 function clientHasRole(user,key,label) { return !!user && (user.role===key || (user.roleKeys||[]).includes(key) || (user.roles||[]).includes(label||key)); }
 /* ── Auth guard — runs before any app code ──
@@ -1618,6 +1624,8 @@ window._authReady = (async function() {
       const canManage = isAdmin || (Array.isArray(u.roleKeys) && u.roleKeys.includes('sales_manager')) || (Array.isArray(u.roles) && (u.roles.includes('Sales Leader') || u.roles.includes('Sales Manager')));
       const navM = document.getElementById('nav-manager');
       if (navM) navM.style.display = canManage ? 'flex' : 'none';
+      const navDeals = document.getElementById('nav-mydeals');
+      if (navDeals) navDeals.style.display = clientHasRole(u,'rep','Account Executive') ? 'flex' : 'none';
     } catch(e) {}
     return r;
   }
@@ -3121,7 +3129,14 @@ function calcCompanyCheck(input) {
 if (typeof populateIndustryFilter === 'function') populateIndustryFilter();
 /* Preload the unified company registry (v2.3) */
 (async () => { if (window._authReady) await window._authReady; if (typeof loadCompanies === 'function') await loadCompanies(); })();
-(async () => { if (window._authReady) await window._authReady; if (typeof initCalcTab === 'function') initCalcTab(); })();
+(async () => {
+  if (window._authReady) await window._authReady;
+  if (location.hash==='#my-deals' && document.getElementById('nav-mydeals')?.style.display==='flex') {
+    window.CIMyDeals?.restore();
+    return;
+  }
+  if (typeof initCalcTab === 'function') initCalcTab();
+})();
 (async () => { if (window._authReady) await window._authReady; if (typeof initUxEnhancements === 'function') initUxEnhancements(); })();
 (async () => { if (window._authReady) await window._authReady; if (typeof initCalcWizard === 'function') initCalcWizard(); })();
 (async () => { if (window._authReady) await window._authReady; if (typeof bindInputFormat === 'function') bindInputFormat(); })();

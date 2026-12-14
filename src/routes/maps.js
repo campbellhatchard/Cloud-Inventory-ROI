@@ -72,6 +72,18 @@ router.get('/', async (req, res) => {
   try {
     const canViewTeam = hasPermission(req.user,'view_team_customers') || hasPermission(req.user,'view_all_customers');
     const showAll = canViewTeam && req.query.all === 'true';
+    if (typeof req.query.planId === 'string') {
+      res.set('Cache-Control','private, no-store');
+      const { rows } = await query(`SELECT m.* FROM mutual_action_plans m WHERE m.id::text=$1 AND ($3 OR m.owner_id=$2 OR ($4 AND EXISTS(
+        SELECT 1 FROM sales_team_memberships me
+        JOIN sales_team_memberships own ON own.team_id=me.team_id AND own.user_id=m.owner_id
+        JOIN sales_teams team ON team.id=me.team_id AND team.status='active'
+        WHERE me.user_id=$2 AND me.is_active AND own.is_active
+        AND me.effective_start<=CURRENT_DATE AND COALESCE(me.effective_end,CURRENT_DATE)>=CURRENT_DATE
+        AND own.effective_start<=CURRENT_DATE AND COALESCE(own.effective_end,CURRENT_DATE)>=CURRENT_DATE
+      )))`,[req.query.planId,req.user.id,hasPermission(req.user,'view_all_customers'),showAll]);
+      return res.json(rows.map(plan=>presentPlan(plan,req.user)));
+    }
     let sql, params;
     if (showAll) {
       sql = `SELECT m.id, m.owner_id, m.company, m.title, m.target_close_date, m.token, m.is_active,

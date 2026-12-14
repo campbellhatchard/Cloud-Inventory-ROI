@@ -242,6 +242,7 @@ app.use('/api/sales-teams', require('./src/routes/sales-teams'));
 app.use('/api/customer-switcher', require('./src/routes/customer-switcher'));
 app.use('/api/customers', require('./src/routes/customers'));
 app.use('/api/sales-manager', require('./src/routes/sales-manager'));
+app.use('/api/my-deals', require('./src/routes/my-deals'));
 app.use('/api/stage-readiness', require('./src/routes/stage-readiness'));
 app.use('/api/competitive-intelligence', require('./src/routes/competitive-intelligence'));
 app.use('/api', require('./src/routes/analytics'));  // analytics + custom benchmarks

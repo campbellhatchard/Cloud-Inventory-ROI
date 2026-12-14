@@ -97,25 +97,25 @@ test('customer revenue and current OTIF baseline support gap-mode OTIF value',()
 test('Level 3 requires complete structured customer validation',()=>{
   const scenarioData=base({fieldStates:prospectStates});
   assert.equal(evaluateRoiMaturity({scenarioData,evidence:{roi_value_case_validation:{customerValidated:true}}}).level,2);
-  const result=evaluateRoiMaturity({scenarioData,evidence:{roi_value_case_validation:validation},stakeholders});
+  const result=evaluateRoiMaturity({scenarioData,evidence:{roi_value_case_validation:validation},stakeholders,now:'2026-08-30'});
   assert.equal(result.level,3);
   assert.equal(result.customerValidation.complete,true);
 });
 
 test('credible legacy ROI validation remains recognized',()=>{
-  const result=evaluateRoiMaturity({scenarioData:base({fieldStates:prospectStates}),evidence:{business_case:{...validation,criterionId:'business_case',stakeholderId:null}}});
+  const result=evaluateRoiMaturity({scenarioData:base({fieldStates:prospectStates}),evidence:{business_case:{...validation,criterionId:'business_case',stakeholderId:null}},now:'2026-08-30'});
   assert.equal(result.level,3);
   assert.equal(result.customerValidation.legacy,true);
 });
 
 test('engaged Economic Buyer alone does not award Level 4',()=>{
-  const result=evaluateRoiMaturity({scenarioData:base({fieldStates:prospectStates}),evidence:{roi_value_case_validation:validation},stakeholders});
+  const result=evaluateRoiMaturity({scenarioData:base({fieldStates:prospectStates}),evidence:{roi_value_case_validation:validation},stakeholders,now:'2026-08-30'});
   assert.equal(result.level,3);
   assert.equal(result.executiveApproval.complete,false);
 });
 
 test('Level 4 requires explicit approval from the mapped Economic Buyer',()=>{
-  const result=evaluateRoiMaturity({scenarioData:base({fieldStates:prospectStates}),evidence:{roi_value_case_validation:validation,roi_executive_approval:executive},stakeholders});
+  const result=evaluateRoiMaturity({scenarioData:base({fieldStates:prospectStates}),evidence:{roi_value_case_validation:validation,roi_executive_approval:executive},stakeholders,now:'2026-08-30'});
   assert.equal(result.level,4);
   assert.equal(result.label,'Executive Approved');
   assert.equal(result.executiveApproval.stakeholder.role,'economic_buyer');
@@ -123,7 +123,7 @@ test('Level 4 requires explicit approval from the mapped Economic Buyer',()=>{
 
 test('approval from a non-economic-buyer remains Level 3 with a clear reason',()=>{
   const approval={...executive,stakeholder:'Taylor Lee',stakeholderId:'inf-1'};
-  const result=evaluateRoiMaturity({scenarioData:base({fieldStates:prospectStates}),evidence:{roi_value_case_validation:validation,roi_executive_approval:approval},stakeholders});
+  const result=evaluateRoiMaturity({scenarioData:base({fieldStates:prospectStates}),evidence:{roi_value_case_validation:validation,roi_executive_approval:approval},stakeholders,now:'2026-08-30'});
   assert.equal(result.level,3);
   assert.match(result.executiveApproval.reason,/Economic Buyer/);
 });

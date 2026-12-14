@@ -2,7 +2,7 @@
 const { query } = require('./db');
 
 const ROLE_PERMISSIONS = Object.freeze({
-  rep: ['view_own_customers','edit_own_customers','view_own_customer_solution_fit'],
+  rep: ['view_own_customers','edit_own_customers','view_own_customer_solution_fit','view_personal_deals'],
   se: ['view_team_customers','view_team_solution_fits','edit_team_solution_fits','create_solution_fit','solution_fit_cross_account'],
   sales_manager: ['view_team_customers','view_team_solution_fits','view_sales_team','view_team_dashboard','approve_stage_override'],
   value_engineering: ['view_team_customers','view_team_solution_fits'],

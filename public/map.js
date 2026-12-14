@@ -89,13 +89,17 @@ async function initMapTab() {
   await loadMaps();
 }
 
+let mapListGeneration=0;
 async function loadMaps() {
+  const generation=++mapListGeneration;
   try {
     /* Both admins and reps fetch all=true — reps see all plans but can only
        edit/delete their own. The list is filtered client-side by ownership. */
     const resp = await apiFetch('/api/maps?all=true');
     if (!resp || !resp.ok) return;
-    _maps = await resp.json();
+    const savedPlans=await resp.json();
+    if(generation!==mapListGeneration)return;
+    _maps=savedPlans;
     /* Reset filters on fresh load */
     _mapRepFilter = '';
     _mapStatusFilter = '';
@@ -293,6 +297,20 @@ async function openMap(id) {
   _mapDirty = false;
   renderMapEditor();
 }
+
+window.openPortfolioPlan = async function (planId,scenarioId) {
+  if (_mapDirty) { showToast('Save the open Joint Project Plan before opening a different plan.'); return; }
+  ++mapListGeneration;
+  const response = await apiFetch('/api/maps?all=true&planId='+encodeURIComponent(planId));
+  const rows = response?.ok ? await response.json() : [];
+  if (String(window._calcScenarioId)!==String(scenarioId) || !document.getElementById('tab-map')?.classList.contains('active')) return;
+  const plan = rows.find(row=>row.id===planId);
+  if (!plan) { showToast('The linked Joint Project Plan is unavailable.'); return; }
+  const index = _maps.findIndex(row=>row.id===plan.id);
+  if (index<0) _maps.push(plan); else _maps[index]=plan;
+  await openMap(plan.id);
+};
+window.hasUnsavedJointPlan = () => _mapDirty;
 
 async function deleteMap(id) {
   const m = _maps.find(x => x.id === id);

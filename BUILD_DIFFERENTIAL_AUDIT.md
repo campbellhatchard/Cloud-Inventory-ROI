@@ -1,4 +1,8 @@
-# Cloud Inventory ROI v6.9.55 Differential Audit
+# Cloud Inventory ROI v6.9.56 Differential Audit
+
+## v6.9.56 differential
+
+Added My Deals, a shared portfolio and health service, tests, Help and version evidence. Sales Manager retains its dashboard and internal actions. Aligned JPP/stakeholder source association in Stage Readiness and Executive to exclude sibling-opportunity data. Exact JPP retrieval preserves owner and team rights. Existing assertions follow the shared implementation and real authenticated HTTP tests prove role and same-deal parity. Fixed dates in two Buyer Evidence fixtures are now relative to execution. No schema, ROI formula, Buyer Evidence qualification, or output-generation rules changed. The earlier PS Turnover Package Render failure remains open. Sales Engineers retain independent cross-account Solution Fit authority only.
 
 ## v6.9.55 corrective differential
 

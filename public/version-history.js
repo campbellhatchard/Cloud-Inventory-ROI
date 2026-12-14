@@ -7,6 +7,12 @@
 
 const VERSION_HISTORY = [
   {
+    version: '6.9.56', date: '2026-12-14', tag: 'my-deals',
+    title: 'My Deals',
+    summary: 'Sales Reps can review their active opportunities, blockers, closing outlook and commitments in one portfolio workspace.',
+    highlights: ['Shared Deal Health Service for Sales Manager and My Deals', 'Direct links to the saved opportunity and the workspace that owns each blocker']
+  },
+  {
     version: '6.9.55', date: '2026-10-30', tag: 'buyer-evidence-requirement-transparency',
     title: 'Buyer Evidence requirement transparency',
     summary: 'Makes every Buyer Evidence requirement explain its proof type, exact blockers, source, and next action while removing the unrelated Proposal gate from Commercial scope.',

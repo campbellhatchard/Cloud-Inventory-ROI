@@ -28,7 +28,7 @@ test('Role One-Pager money helper preserves null, zero, numeric and native curre
 
 test('canonical Executive loader consumes immutable submitted Discovery evidence with provenance',async()=>{
  const calls=[],scenario={id:'s1',base_id:'b1',owner_id:'u1',customer_id:null,company:'Acme',data:{proposalDraft:{title:'P'}}};
- const query=async(sql)=>{calls.push(sql);if(sql.includes('FROM scenarios s JOIN users'))return{rows:[scenario]};if(sql.includes('discovery_submissions s JOIN discovery_submission_answers'))return{rows:[{question_id:'ve5',answer:'Confirmed problem',submission_id:'sub1',submission_number:2,submitted_at:'2026-09-01',source_scenario_id:'s0',source_scenario_version:1,is_latest:true}]};return{rows:[]};};
+ const query=async(sql)=>{calls.push(sql);if(sql.includes('FROM scenarios s JOIN users'))return{rows:[scenario]};if(sql.includes('JOIN discovery_submission_answers'))return{rows:[{base_id:'b1',question_id:'ve5',answer:'Confirmed problem',submission_id:'sub1',submission_number:2,submitted_at:'2026-09-01',source_scenario_id:'s0',source_scenario_version:1,is_latest:true}]};return{rows:[]};};
  const load=createExecutiveSourceLoader({query,scenarioAccess:async()=>({exists:true,allowed:true})}),source=await load({id:'u'},'s1');
  assert.equal(source.discovery[0].submission_id,'sub1');assert.equal(source.discovery[0].submission_number,2);assert.ok(calls.some(x=>x.includes('discovery_submission_answers')));assert.equal(calls.some(x=>x.includes('discovery_answers a')),false);
 });

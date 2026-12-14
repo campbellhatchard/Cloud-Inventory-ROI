@@ -4,7 +4,35 @@ let model=null,evidenceDrawerDirty=false,currentEvidenceCriterion=null;const $=i
 const localDate=()=>{const d=new Date(),offset=d.getTimezoneOffset();return new Date(d.getTime()-offset*60000).toISOString().slice(0,10);};
 const stageShort={2:'Economic Consequences',3:'Funding',4:'Decision Criteria',5:'Evaluation',6:'Vendor Selection',7:'Closed'};
 const qualityLabel=c=>c.complete?'Complete':c.status==='Evidence Captured'?'Needs validation':c.status||'Missing';
-async function load(){const root=$('buyerReadinessWrap');if(!root)return;if(!window._calcScenarioId){root.innerHTML='<div class="empty-state"><p>Save or select a customer scenario to review buyer evidence.</p></div>';return;}root.innerHTML='<div class="empty-state"><p>Evaluating saved buyer evidence…</p></div>';const r=await apiFetch('/api/stage-readiness/'+encodeURIComponent(window._calcScenarioId));if(!r||!r.ok){root.innerHTML='<div class="empty-state"><p>Stage readiness could not be loaded.</p></div>';return;}model=await r.json();render();}
+let readinessRequest=0,portfolioCriterion;
+async function load(){
+ const root=$('buyerReadinessWrap'),id=window._calcScenarioId,generation=++readinessRequest;
+ if(!root)return;
+ if(!id){model=null;root.innerHTML='<div class="empty-state"><p>Save or select a customer scenario to review buyer evidence.</p></div>';return;}
+ root.innerHTML='<div class="empty-state"><p>Evaluating saved buyer evidence…</p></div>';
+ const current=()=>generation===readinessRequest&&String(window._calcScenarioId)===String(id);
+ try {
+  const r=await apiFetch('/api/stage-readiness/'+encodeURIComponent(id));
+  if(!r?.ok)throw new Error('Readiness unavailable');
+  const next=await r.json();
+  if(!current()||String(next.scenarioId)!==String(id))return;
+  model=next;
+  render();
+  if(portfolioCriterion?.scenarioId===String(id)&&$('tab-readiness')?.classList.contains('active')){
+   const target=portfolioCriterion.criterionId;
+   portfolioCriterion=null;
+   renderEvidenceDrawer(target);
+  }
+ } catch (_) {
+  if(current()){model=null;portfolioCriterion=null;root.innerHTML='<div class="empty-state"><p>Stage readiness could not be loaded.</p></div>';}
+ }
+}
+window.openPortfolioEvidence=(criterionId,scenarioId)=>{
+ if(String(window._calcScenarioId)!==String(scenarioId))return;
+ if(String(model?.scenarioId)===String(scenarioId)&&$('tab-readiness')?.classList.contains('active')){
+  renderEvidenceDrawer(criterionId);
+ }else portfolioCriterion={criterionId,scenarioId:String(scenarioId)};
+};
 function renderClosed(root){const d=model.outcomeDetails||{},won=model.outcome==='won',vc=d.finalValueCase||{},date=d.closeDate||String(d.closedAt||'').slice(0,10),previous=d.stageReadinessSnapshot?.previousStage||model.stageAtLoss||6;root.innerHTML=`<header class="br-head"><div><div class="coach-overline">Customer opportunity workspace</div><h1>${won?'Closed Won':'Closed Lost'}</h1><p>This opportunity is closed in the ROI application. Historical ROI, evidence, stakeholders, Solution Fit, proposal, and plan records remain available.</p></div><div class="br-status ready"><strong>Stage 7</strong><span>Terminal outcome</span></div></header><nav class="br-stages" aria-label="BuyCycle stages">${[2,3,4,5,6,7].map(n=>`<div class="${n===7?'current':'past'}"><b>${n}</b><span>${stageShort[n]}</span></div>`).join('<i>→</i>')}</nav><section class="br-closed ${won?'won':'lost'}"><div class="br-closed-title"><span>${won?'Purchase decision completed':'Buying process ended'}</span><h2>${won?'Closed Won':'Closed Lost'}</h2><p>Closed: ${esc(date||'Date unavailable')} · Previous Stage: ${previous} — ${esc(stageShort[previous]||'BuyCycle')}</p></div>${won?`<div class="br-closed-grid"><div><span>Annual Customer Benefit</span><strong>${roiMoney(vc.annualBenefit)}</strong></div><div><span>Modeled Customer Investment</span><strong>${roiMoney(vc.totalContractInvestment)}</strong></div><div><span>Contract ROI</span><strong>${Number.isFinite(vc.totalContractRoi)?Math.round(vc.totalContractRoi)+'%':'—'}</strong></div><div><span>ROI maturity</span><strong>Level ${vc.roiMaturity??model.roiMaturity}</strong></div></div><div class="br-found"><strong>Final value case saved</strong><span>The server preserved the authoritative value, evidence, stakeholder, and governance snapshots.</span></div>`:`<div class="br-closed-grid"><div><span>Stage at Loss</span><strong>Stage ${model.stageAtLoss||previous}</strong></div><div><span>Primary reason</span><strong>${esc(d.primaryLossReasonLabel||d.primaryLossReason||'Not recorded')}</strong></div>${d.competitor?`<div><span>Winning competitor</span><strong>${esc(d.competitor)}</strong></div>`:''}</div><div class="br-found"><strong>Customer Feedback / Why We Lost</strong><span>${esc(d.customerFeedback||'No feedback recorded.')}</span></div>${d.lessonsLearned?`<div class="br-source"><strong>Lessons Learned</strong><span>${esc(d.lessonsLearned)}</span></div>`:''}`}<p class="br-crm-note">Opportunity closed in the ROI application. Update CRM separately if required.</p></section>`;}
 function render(){const root=$('buyerReadinessWrap');if(model.currentStageNumber===7&&model.outcome){renderClosed(root);return;}const c=model.currentStage,missing=c.criteria.filter(x=>x.required&&!x.complete),gateBlocks=[model.maturityBlockingReason,model.commitmentBlockingReason].filter(Boolean).length,next=missing[0];root.innerHTML=`<header class="br-head"><div><div class="coach-overline">Customer opportunity workspace</div><h1>Buyer Evidence &amp; Stage Readiness</h1><p>The rep works the opportunity once. Saved ROI, stakeholders, Solution Fit, competitive research, proposal, and Joint Project Plan evidence is reused here.</p></div><div class="br-status ${model.readyToAdvance?'ready':'blocked'}"><small>Evidence criteria complete</small><strong>${model.readiness}%</strong><span>${gateBlocks?`Stage gates: ${gateBlocks} incomplete`:'Mandatory stage gates complete'}</span></div></header>
 ${model.setupNeeded?'<div class="br-legacy"><strong>Stage Readiness Setup Needed</strong><span>This record predates the evidence workspace. Existing data is preserved; unsupported evidence remains Needs Review.</span></div>':''}

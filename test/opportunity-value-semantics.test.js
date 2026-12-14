@@ -7,7 +7,7 @@ const {parseOpportunityValue,buildOpportunityProfile,snapshotOpportunityValue}=r
 const root=path.join(__dirname,'..'),read=f=>fs.readFileSync(path.join(root,f),'utf8');
 const scenarios=read('src/routes/scenarios.js'),authorization=read('src/authorization.js');
 const switcherRoute=read('src/routes/customer-switcher.js'),switcherUi=read('public/customer-switcher.js');
-const managerRoute=read('src/routes/sales-manager.js'),managerUi=read('public/sales-manager.js'),managerAuthority=read('public/sales-manager-opportunity-authority.js');
+const dealHealth=read('src/shared/deal-health.js'),managerUi=read('public/sales-manager.js'),managerAuthority=read('public/sales-manager-opportunity-authority.js');
 const closeRoute=read('src/routes/stage-readiness.js'),calculator=read('public/app.js');
 
 test('Opportunity Value validation accepts null and zero but rejects malformed, negative, and non-finite values',()=>{
@@ -49,8 +49,8 @@ test('Customer Switcher uses explicit Opportunity Value and never Annual Custome
 });
 
 test('Sales Manager separates commercial and ROI financial fields',()=>{
-  assert.match(managerRoute,/commercial:\{opportunityValue:/);
-  for(const field of ['annualBenefit','totalContractBenefit','totalContractInvestment','contractNetBenefit','contractRoi','contractNpv','contractMonths'])assert.match(managerRoute,new RegExp(field));
+  assert.match(dealHealth,/commercial: commercialValue\(gov\.opportunity_profile/);
+  for(const field of ['annualBenefit','totalContractBenefit','totalContractInvestment','contractNetBenefit','contractRoi','contractNpv','contractMonths'])assert.match(dealHealth,new RegExp(field));
   assert.match(managerUi,/Opportunity Value/);assert.match(managerUi,/Modeled Customer Investment/);assert.match(managerUi,/Annual Customer Benefit/);assert.match(managerUi,/Total Contract Benefit/);assert.match(managerUi,/Net Economic Benefit/);
   assert.doesNotMatch(managerUi,/d\.roi\.investment/);
 });
@@ -64,7 +64,8 @@ test('portfolio aggregation is currency aware and reports missing values',()=>{
 });
 
 test('opportunity value is not a deal-health, readiness, commitment, or ROI-maturity signal',()=>{
-  const healthBlock=managerRoute.slice(managerRoute.indexOf('function dealHealth'),managerRoute.indexOf('function priority'));
+  const healthBlock=dealHealth.slice(dealHealth.indexOf('function executionRisks'),dealHealth.indexOf('function projectDeal'));
+  assert.match(healthBlock,/function executionRisks/);
   assert.doesNotMatch(healthBlock,/opportunityValue|opportunity_profile/);
   for(const file of ['src/shared/roi-maturity.js','src/shared/buyer-commitment.js','src/shared/criterion-evidence.js'])assert.doesNotMatch(read(file),/estimatedOpportunityValue/);
 });
