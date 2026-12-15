@@ -119,9 +119,20 @@ function commercialValue(profile, fallbackCurrency) {
   }
 }
 
-function executiveHealth(source) {
+function executiveHealth(source, coaching) {
   const model = buildExecutiveOutputModel(source);
   const { status, label, blockers, warnings } = model.readiness;
+  if (coaching) {
+    const { currency, economics, threeWhys, currentState } = model.story;
+    coaching.storyRevision = model.revision.storyRevision;
+    coaching.value = {
+      currency, maturity: economics.maturity.label,
+      annualBenefit: economics.maturity.level >= 3 && economics.annualBenefit > 0 ? economics.annualBenefit : null,
+      assumptions: economics.activeDrivers.filter(driver => !driver.customerSupported).slice(0, 3).map(driver => driver.label),
+      threeWhys: Object.fromEntries(Object.entries(threeWhys).map(([key, why]) => [key, why.status])),
+      fieldFootprint: currentState.facts.some(fact=>fact.id==='fi1' && Number(String(fact.text).replace(/,/g,''))>0)
+    };
+  }
   return {
     status, label,
     blockers: blockers.map(({ id, title }) => ({ id, title })),
@@ -176,16 +187,23 @@ function priority(deal) {
   return { level, reasons: deal.health.reasons };
 }
 
-function projectDeal(context, { now = new Date(), today = portfolioDate(now), executiveSource, actions = [] } = {}) {
+function projectDeal(context, { now = new Date(), today = portfolioDate(now), executiveSource, actions = [], includeCoaching = false } = {}) {
   const { sc, gov, plan, people, handoff, associations = {} } = context;
   const data = sc.data || {};
   const live = deriveStageReadiness(context, { now });
   const governance = liveReadinessSummary(live);
   const stage = governance.currentStage;
   const closeDate = normalizeDateOnly(plan?.target_close_date);
+  const coaching = includeCoaching ? {
+    roles: Object.fromEntries(['economic_buyer','champion','technical_buyer','influencer','blocker','end_user'].map(role => {
+      const records = people.filter(person => person.role === role);
+      return [role, records.some(person => person.engaged) ? 'Engaged' : records.length ? 'Mapped, engagement not established' :
+        associations.stakeholderAssociation === 'unresolved' ? 'Unknown' : 'Missing'];
+    }))
+  } : null;
   let executive = null;
   if (executiveSource) {
-    try { executive = executiveHealth(executiveSource); }
+    try { executive = executiveHealth(executiveSource, coaching); }
     catch (_) { /* One unverifiable story does not hide other saved facts. */ }
   }
   const deal = {
@@ -228,6 +246,12 @@ function projectDeal(context, { now = new Date(), today = portfolioDate(now), ex
   };
   deal.managementPriority = priority(deal);
   deal.missing = deal.risks.filter(r => ['plan', 'stake', 'fit', 'close', 'stage'].includes(r.kind)).map(r => r.label);
+  if (coaching) {
+    coaching.openCommitments = deal.plan.commitments.slice(0,24);
+    coaching.scenarioUpdatedAt = sc.updated_at;
+    coaching.evidenceUpdatedAt = gov.updated_at;
+    deal.coaching = coaching;
+  }
   return deal;
 }
 
@@ -274,7 +298,8 @@ function personalDeal(d) {
     buyingStage:d.buyingStage,closeDate:d.closeDate,closeWindow:d.closeWindow,commercial:d.commercial,
     roi:{nextRequirement:d.roi.nextRequirement},plan,planId:d.planRecord?.id||null,solutionFit:d.solutionFit,
     stakeholders:d.stakeholders,stageGovernance,executive:d.executive,evidence:d.evidence,risks:d.risks,
-    health:d.health,managementPriority:d.managementPriority
+    health:d.health,managementPriority:d.managementPriority,
+    ...(d.coaching ? {coaching:d.coaching} : {})
   };
 }
 

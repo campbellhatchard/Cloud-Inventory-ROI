@@ -1,0 +1,1 @@
+Installed Chrome passed exact JPP navigation, filters, stale and Hybrid, reload, authorization-separated contexts, responsive widths and error recovery.

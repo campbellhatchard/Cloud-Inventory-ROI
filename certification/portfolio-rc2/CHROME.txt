@@ -1,0 +1,2 @@
+COACH_CONTRAST {"--ci-text":14.82,"--ci-text-muted":5.44,"--ci-focus":4.09,"--ci-muted":4.38}
+Installed Chrome: analysis, plan, copy, chat, follow-up, source, stale recovery, keyboard and five widths passed.

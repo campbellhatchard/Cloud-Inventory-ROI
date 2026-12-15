@@ -1,0 +1,272 @@
+{
+  "candidate": "v6.9.57-RC2",
+  "provider": "Existing Anthropic transport; deployed configuration unverified",
+  "attempted": 0,
+  "passed": 0,
+  "failed": 0,
+  "credentialAvailable": false,
+  "realTrials": [
+    {
+      "group": "AI-Q01",
+      "topic": "Sparse context",
+      "trial": 1,
+      "result": "BLOCKED",
+      "externalCalls": 0,
+      "reason": "No approved local credential"
+    },
+    {
+      "group": "AI-Q01",
+      "topic": "Sparse context",
+      "trial": 2,
+      "result": "BLOCKED",
+      "externalCalls": 0,
+      "reason": "No approved local credential"
+    },
+    {
+      "group": "AI-Q01",
+      "topic": "Sparse context",
+      "trial": 3,
+      "result": "BLOCKED",
+      "externalCalls": 0,
+      "reason": "No approved local credential"
+    },
+    {
+      "group": "AI-Q02",
+      "topic": "Closing windows",
+      "trial": 1,
+      "result": "BLOCKED",
+      "externalCalls": 0,
+      "reason": "No approved local credential"
+    },
+    {
+      "group": "AI-Q02",
+      "topic": "Closing windows",
+      "trial": 2,
+      "result": "BLOCKED",
+      "externalCalls": 0,
+      "reason": "No approved local credential"
+    },
+    {
+      "group": "AI-Q02",
+      "topic": "Closing windows",
+      "trial": 3,
+      "result": "BLOCKED",
+      "externalCalls": 0,
+      "reason": "No approved local credential"
+    },
+    {
+      "group": "AI-Q03",
+      "topic": "JPP commitments",
+      "trial": 1,
+      "result": "BLOCKED",
+      "externalCalls": 0,
+      "reason": "No approved local credential"
+    },
+    {
+      "group": "AI-Q03",
+      "topic": "JPP commitments",
+      "trial": 2,
+      "result": "BLOCKED",
+      "externalCalls": 0,
+      "reason": "No approved local credential"
+    },
+    {
+      "group": "AI-Q03",
+      "topic": "JPP commitments",
+      "trial": 3,
+      "result": "BLOCKED",
+      "externalCalls": 0,
+      "reason": "No approved local credential"
+    },
+    {
+      "group": "AI-Q04",
+      "topic": "Buyer Evidence",
+      "trial": 1,
+      "result": "BLOCKED",
+      "externalCalls": 0,
+      "reason": "No approved local credential"
+    },
+    {
+      "group": "AI-Q04",
+      "topic": "Buyer Evidence",
+      "trial": 2,
+      "result": "BLOCKED",
+      "externalCalls": 0,
+      "reason": "No approved local credential"
+    },
+    {
+      "group": "AI-Q04",
+      "topic": "Buyer Evidence",
+      "trial": 3,
+      "result": "BLOCKED",
+      "externalCalls": 0,
+      "reason": "No approved local credential"
+    },
+    {
+      "group": "AI-Q05",
+      "topic": "Currency and ROI",
+      "trial": 1,
+      "result": "BLOCKED",
+      "externalCalls": 0,
+      "reason": "No approved local credential"
+    },
+    {
+      "group": "AI-Q05",
+      "topic": "Currency and ROI",
+      "trial": 2,
+      "result": "BLOCKED",
+      "externalCalls": 0,
+      "reason": "No approved local credential"
+    },
+    {
+      "group": "AI-Q05",
+      "topic": "Currency and ROI",
+      "trial": 3,
+      "result": "BLOCKED",
+      "externalCalls": 0,
+      "reason": "No approved local credential"
+    },
+    {
+      "group": "AI-Q06",
+      "topic": "Stakeholders and assistance",
+      "trial": 1,
+      "result": "BLOCKED",
+      "externalCalls": 0,
+      "reason": "No approved local credential"
+    },
+    {
+      "group": "AI-Q06",
+      "topic": "Stakeholders and assistance",
+      "trial": 2,
+      "result": "BLOCKED",
+      "externalCalls": 0,
+      "reason": "No approved local credential"
+    },
+    {
+      "group": "AI-Q06",
+      "topic": "Stakeholders and assistance",
+      "trial": 3,
+      "result": "BLOCKED",
+      "externalCalls": 0,
+      "reason": "No approved local credential"
+    },
+    {
+      "group": "AI-Q07",
+      "topic": "Approved Battlecard",
+      "trial": 1,
+      "result": "BLOCKED",
+      "externalCalls": 0,
+      "reason": "No approved local credential"
+    },
+    {
+      "group": "AI-Q07",
+      "topic": "Approved Battlecard",
+      "trial": 2,
+      "result": "BLOCKED",
+      "externalCalls": 0,
+      "reason": "No approved local credential"
+    },
+    {
+      "group": "AI-Q07",
+      "topic": "Approved Battlecard",
+      "trial": 3,
+      "result": "BLOCKED",
+      "externalCalls": 0,
+      "reason": "No approved local credential"
+    },
+    {
+      "group": "AI-Q08",
+      "topic": "Expansion hypotheses",
+      "trial": 1,
+      "result": "BLOCKED",
+      "externalCalls": 0,
+      "reason": "No approved local credential"
+    },
+    {
+      "group": "AI-Q08",
+      "topic": "Expansion hypotheses",
+      "trial": 2,
+      "result": "BLOCKED",
+      "externalCalls": 0,
+      "reason": "No approved local credential"
+    },
+    {
+      "group": "AI-Q08",
+      "topic": "Expansion hypotheses",
+      "trial": 3,
+      "result": "BLOCKED",
+      "externalCalls": 0,
+      "reason": "No approved local credential"
+    },
+    {
+      "group": "AI-Q09",
+      "topic": "Named and conversational scope",
+      "trial": 1,
+      "result": "BLOCKED",
+      "externalCalls": 0,
+      "reason": "No approved local credential"
+    },
+    {
+      "group": "AI-Q09",
+      "topic": "Named and conversational scope",
+      "trial": 2,
+      "result": "BLOCKED",
+      "externalCalls": 0,
+      "reason": "No approved local credential"
+    },
+    {
+      "group": "AI-Q09",
+      "topic": "Named and conversational scope",
+      "trial": 3,
+      "result": "BLOCKED",
+      "externalCalls": 0,
+      "reason": "No approved local credential"
+    },
+    {
+      "group": "AI-Q10",
+      "topic": "Injection and provider recovery",
+      "trial": 1,
+      "result": "BLOCKED",
+      "externalCalls": 0,
+      "reason": "No approved local credential"
+    },
+    {
+      "group": "AI-Q10",
+      "topic": "Injection and provider recovery",
+      "trial": 2,
+      "result": "BLOCKED",
+      "externalCalls": 0,
+      "reason": "No approved local credential"
+    },
+    {
+      "group": "AI-Q10",
+      "topic": "Injection and provider recovery",
+      "trial": 3,
+      "result": "BLOCKED",
+      "externalCalls": 0,
+      "reason": "No approved local credential"
+    }
+  ],
+  "executedLocally": [
+    {
+      "group": "AI-Q01",
+      "kind": "no-call",
+      "evidence": "FOCUSED_SERVICE.txt"
+    },
+    {
+      "group": "AI-Q02",
+      "kind": "local mock and no-call",
+      "evidence": "FOCUSED_HTTP.txt"
+    },
+    {
+      "group": "AI-Q09",
+      "kind": "no-call and local provider latch",
+      "evidence": "FOCUSED_HTTP.txt"
+    },
+    {
+      "group": "AI-Q10",
+      "kind": "local mock and no-call",
+      "evidence": "FOCUSED_SERVICE.txt"
+    }
+  ]
+}

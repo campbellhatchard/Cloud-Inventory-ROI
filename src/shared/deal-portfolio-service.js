@@ -8,7 +8,7 @@ const { dedupeCurrentScenarioRows } = require('./sales-manager-deals');
 const { projectDeal, portfolio, portfolioDate } = require('./deal-health');
 const { group } = require('./deal-associations');
 
-async function loadDealPortfolio(user, { scope, dateZone, scenarioId = null } = {}) {
+async function loadDealPortfolio(user, { scope, dateZone, scenarioId = null, includeCoaching = false } = {}) {
   const personal = scope === 'personal';
   if (!hasPermission(user, personal ? 'view_personal_deals' : 'view_team_dashboard')) {
     return { denied: true };
@@ -53,7 +53,8 @@ async function loadDealPortfolio(user, { scope, dateZone, scenarioId = null } = 
     const fitUnavailable = Boolean(scenario.customer_id && !resolveSolutionFitDecision(user, fitScope));
     const ctx = fitUnavailable ? {...savedContext,handoff:null,fitUnavailable} : savedContext;
     return projectDeal(ctx, {
-      now, today, executiveSource: executive && executiveSourceFromContext(ctx,executive), actions: actions.get(String(scenario.id))
+      now, today, executiveSource: executive && executiveSourceFromContext(ctx,executive), actions: actions.get(String(scenario.id)),
+      includeCoaching: personal && includeCoaching
     });
   });
   const partial = deals.some(d => d.executive === null) ? ['Executive readiness is unavailable for some opportunities.'] : [];

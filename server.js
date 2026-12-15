@@ -242,7 +242,7 @@ app.use('/api/sales-teams', require('./src/routes/sales-teams'));
 app.use('/api/customer-switcher', require('./src/routes/customer-switcher'));
 app.use('/api/customers', require('./src/routes/customers'));
 app.use('/api/sales-manager', require('./src/routes/sales-manager'));
-app.use('/api/my-deals', require('./src/routes/my-deals'));
+app.use('/api/my-deals', require('./src/routes/my-deals').createMyDealsRouter({callAnthropicDirect,aiLimiter}));
 app.use('/api/stage-readiness', require('./src/routes/stage-readiness'));
 app.use('/api/competitive-intelligence', require('./src/routes/competitive-intelligence'));
 app.use('/api', require('./src/routes/analytics'));  // analytics + custom benchmarks
@@ -1017,9 +1017,9 @@ async function fetchUrlContent(url) {
 }
 
 /* Helper: call Anthropic synchronously (re-uses existing https pattern) */
-async function callAnthropicDirect(messages, system, maxTokens) {
+async function callAnthropicDirect(messages, system, maxTokens, options = {}) {
   const apiKey = process.env.ANTHROPIC_API_KEY;
-  if (!apiKey) throw new Error('ANTHROPIC_API_KEY not set');
+  if (!apiKey) throw Object.assign(new Error('Anthropic is unavailable'), {code:'PROVIDER_UNAVAILABLE'});
   const payload = JSON.stringify({
     model: ANTHROPIC_MODEL,
     max_tokens: maxTokens || 2000,
@@ -1033,6 +1033,7 @@ async function callAnthropicDirect(messages, system, maxTokens) {
       hostname: baseUrl.hostname,
       path: '/v1/messages',
       method: 'POST',
+      signal: options.signal,
       headers: {
         'Content-Type': 'application/json',
         'Content-Length': Buffer.byteLength(payload),
@@ -1041,9 +1042,20 @@ async function callAnthropicDirect(messages, system, maxTokens) {
       }
     }, (r) => {
       let d = '';
-      r.on('data', c => d += c);
+      r.on('data', c => {
+        d += c;
+        if (options.maxBytes && d.length > options.maxBytes) {
+          reject(Object.assign(new Error('Provider response too large'),{code:'INVALID_RESPONSE'}));
+          req2.destroy();
+        }
+      });
+      r.on('error',reject);
       r.on('end', () => {
-        try { resolve(JSON.parse(d)); } catch(e) { reject(new Error('Bad Anthropic response')); }
+        if (options.strict && r.statusCode !== 200) {
+          reject(Object.assign(new Error('Provider request failed'),{code:r.statusCode===429?'PROVIDER_RATE_LIMIT':'PROVIDER_UNAVAILABLE'}));
+          return;
+        }
+        try { resolve(JSON.parse(d)); } catch(e) { reject(Object.assign(new Error('Bad Anthropic response'),{code:'INVALID_RESPONSE'})); }
       });
     });
     req2.on('error', reject);

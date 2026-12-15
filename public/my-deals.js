@@ -175,6 +175,12 @@
       <section class="md-panel md-priorities"><div class="md-section-head"><h2>My priorities</h2>${priorities.length>3?`<button type="button" class="btn btn-ghost btn-sm" data-md-priorities aria-expanded="${allPriorities}">${allPriorities?'Show fewer':`View all ${priorities.length} priorities`}</button>`:''}</div>
       ${priorities.length?`<ol>${priorities.slice(0,allPriorities?priorities.length:3).map(priorityRow).join('')}</ol>`:'<p>No current risks in the available sources.</p>'}</section>
       ${matrix()}<div class="md-outlook">${outlook()}</div>`}`;
+    const panel=document.createElement('section');
+    panel.className='md-panel pc-panel';
+    panel.setAttribute('aria-label','Christie Portfolio Coach');
+    const before=host.querySelector('#mdMatrix')||host.querySelector('.md-empty');
+    host.insertBefore(panel,before);
+    root.CIPortfolioCoach?.mount(panel,navigateCoach,model);
     if (model.deals.length) updateRows();
   }
 
@@ -185,6 +191,7 @@
   async function open() {
     host=document.getElementById('myDealsDashboard');
     if (!host) return;
+    root.CIPortfolioCoach?.unmount();
     const currentUser=root.ciAuth?.getUser?.();
     const key=currentUser?.id || currentUser?.username || null;
     if (key!==userKey) { filters=filtersDefault(); expanded.clear(); allPriorities=false; userKey=key; }
@@ -213,6 +220,7 @@
   }
 
   function leave() {
+    root.CIPortfolioCoach?.unmount();
     const last=request;
     request=null;
     last?.abort();
@@ -250,15 +258,22 @@
     try {
       // Clear working changes only after explicit confirmation. The loader uses
       // the exact row ID and owns the normal workspace generation checks.
-      const loaded = await root.loadScenario(d.id, { preserveWorkspace:true,targetTab:target,customerId:d.customerId,discardWorkingChanges:true });
+      const loaded = await root.loadScenario(d.id, { preserveWorkspace:true,targetTab:target,customerId:d.customerId,discardWorkingChanges:true,
+        portfolioBattlecard:target==='comp'&&risk?.productId?risk:null });
       if (!loaded || String(root._calcScenarioId)!==String(d.id)) return;
       if (target==='map') {
         if (d.planId) await root.openPortfolioPlan?.(d.planId,d.id);
-        else if (d.plan.level==='Missing') root.newMap?.();
+          else if (d.plan.level==='Missing'&&!risk?.viewOnly) root.newMap?.();
       }
       if (target==='readiness' && risk?.criterionId) await root.openPortfolioEvidence?.(risk.criterionId,d.id);
       if (target==='coach' && risk) root.prefillPortfolioCoaching?.(d.id,risk);
     } finally { navigating=false; }
+  }
+
+  function navigateCoach(link) {
+    const d=model?.deals.find(deal=>deal.baseId===link.baseId&&deal.id===link.scenarioId&&deal.customerId===link.customerId);
+    if(!d){root.showToast?.('The saved opportunity changed. Refresh My Deals before opening it.');return;}
+    return navigate(d,link.target,link);
   }
 
   function handleClick(event) {

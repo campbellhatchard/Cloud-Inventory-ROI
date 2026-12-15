@@ -675,3 +675,11 @@ Buyer Evidence is saved one criterion at a time through the authorized server ro
 ## DEAL PORTFOLIO AUTHORITY INVARIANT
 
 Sales Manager and My Deals use the same server-owned Deal Health projection. Authorization precedes deduplication and aggregation. The current saved scenario represents each stable opportunity base ID. Joint Project Plans follow their stable opportunity across versions. A legacy association that cannot be resolved uniquely must be shown as unresolved. Customer-owned sources retain their account scope.
+
+## PORTFOLIO COACH AUTHORITY INVARIANT
+
+Christie Portfolio Coach operates on the authenticated actor's authorized personal Deal Health projection. Saved facts and application-derived risk, readiness, ranking, dates and amounts remain authoritative. The provider may select only supported advisory actions. Provider and browser content cannot supply factual assertions, eligible source identifiers, permissions, or business mutations.
+
+Coaching and source lookup recheck the actor, session and current saved revision. Source navigation honors the original workflow's access and read-only boundaries. Requests run only after an explicit user action. Planner output is advisory and never creates a task, notification, customer commitment or data change. Real provider evidence is required for provider-quality certification.
+
+Explicit closing windows constrain the full authorized active portfolio before recommendation selection, and their scoped results remain separate from overall portfolio totals. A named reference resolves only inside the authorized personal portfolio. Absent, inaccessible and deleted names produce the same clarification. Source navigation requires a revision- and session-bound proof for the action actually supplied in the response.

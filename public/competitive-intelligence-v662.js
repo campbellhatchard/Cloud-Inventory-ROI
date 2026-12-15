@@ -15,6 +15,36 @@ function findings(x){const approved=x.findings.filter(f=>f.status==='approved'),
 function setFormalExportState(card){const allowed=Boolean(card?.current_revision_id&&['current','refresh_recommended'].includes(card.status));for(const id of ['compPdfBtn','compDocxBtn']){const button=$(id);if(button){button.disabled=!allowed;button.title=allowed?'Export approved Battlecard revision':'Formal export requires an approved Battlecard revision. Research remains internal.';}}}
  window.renderComp=async function(){window._ciCurrentIntelligence=null;setFormalExportState(null);const id=$('compSelect')?.value,product=ciKey(),el=$('compContent'),op=window.CICompetitiveContext?.beginRequest('competitive-detail',`${id}|${product}`);if(!id||id==='other'){selected=null;window._ciSelectedProductId=null;if(el)el.innerHTML=id==='other'?'<div class="ci-new-product"><h3>Research a new product</h3><p>Enter a credible product name and qualifying source in AI Research. Successful research is remembered automatically; insufficient identities may only be saved as Draft.</p><button class="btn btn-primary" onclick="switchCompTab(\'research\')">Research a new product</button></div>':'<div class="empty-state"><p>Select a competitive product or status-quo alternative.</p></div>';return}selected=products.find(p=>p.id===id)||{id};window._ciSelectedProductId=id;try{const r=await apiFetch(`/api/competitive-intelligence/products/${id}/intelligence?ciProduct=${encodeURIComponent(product)}`,op?.signal?{signal:op.signal}:{});if(op&&!op.isCurrent())return;if(!r?.ok){el.innerHTML='<div class="empty-state"><p>Competitive intelligence could not be loaded.</p></div>';return}const next=await r.json();if(op&&!op.isCurrent())return;intelligence=next;window._ciCurrentIntelligence=intelligence;setFormalExportState(intelligence.battlecard);selected=intelligence.product;const hidden=$('competitor');if(hidden)hidden.value=id;const base=window.getCompetitiveOpportunityBaseId();if(base)apiFetch(`/api/competitive-intelligence/opportunities/${base}/link`,{method:'POST',body:JSON.stringify({productId:id,ciProductKey:product})});if(el)el.innerHTML=statusCard(intelligence)+findings(intelligence);$('compPdfBtn')?.style.setProperty('display','inline-flex');$('compDocxBtn')?.style.setProperty('display','inline-flex')}catch(e){if(e.name!=='AbortError'&&el)el.innerHTML='<div class="empty-state"><p>Competitive intelligence could not be loaded.</p></div>'}};
 window.ciUseExisting=()=>{if(!intelligence?.researchRuns?.[0])return;switchCompTab('research');setTimeout(()=>{_cr.result=intelligence.researchRuns[0].result_json;_crRenderResults({result:_cr.result,ciSourceLabel:'Approved Cloud Inventory product knowledge',compSourceLabel:intelligence.sources[0]?.source_name||'Saved source',compFetchStatus:'stored',researchRun:intelligence.researchRuns[0]});},80)};
+window.openPortfolioBattlecard=async function(link){
+  const host=$('compContent');
+  window._ciCurrentIntelligence=null;
+  setFormalExportState(null);
+  const op=window.CICompetitiveContext?.beginRequest('competitive-detail',`portfolio|${link.productId}|${link.revisionId}`);
+  const isCurrent=()=>String(window._calcScenarioId)===link.scenarioId&&$('tab-comp')?.classList.contains('active')&&(!op||op.isCurrent());
+  if(!host||!isCurrent())return;
+  host.textContent='Loading the saved Battlecard…';
+  try{
+    const res=await apiFetch(`/api/competitive-intelligence/products/${encodeURIComponent(link.productId)}/intelligence?ciProduct=${encodeURIComponent(link.ciProductKey)}`,{signal:op?.signal});
+    const record=res?.ok?await res.json():null;
+    if(!isCurrent())return;
+    if(record?.battlecard?.current_revision_id!==link.revisionId||record.battlecard.status!=='current'){
+      host.textContent='The approved Battlecard changed or is unavailable. Refresh your portfolio coaching.';
+      return;
+    }
+    // Use the current approved revision, independent of pending research.
+    const findings=record.battlecard.content_json?.findings||[];
+    const approved=new Set(record.findings.filter(item=>item.status==='approved'&&item.source_status==='approved').map(item=>item.id));
+    const heading=document.createElement('h3');
+    heading.textContent=`${record.product.product_name} · Approved Battlecard v${record.battlecard.revision_version}`;
+    const list=document.createElement('ul');
+    for(const finding of findings.filter(item=>approved.has(item.id))){
+      const li=document.createElement('li');
+      li.textContent=finding.claim;
+      list.append(li);
+    }
+    host.replaceChildren(heading,list);
+  }catch(_){if(isCurrent())host.textContent='The approved Battlecard is unavailable.';}
+};
 window.ciRefreshResearch=()=>{switchCompTab('research');setTimeout(()=>{const p=intelligence.product,u=$('crCompUrl'),s=$('crCompSel');if(s){fillSelect(s,p.id);s.value=p.id}if(u&&!u.value)u.value=p.primary_website||intelligence.sources[0]?.source_url||'';window._ciSelectedProductId=p.id;crOnCompSel()},50)};
 window.ciShowHistory=()=>{if(!intelligence)return;const d=document.createElement('div');d.className='modal-overlay open';d.id='ciHistoryModal';d.innerHTML=`<div class="modal ci-history-modal"><div class="modal-title">Research History — ${esc(intelligence.product.product_name)}</div><p>Research runs are immutable. Refresh creates the next version.</p>${intelligence.researchRuns.map(r=>{const c=r.change_summary||{},sources=(r.sources_used||[]).map(s=>esc(s.name)).join(', ')||'No retained source';return `<article><strong>Research v${r.version}</strong><span>${r.completed_at?new Date(r.completed_at).toLocaleDateString():'In progress'} · ${esc(r.researcher||'Former user')} · ${r.finding_count} findings</span><small>Status: ${esc(r.research_status)} · Sources: ${sources}</small><small>Changes: ${Number(c.new||0)} new · ${Number(c.changed||0)} changed · ${Number(c.conflicting||0)} conflicts</small></article>`}).join('')||'<p>No research history.</p>'}<div class="modal-actions"><button class="btn btn-secondary" onclick="document.getElementById('ciHistoryModal').remove()">Close</button></div></div>`;document.body.appendChild(d)};
 function researchOptions(){const current=window._ciSelectedProductId;return '<option value="">— Choose competitive product —</option>'+products.map(p=>`<option value="${p.id}" ${p.id===current?'selected':''}>${esc(p.product_name)}</option>`).join('')+'<option value="other">+ Research a new product</option>'}

@@ -155,3 +155,10 @@ Changed production files: `src/db.js`, `src/shared/date-only.js`, `src/exports/o
 
 No migration was added. The existing `mutual_action_plans.target_close_date DATE` schema remains authoritative.
 
+# v6.9.57 differential
+
+Christie Portfolio Coach extends the personal My Deals projection with optional read-only coaching facts. The routes use the inherited authenticated role and opportunity boundaries. Scope and revisions are rechecked before returning advice or resolving exact sources. A Competitive source action uses the production approved revision view without the default opportunity-link selection write.
+
+The browser adds the Coach panel and guarded navigation. The server extends the existing provider transport with an optional timeout signal and strict error handling for this caller. Application-generated text, authorized source links and deterministic Deal Health rank remain outside provider control. Metrics are aggregate request metadata only.
+
+No ROI formula, schema/migration, active output owner, authorization matrix, dependency resolution or service configuration change is part of this differential. Version, help, test monotonicity, pipeline artifact names and release documentation are updated.

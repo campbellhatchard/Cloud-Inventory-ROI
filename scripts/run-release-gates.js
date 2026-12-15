@@ -27,6 +27,7 @@ const COMMANDS = [
   command('r2-integration', 'npm run test:r2', npm('run', 'test:r2'), { r2Only: true }),
   command('full-test-suite', 'npm test', npm('test')),
   command('my-deals', 'node --test test/v6956-my-deals.test.js', [process.execPath, ['--test', 'test/v6956-my-deals.test.js']]),
+  command('christie-portfolio', 'node --test test/v6957-portfolio-coach.test.js', [process.execPath, ['--test', 'test/v6957-portfolio-coach.test.js']]),
   command('v6954-buyer-evidence-proposal-alignment', 'npm run test:v6954', npm('run', 'test:v6954')),
   command('v6953-jpp-date-boundary', 'npm run test:v6953', npm('run', 'test:v6953')),
   command('v6952-jpp-date-only', 'npm run test:v6952', npm('run', 'test:v6952')),
@@ -171,7 +172,8 @@ function run() {
     if (gate && gate.exitCode === 0) { gate.exitCode = 1; gate.failed = Math.max(1, gate.failed); }
   }
   const r2 = writeR2Result(gates);
-  const result = { release, baseline: { archive: lineage.parentArchive, sha256: lineage.parentSha256 }, generatedAt: new Date().toISOString(), environment: environment(), gates, postgresIntegration: postgres, r2Integration: r2, summary: { passed: gates.every(gate => gate.exitCode === 0 || gate.exitCode === null), failedGates: gates.filter(gate => gate.exitCode !== 0 && gate.exitCode !== null).map(gate => gate.name), databaseDependentTests: postgres.result, r2Integration: r2.result } };
+  const result = { release, candidate: lineage.candidate || release, correctivePredecessor: lineage.correctivePredecessor || null,
+    baseline: { archive: lineage.parentArchive, sha256: lineage.parentSha256 }, generatedAt: new Date().toISOString(), environment: environment(), gates, postgresIntegration: postgres, r2Integration: r2, summary: { passed: gates.every(gate => gate.exitCode === 0 || gate.exitCode === null), failedGates: gates.filter(gate => gate.exitCode !== 0 && gate.exitCode !== null).map(gate => gate.name), databaseDependentTests: postgres.result, r2Integration: r2.result } };
   fs.writeFileSync(path.join(root, `RELEASE_GATE_RESULTS_v${release}.json`), JSON.stringify(result, null, 2) + '\n');
   return result;
 }

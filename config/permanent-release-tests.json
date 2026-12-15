@@ -88,5 +88,7 @@
     ,{"invariant":"v6.9.55 real PostgreSQL adaptive Commercial evidence validates required fields, persists, reloads and remains independent of Proposal artifact state","path":"test/v6955-postgres-buyer-evidence.test.js"}
     ,{"invariant":"v6.9.56 personal portfolio chronology, shared health facts, applicable gaps, currency totals and server-owned recommendations","path":"test/v6956-my-deals.test.js"}
     ,{"invariant":"v6.9.56 real PostgreSQL personal portfolio access, same-deal manager parity and stable opportunity/source identity","path":"test/v6956-postgres-my-deals.test.js"}
+    ,{"invariant":"v6.9.57 session-bound, bounded and read-only Portfolio Coach with server-owned facts, ranks and source actions","path":"test/v6957-portfolio-coach.test.js"}
+    ,{"invariant":"v6.9.57 real HTTP and PostgreSQL portfolio coaching role, ownership, revision and no-write boundaries","path":"test/v6957-postgres-portfolio-coach.test.js"}
   ]
 }

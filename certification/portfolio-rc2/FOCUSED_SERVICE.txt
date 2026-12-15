@@ -1,0 +1,21 @@
+ok 1 - the production portfolio coach browser script parses and registers its entry points
+ok 2 - PC-T067a: an explicit 31–60 day question returns the 45-day deal only
+ok 3 - PC-T068a: an explicit unavailable name never falls through to personal priorities
+ok 4 - PC-T067b: each supported closing phrase uses distinct governed calendar buckets
+ok 5 - PC-T067c–f: full date match count, canonical order, focused constraints and exact signed sources
+ok 6 - PC-T068c–d: exact authorized names, same-customer siblings, explicit focus and broad questions
+ok 7 - PC-T002/T003/T004/T005/T006/T007/T011/T012/T016: adaptive detail, full authoritative counts and stable rank
+ok 8 - PC-T010/T042/T043/T044/T045/T050: chat resolves stable references and refuses unavailable scope
+ok 9 - accepted provider selections can tailor actions but cannot supply facts or alter opportunity rank
+ok 10 - PC-T013/T014/T015/T018/T019/T020/T028: dates, plans, and existing commitments stay distinct
+ok 11 - PC-T017/T023/T024/T025/T026/T030/T032/T033/T035/T037–041: governed facts, assumptions and role-specific guidance
+ok 12 - PC-T051/T052/T053/T054/T055/T056/T057: untrusted records and prompts cannot control provider or factual output
+ok 13 - PC-T034/T049/T058/T059: late data, revocation, duplicate, timeout and canceled work fail safely
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 533.3848

@@ -1,0 +1,37 @@
+{
+  "release": "6.9.57",
+  "sourceRevision": "093b1b24264e9b600afedc957694bb7b333f1270",
+  "chromeVersion": "159.0.8154.59",
+  "platform": "Windows",
+  "environment": "Disposable local PostgreSQL, synthetic records",
+  "automatedChecks": [
+    {
+      "release": "6.9.56",
+      "command": "node test/my-deals-chrome-check.cjs",
+      "observed": "Installed Chrome passed exact JPP navigation, filters, stale and Hybrid, reload, authorization-separated contexts, responsive widths and error recovery.",
+      "exitCode": 0,
+      "result": "PASS"
+    },
+    {
+      "release": "6.9.57",
+      "command": "node test/my-deals-chrome-check.cjs",
+      "observed": "Installed Chrome passed exact JPP navigation, filters, stale and Hybrid, reload, authorization-separated contexts, responsive widths and error recovery.",
+      "exitCode": 0,
+      "result": "PASS"
+    },
+    {
+      "release": "6.9.57",
+      "command": "node test/portfolio-coach-chrome.cjs",
+      "observed": "Installed Chrome: analysis, plan, copy, chat, follow-up, source, stale recovery, keyboard and five widths passed.",
+      "exitCode": 0,
+      "result": "PASS"
+    }
+  ],
+  "nativeDesktop": {
+    "executed": "Clicked Build my weekly plan and verified the generated plan, Copy action, and daily focus",
+    "pending": "Complete desktop input sequence and accessibility audit",
+    "result": "PARTIAL"
+  },
+  "realProviderCalls": 0,
+  "renderDeployed": false
+}

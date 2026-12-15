@@ -1,0 +1,10 @@
+not ok 1 - PC-T067a: an explicit 31–60 day question returns the 45-day deal only
+not ok 2 - PC-T068a: an explicit unavailable name never falls through to personal priorities
+# tests 2
+# suites 0
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 690.5089

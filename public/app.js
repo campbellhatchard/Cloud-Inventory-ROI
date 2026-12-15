@@ -123,7 +123,7 @@ function persistSaved(arr)   { savedScenarios = arr; updateSavedBadge(); }
    ════════════════════════════════════════ */
 const ALL_TABS = ['calc','disc','comp','exec','proposal','coach','readiness','saved','compare','sensitivity','analytics','manager','mydeals','map','stake','solfit','admincustomers','admin','help','impact','profile'];
 
-function switchTab(name) {
+function switchTab(name, options = {}) {
   ALL_TABS.forEach(n => {
     const tab = document.getElementById('tab-' + n);
     const nav = document.getElementById('nav-' + n);
@@ -131,7 +131,11 @@ function switchTab(name) {
     if (nav) nav.classList.toggle('active', n === name);
   });
   document.body.classList.toggle('impact-active', name === 'impact');
-  if (name === 'comp')        { syncCompDropdowns(); window.renderCompFilter?.(); }
+  if (name === 'comp') {
+    syncCompDropdowns();
+    if(options.portfolioBattlecard)window.openPortfolioBattlecard?.(options.portfolioBattlecard);
+    else window.renderCompFilter?.();
+  }
   if (name === 'exec')        renderExec();
   if (name === 'saved')       { renderList(); renderStageFilters(); }
   if (name === 'compare')     renderComparison();
@@ -1098,7 +1102,7 @@ async function loadScenario(id, options = {}) {
     if (!workspaceCurrent()) return false;
     showToast('Loaded — "' + (scenario?.name || inputs.name || 'scenario') + '"');
     const targetTab = options.preserveWorkspace ? (options.targetTab || 'calc') : 'calc';
-    switchTab(targetTab);
+    switchTab(targetTab,{portfolioBattlecard:options.portfolioBattlecard});
     trackEvent('scenario_loaded', { company: inputs.company || '' });
     return true;
   } catch(e) {

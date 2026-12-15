@@ -1,0 +1,280 @@
+{
+  "command": "node test/portfolio-coach-benchmark.cjs",
+  "method": "One warmup and five measured requests per size and route. Elapsed loopback HTTP with disposable PostgreSQL. Sequential versions on the same workstation with other release testing active.",
+  "baseline": {
+    "release": "6.9.56",
+    "node": "v22.22.0",
+    "environment": "Loopback HTTP and PostgreSQL on Windows",
+    "samplesPerCase": 5,
+    "rows": [
+      {
+        "size": 0,
+        "endpoint": "my-deals",
+        "samples": [
+          6,
+          6,
+          8,
+          9,
+          9
+        ],
+        "median": 8,
+        "p95": 9
+      },
+      {
+        "size": 0,
+        "endpoint": "sales-manager",
+        "samples": [
+          8,
+          9,
+          9,
+          9,
+          10
+        ],
+        "median": 9,
+        "p95": 10
+      },
+      {
+        "size": 1,
+        "endpoint": "my-deals",
+        "samples": [
+          16,
+          18,
+          20,
+          21,
+          25
+        ],
+        "median": 20,
+        "p95": 25
+      },
+      {
+        "size": 1,
+        "endpoint": "sales-manager",
+        "samples": [
+          12,
+          16,
+          16,
+          21,
+          22
+        ],
+        "median": 16,
+        "p95": 22
+      },
+      {
+        "size": 25,
+        "endpoint": "my-deals",
+        "samples": [
+          69,
+          72,
+          73,
+          96,
+          109
+        ],
+        "median": 73,
+        "p95": 109
+      },
+      {
+        "size": 25,
+        "endpoint": "sales-manager",
+        "samples": [
+          61,
+          63,
+          68,
+          70,
+          84
+        ],
+        "median": 68,
+        "p95": 84
+      },
+      {
+        "size": 100,
+        "endpoint": "my-deals",
+        "samples": [
+          220,
+          251,
+          273,
+          303,
+          309
+        ],
+        "median": 273,
+        "p95": 309
+      },
+      {
+        "size": 100,
+        "endpoint": "sales-manager",
+        "samples": [
+          176,
+          197,
+          197,
+          198,
+          209
+        ],
+        "median": 197,
+        "p95": 209
+      },
+      {
+        "size": 250,
+        "endpoint": "my-deals",
+        "samples": [
+          420,
+          432,
+          440,
+          440,
+          465
+        ],
+        "median": 440,
+        "p95": 465
+      },
+      {
+        "size": 250,
+        "endpoint": "sales-manager",
+        "samples": [
+          432,
+          469,
+          489,
+          513,
+          600
+        ],
+        "median": 489,
+        "p95": 600
+      }
+    ]
+  },
+  "candidate": {
+    "release": "6.9.57",
+    "node": "v22.22.0",
+    "environment": "Loopback HTTP and PostgreSQL on Windows",
+    "samplesPerCase": 5,
+    "rows": [
+      {
+        "size": 0,
+        "endpoint": "my-deals",
+        "samples": [
+          6,
+          8,
+          8,
+          8,
+          9
+        ],
+        "median": 8,
+        "p95": 9
+      },
+      {
+        "size": 0,
+        "endpoint": "sales-manager",
+        "samples": [
+          10,
+          10,
+          10,
+          12,
+          13
+        ],
+        "median": 10,
+        "p95": 13
+      },
+      {
+        "size": 1,
+        "endpoint": "my-deals",
+        "samples": [
+          17,
+          17,
+          20,
+          21,
+          21
+        ],
+        "median": 20,
+        "p95": 21
+      },
+      {
+        "size": 1,
+        "endpoint": "sales-manager",
+        "samples": [
+          15,
+          16,
+          17,
+          17,
+          20
+        ],
+        "median": 17,
+        "p95": 20
+      },
+      {
+        "size": 25,
+        "endpoint": "my-deals",
+        "samples": [
+          68,
+          80,
+          81,
+          104,
+          124
+        ],
+        "median": 81,
+        "p95": 124
+      },
+      {
+        "size": 25,
+        "endpoint": "sales-manager",
+        "samples": [
+          73,
+          76,
+          90,
+          92,
+          97
+        ],
+        "median": 90,
+        "p95": 97
+      },
+      {
+        "size": 100,
+        "endpoint": "my-deals",
+        "samples": [
+          175,
+          183,
+          186,
+          237,
+          270
+        ],
+        "median": 186,
+        "p95": 270
+      },
+      {
+        "size": 100,
+        "endpoint": "sales-manager",
+        "samples": [
+          188,
+          198,
+          202,
+          204,
+          276
+        ],
+        "median": 202,
+        "p95": 276
+      },
+      {
+        "size": 250,
+        "endpoint": "my-deals",
+        "samples": [
+          441,
+          503,
+          509,
+          541,
+          618
+        ],
+        "median": 509,
+        "p95": 618
+      },
+      {
+        "size": 250,
+        "endpoint": "sales-manager",
+        "samples": [
+          427,
+          428,
+          525,
+          606,
+          708
+        ],
+        "median": 525,
+        "p95": 708
+      }
+    ]
+  }
+}

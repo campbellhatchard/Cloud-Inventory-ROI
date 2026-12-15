@@ -1,0 +1,35 @@
+{
+  "candidate": "v6.9.57-RC2",
+  "sourceRevision": "4e04def77ffe93fc270d1af982f0aec1044c4315",
+  "browser": "Google Chrome 159.0.8154.59",
+  "local": true,
+  "automated": {
+    "workflow": "node test/portfolio-coach-chrome.cjs",
+    "result": "PASS",
+    "contrastAgainstWhite": {
+      "text": 14.82,
+      "mutedText": 5.44,
+      "focus": 4.09,
+      "fieldBorder": 4.38
+    },
+    "cssZoom": 2
+  },
+  "inherited": {
+    "workflow": "node test/my-deals-chrome-check.cjs",
+    "result": "PASS"
+  },
+  "native": {
+    "result": "PARTIAL",
+    "observations": [
+      "Analyze generated saved-data guidance",
+      "Build my weekly plan showed the weekly plan and today focus",
+      "31–60 day Ask returned one matching opportunity",
+      "Saved source opened QA 45-day plan",
+      "Restricted-name Ask showed the non-disclosing clarification",
+      "Exact Competitive source rendered the approved v1 Battlecard and synthetic approved claim"
+    ],
+    "pending": [
+      "Complete native session switch, cancel, copy, accessibility, and source sequence"
+    ]
+  }
+}

@@ -7,6 +7,13 @@
 
 const VERSION_HISTORY = [
   {
+    version: '6.9.57', date: '2026-12-14', tag: 'christie-portfolio',
+    title: 'Christie Portfolio Coach',
+    summary: 'Use My Deals to review priority opportunities, plan the working week, and ask Christie about saved blockers and next actions.',
+    highlights: ['Existing Deal Health remains the source for facts and rank', 'Coaching is advisory and can link to saved source records',
+      'Corrective candidate RC2 honors explicit closing windows and asks for clarification when a named opportunity is unavailable']
+  },
+  {
     version: '6.9.56', date: '2026-12-14', tag: 'my-deals',
     title: 'My Deals',
     summary: 'Sales Reps can review their active opportunities, blockers, closing outlook and commitments in one portfolio workspace.',

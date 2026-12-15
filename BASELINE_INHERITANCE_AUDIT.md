@@ -336,3 +336,11 @@ Live v6.9.48 certification proved that ERP and application membership persisted 
 - Save success that refreshes body/progress but leaves the header snapshot untouched
 - Failed scope save that leaves optimistic, unsaved scope visible as if governed
 - Concurrent scope saves whose completion order can overwrite newer presentation state
+
+# v6.9.57 baseline verification
+
+The attached `cloud-inventory-roi-v6.9.56-render-ready.zip` was extracted into a clean workspace. Its SHA-256 was `E4A1D2A4361FDF462BDEE6A999CE5D7C3C1F8E0979F02788EDF562457C4750F1` across 902 ZIP entries. The archive and its existing reports were preserved. Baseline source lineage and the v6.9.57 candidate are recorded in `release-lineage.json` and the versioned release manifest.
+
+An independent baseline run on Node 22.22.0, npm 10.9.0 and disposable PostgreSQL 16.15 produced 37 passing gates and one R2 gate not tested. The full suite reported 804 passes, PostgreSQL 81, production locks 450 and the output matrix 30. These suites overlap. See the v6.9.57 QA report for candidate evidence and the original My Deals browser replay.
+
+ROI Model v2.8, modelVersion 28, migrations through 046, brand, application knowledge, Christie persona and the active output registry are inherited. The prior live PS Turnover Package and associated presentation/autosave findings remain open under the inherited defect ledger.
