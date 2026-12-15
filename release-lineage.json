@@ -4,12 +4,12 @@
   "parentArchive": "cloud-inventory-roi-v6.9.56-render-ready.zip",
   "parentSha256": "E4A1D2A4361FDF462BDEE6A999CE5D7C3C1F8E0979F02788EDF562457C4750F1",
   "parentCommit": "3c92f71d16c92ee834089a579650627971a14773",
-  "candidate": "v6.9.57-RC2",
+  "candidate": "v6.9.57-RC3",
   "correctivePredecessor": {
-    "archive": "cloud-inventory-roi-v6.9.57-render-ready.zip",
-    "sha256": "C358E57267C699B8863A6395DB626B18507B470A3D43EF62816C6CF39D40CB2C",
-    "frozenSourceRevision": "093b1b24264e9b600afedc957694bb7b333f1270",
-    "archiveImportRevision": "e2da047246558041f3a7ba883c7996bf4f077723"
+    "archive": "cloud-inventory-roi-v6.9.57-corrective-render-ready.zip",
+    "sha256": "FDCB51229E52125B15BC800A1DA85D87644CB83FC395FD044186E4D90C28EFD7",
+    "frozenSourceRevision": "4e04def77ffe93fc270d1af982f0aec1044c4315",
+    "archiveImportRevision": "4496e549dec87ebd92dc4b0d4d0e291067d1cf85"
   },
   "roiModelVersion": 28,
   "brandSystemVersion": "1.0",

@@ -1018,13 +1018,16 @@ async function fetchUrlContent(url) {
 
 /* Helper: call Anthropic synchronously (re-uses existing https pattern) */
 async function callAnthropicDirect(messages, system, maxTokens, options = {}) {
+  const {diagnostics,outputFormat}=options;
+  if(diagnostics)diagnostics.model=/^[a-zA-Z0-9._-]{1,100}$/.test(ANTHROPIC_MODEL)?ANTHROPIC_MODEL:null;
   const apiKey = process.env.ANTHROPIC_API_KEY;
-  if (!apiKey) throw Object.assign(new Error('Anthropic is unavailable'), {code:'PROVIDER_UNAVAILABLE'});
+  if (!apiKey) throw Object.assign(new Error('Anthropic is unavailable'), {code:'PROVIDER_UNAVAILABLE',failureCode:'KEY_NOT_CONFIGURED'});
   const payload = JSON.stringify({
     model: ANTHROPIC_MODEL,
     max_tokens: maxTokens || 2000,
     system,
-    messages
+    messages,
+    ...(outputFormat?{output_config:{format:outputFormat}}:{})
   });
   let baseUrl;
   try { baseUrl = new URL(ANTHROPIC_BASE_URL); } catch(e) { throw new Error('Bad ANTHROPIC_BASE_URL'); }
@@ -1041,21 +1044,36 @@ async function callAnthropicDirect(messages, system, maxTokens, options = {}) {
         'anthropic-version': '2023-06-01'
       }
     }, (r) => {
+      let responseBytes=0;
+      const requestId=r.headers['request-id'];
+      if(diagnostics)Object.assign(diagnostics,{
+        httpStatus:r.statusCode,
+        requestId:typeof requestId==='string'&&/^req_[a-zA-Z0-9_-]{1,100}$/.test(requestId)?requestId:null,
+        responseBytes
+      });
       let d = '';
+      r.setEncoding('utf8');
       r.on('data', c => {
-        d += c;
-        if (options.maxBytes && d.length > options.maxBytes) {
-          reject(Object.assign(new Error('Provider response too large'),{code:'INVALID_RESPONSE'}));
+        responseBytes+=Buffer.byteLength(c);
+        if(diagnostics)diagnostics.responseBytes=responseBytes;
+        if (options.maxBytes && responseBytes > options.maxBytes) {
+          const httpError=options.strict&&r.statusCode!==200;
+          const code=httpError?(r.statusCode===429?'PROVIDER_RATE_LIMIT':'PROVIDER_UNAVAILABLE'):'INVALID_RESPONSE';
+          reject(Object.assign(new Error('Provider response too large'),{code,failureCode:httpError?'HTTP_STATUS':'RESPONSE_TOO_LARGE'}));
           req2.destroy();
+          return;
         }
+        d += c;
       });
       r.on('error',reject);
       r.on('end', () => {
         if (options.strict && r.statusCode !== 200) {
-          reject(Object.assign(new Error('Provider request failed'),{code:r.statusCode===429?'PROVIDER_RATE_LIMIT':'PROVIDER_UNAVAILABLE'}));
+          reject(Object.assign(new Error('Provider request failed'),{code:r.statusCode===429?'PROVIDER_RATE_LIMIT':'PROVIDER_UNAVAILABLE',failureCode:'HTTP_STATUS'}));
           return;
         }
-        try { resolve(JSON.parse(d)); } catch(e) { reject(Object.assign(new Error('Bad Anthropic response'),{code:'INVALID_RESPONSE'})); }
+        try { resolve(JSON.parse(d)); } catch(e) { reject(Object.assign(new Error('Bad Anthropic response'),{
+          code:'INVALID_RESPONSE',failureCode:'RESPONSE_ENVELOPE_JSON'
+        })); }
       });
     });
     req2.on('error', reject);

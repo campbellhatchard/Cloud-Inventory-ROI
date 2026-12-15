@@ -9,6 +9,8 @@ const {
 }=require('./portfolio-coach');
 
 const MAX_PROVIDER_MS=12000;
+const STOP_REASONS=new Set(['end_turn','max_tokens','stop_sequence','tool_use','pause_turn','refusal','model_context_window_exceeded']);
+const BLOCK_TYPES=new Set(['text','thinking','redacted_thinking','tool_use','server_tool_use','web_search_tool_result','web_fetch_tool_result']);
 const processSecret=process.env.JWT_SECRET
   ? createHmac('sha256',process.env.JWT_SECRET).update('christie-portfolio-context-v1').digest()
   : randomBytes(32);
@@ -99,18 +101,32 @@ function createPortfolioCoach({
           if(controller.aborted)reject(capabilityError(499,'CANCELLED'));
           else controller.addEventListener('abort',()=>reject(capabilityError(499,'CANCELLED')),{once:true});
         });
-        let usage;
+        const diagnostics={requestId:null,model:null,httpStatus:null,responseBytes:null};
+        let usage, stopReason=null, contentBlockTypes=[], failureCode=null;
         try {
-          const result=await Promise.race([callProvider(args.messages,args.system,args.maxTokens,{signal:controller,maxBytes:8000,strict:true}),cancelled]);
+          const result=await Promise.race([callProvider(args.messages,args.system,args.maxTokens,{
+            signal:controller,maxBytes:8000,strict:true,outputFormat:args.outputFormat,diagnostics
+          }),cancelled]);
+          usage=result?.usage;
+          stopReason=result?.stop_reason==null?null:STOP_REASONS.has(result.stop_reason)?result.stop_reason:'other';
+          if(Array.isArray(result?.content)){
+            contentBlockTypes=result.content.slice(0,8).map(block=>BLOCK_TYPES.has(block?.type)?block.type:'other');
+          }
           chosen=providerSelections(result,offered);
-          status='complete';
-          usage=result.usage;
+          status=chosen.length?'complete':'no_selection';
         } catch(error) {
-          if(signal?.aborted)throw capabilityError(499,'CANCELLED');
+          if(signal?.aborted){
+            status='cancelled';
+            failureCode='CANCELLED';
+            throw capabilityError(499,'CANCELLED');
+          }
           status=deadline.signal.aborted?'timeout':error.code==='PROVIDER_RATE_LIMIT'?'rate_limited':error.code==='INVALID_RESPONSE'?'invalid_response':'unavailable';
+          failureCode=status==='timeout'?'PROVIDER_TIMEOUT':error.failureCode||
+            (status==='invalid_response'?'INVALID_RESPONSE':status==='rate_limited'?'HTTP_STATUS':'PROVIDER_TRANSPORT');
         } finally {
           clearTimeout(timer);
-          metrics({status,mode:request.mode,ms:now()-started,bytes:args.bytes,
+          metrics({status,mode:request.mode,ms:now()-started,bytes:args.bytes,...diagnostics,
+            stopReason,contentBlockTypes,failureCode,selectionCount:chosen.length,
             inputTokens:Number.isSafeInteger(usage?.input_tokens)?usage.input_tokens:null,
             outputTokens:Number.isSafeInteger(usage?.output_tokens)?usage.output_tokens:null});
         }

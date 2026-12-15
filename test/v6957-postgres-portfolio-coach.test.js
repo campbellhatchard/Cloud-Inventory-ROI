@@ -3,6 +3,7 @@
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const {randomBytes,randomUUID}=require('node:crypto');
+const {mockPortfolioAnthropic,selectionEnvelope}=require('./fixtures/portfolio-anthropic.cjs');
 
 test('PC-T008/T009/T021/T031/T034/T045–048/T059/T064: real HTTP/PostgreSQL role and saved-data boundaries',
   {skip:!process.env.DATABASE_URL&&'Disposable PostgreSQL required'},async t=>{
@@ -19,8 +20,7 @@ test('PC-T008/T009/T021/T031/T034/T045–048/T059/T064: real HTTP/PostgreSQL rol
   isolated.use('/api/my-deals',createMyDealsRouter({callAnthropicDirect:async messages=>{
     providerCalls++;
     providerPayload=JSON.parse(messages[0].content);
-    const response={content:[{type:'text',text:JSON.stringify({schemaVersion:'1.0',
-      selections:providerPayload.deals.map(deal=>deal.options[0].id)})}]};
+    const response=selectionEnvelope(providerPayload.deals.map(deal=>deal.options[0].id));
     if(pendingProvider)await pendingProvider.wait();
     return response;
   }}));
@@ -122,6 +122,82 @@ test('PC-T008/T009/T021/T031/T034/T045–048/T059/T064: real HTTP/PostgreSQL rol
     FROM scenarios s JOIN scenario_stage_governance g ON g.scenario_id=s.id
     WHERE s.owner_id=ANY($1::uuid[]) ORDER BY s.id`,[[users.a.id,users.b.id],[historical,first,sibling]])).rows);
   const before=await snapshot();
+  await t.test('Portfolio Analysis and Weekly Plan use the production structured transport and log safe validation metadata',async t=>{
+    const captured=[], requests=[];
+    let reply;
+    t.mock.method(console,'info',(event,data)=>{if(event==='christie_portfolio.request')captured.push(data);});
+    mockPortfolioAnthropic(t.mock,payload=>{
+      const context=JSON.parse(payload.messages[0].content);
+      requests.push({context,format:payload.output_config?.format});
+      return reply(context.deals[0].options[0].id);
+    });
+    const savedKey=process.env.ANTHROPIC_API_KEY;
+    process.env.ANTHROPIC_API_KEY='local-mock-only';
+    t.after(()=>{
+      if(savedKey===undefined)delete process.env.ANTHROPIC_API_KEY;
+      else process.env.ANTHROPIC_API_KEY=savedKey;
+    });
+
+    const respond=(envelope,meta={})=>({body:JSON.stringify(envelope),...meta});
+    reply=id=>respond(selectionEnvelope([id]));
+    for(const mode of ['analysis','weekly']){
+      const output=await coach('a',{mode});
+      assert.equal(output.status,200);
+      assert.equal(output.json.providerStatus,'complete');
+      assert.equal(output.json.providerSelections,1);
+      assert.ok(output.json.priority.length);
+      if(mode==='weekly')assert.ok(output.json.week.activities.length);
+      const {context,format}=requests.at(-1);
+      assert.equal(context.mode,mode);
+      assert.equal(format.type,'json_schema');
+      assert.deepEqual(format.schema.required,['schemaVersion','selections']);
+      assert.equal(format.schema.additionalProperties,false);
+      assert.equal(format.schema.properties.schemaVersion.const,'1.0');
+      assert.match(context.deals[0].options[0].id,new RegExp(format.schema.properties.selections.items.pattern));
+      assert.doesNotMatch(JSON.stringify(context),new RegExp(label));
+      assert.equal(output.json.requestId,undefined);
+      assert.equal(output.json.failureCode,undefined);
+    }
+    assert.deepEqual(captured.map(item=>[item.mode,item.status,item.selectionCount,item.failureCode]),[
+      ['analysis','complete',1,null],['weekly','complete',1,null]
+    ]);
+    assert.equal(captured[0].httpStatus,200);
+    assert.equal(captured[0].model,process.env.ANTHROPIC_MODEL||'claude-sonnet-4-6');
+    assert.equal(captured[0].requestId,'req_rc3_fixture');
+    assert.equal(captured[0].stopReason,'end_turn');
+    assert.deepEqual(captured[0].contentBlockTypes,['text']);
+    assert.equal(captured[0].responseBytes,Buffer.byteLength(JSON.stringify(selectionEnvelope([requests[0].context.deals[0].options[0].id]))));
+
+    const unknown=selectionEnvelope(['o5a7']);
+    const sensitive='fixture-reply-text-not-for-logs';
+    const cases=[
+      ['OUTPUT_JSON',()=>respond({...unknown,content:[{type:'text',text:sensitive}]}),'invalid_response'],
+      ['UNKNOWN_ACTION_ID',()=>respond(unknown),'invalid_response'],
+      ['DUPLICATE_DEAL_SELECTION',id=>respond(selectionEnvelope([id,id])),'invalid_response'],
+      ['OUTPUT_TRUNCATED',()=>respond({...unknown,stop_reason:'max_tokens'}),'invalid_response'],
+      ['PROVIDER_REFUSAL',()=>respond({...unknown,stop_reason:'refusal'}),'invalid_response'],
+      ['CONTENT_BLOCKS',()=>respond({...unknown,content:[{type:'thinking'},{type:'text',text:sensitive}]}),'invalid_response'],
+      ['OUTPUT_SCHEMA',()=>respond({...unknown,content:[{type:'text',text:'{"schemaVersion":"1.0","selections":[],"extra":true}'}]}),'invalid_response'],
+      ['RESPONSE_ENVELOPE_JSON',()=>({body:sensitive,requestId:sensitive}),'invalid_response'],
+      ['RESPONSE_TOO_LARGE',()=>({body:'é'.repeat(4100)}),'invalid_response'],
+      ['HTTP_STATUS',()=>respond({message:sensitive},{status:429}),'rate_limited'],
+      ['HTTP_STATUS',()=>respond({message:sensitive},{status:400}),'unavailable'],
+      [null,()=>respond(selectionEnvelope([])),'no_selection']
+    ];
+    for(const [index,[failureCode,response,expected]] of cases.entries()){
+      reply=response;
+      const result=await coach(index%2?'b':'a',{mode:'weekly'});
+      assert.equal(result.json.providerStatus,expected,failureCode);
+      assert.equal(result.json.providerSelections,0);
+      assert.ok(result.json.week.activities.length);
+      const record=captured.at(-1);
+      assert.equal(record.failureCode,failureCode);
+      assert.doesNotMatch(JSON.stringify(record),/fixture-reply-text|local-mock-only/);
+      if(failureCode==='RESPONSE_ENVELOPE_JSON')assert.equal(record.requestId,null);
+      if(failureCode==='RESPONSE_TOO_LARGE')assert.equal(record.responseBytes,8200);
+    }
+    assert.equal(await snapshot(),before);
+  });
   assert.equal((await coach(null)).status,401);
   for(const role of ['se','admin'])assert.equal((await coach(role)).status,403);
   const managed=await request('/api/sales-manager/dashboard','manager');

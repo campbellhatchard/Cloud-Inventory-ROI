@@ -3,6 +3,7 @@
   const date=value=>root.CIJppDateOnly?.formatDateOnly(value)||value||'Unknown';
   const labels={past:'Overdue',today:'Today','30':'1–30 days','60':'31–60 days','90':'61–90 days',beyond:'Beyond 90 days',undated:'No date'};
   const states={complete:'Christie reviewed the available actions.',unavailable:'Christie is unavailable. Showing suggested actions from saved deal facts.',
+    no_selection:'Christie did not select an action. Showing suggested actions from saved deal facts.',
     timeout:'Christie timed out. Showing suggested actions from saved deal facts.',rate_limited:'Christie reached its request limit. Showing saved-data guidance.',
     invalid_response:'Christie’s response could not be verified. Showing saved-data guidance.',not_requested:'No Christie request was needed for this result.'};
   const text=(tag,value,css)=>{

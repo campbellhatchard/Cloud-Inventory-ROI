@@ -9,6 +9,18 @@ const persona = require('../../config/christie-persona.json');
 const VERSION = '1.0';
 const MAX_DEALS = 5;
 const MAX_OPTIONS = 7;
+const PROVIDER_FORMAT = {
+  type:'json_schema',
+  schema:{
+    type:'object',
+    additionalProperties:false,
+    required:['schemaVersion','selections'],
+    properties:{
+      schemaVersion:{type:'string',const:VERSION},
+      selections:{type:'array',items:{type:'string',pattern:`^o[1-${MAX_DEALS}]a[1-${MAX_OPTIONS}]$`}}
+    }
+  }
+};
 const MAX_QUESTION = 600;
 const WINDOWS = ['past','today','30','60','90','beyond','undated'];
 const WINDOW_LABELS = {past:'Overdue',today:'Today','30':'1–30 days','0-30':'0–30 days (including today)',
@@ -330,21 +342,27 @@ function providerRequest(offered,intent,mode) {
       workflow:option.source?.label||null,criterion:Object.hasOwn(STAGE_BY_REQUIREMENT,option.criterionId)?option.criterionId:null,
       proofType:['DERIVED','CUSTOMER_EVIDENCE','HYBRID'].includes(option.evidence)?option.evidence:null}))
   }))});
-  return {system,messages:[{role:'user',content}],bytes:Buffer.byteLength(content),maxTokens:350};
+  return {system,messages:[{role:'user',content}],bytes:Buffer.byteLength(content),maxTokens:350,outputFormat:PROVIDER_FORMAT};
 }
 
 function providerSelections(result,offered) {
+  const invalid = failureCode => Object.assign(capabilityError(502,'INVALID_RESPONSE'),{failureCode});
+  if(result?.stop_reason==='max_tokens')throw invalid('OUTPUT_TRUNCATED');
+  if(result?.stop_reason==='refusal')throw invalid('PROVIDER_REFUSAL');
   const opts=new Map(offered.flatMap(entry=>entry.options.map(option=>[option.ref,option])));
   if(!Array.isArray(result?.content)||result.content.length!==1||result.content[0]?.type!=='text')
-    throw capabilityError(502,'INVALID_RESPONSE');
+    throw invalid('CONTENT_BLOCKS');
+  if(result.stop_reason!=='end_turn')throw invalid('UNEXPECTED_STOP_REASON');
   const raw=result.content[0].text;
-  if(typeof raw!=='string'||raw.length>1200)throw capabilityError(502,'INVALID_RESPONSE');
+  if(typeof raw!=='string')throw invalid('CONTENT_BLOCKS');
+  if(Buffer.byteLength(raw)>1200)throw invalid('OUTPUT_TOO_LARGE');
   let answer;
-  try{answer=JSON.parse(raw);}catch(_){throw capabilityError(502,'INVALID_RESPONSE');}
-  if(result.stop_reason==='max_tokens'||!answer||Object.keys(answer).length!==2||answer.schemaVersion!==VERSION||!Array.isArray(answer.selections)||answer.selections.length>5||
-    answer.selections.some(id=>typeof id!=='string'||!opts.has(id)))throw capabilityError(502,'INVALID_RESPONSE');
+  try{answer=JSON.parse(raw);}catch(_){throw invalid('OUTPUT_JSON');}
+  if(!answer||Object.keys(answer).length!==2||answer.schemaVersion!==VERSION||!Array.isArray(answer.selections)||
+    answer.selections.length>MAX_DEALS||answer.selections.some(id=>typeof id!=='string'))throw invalid('OUTPUT_SCHEMA');
+  if(answer.selections.some(id=>!opts.has(id)))throw invalid('UNKNOWN_ACTION_ID');
   const picked=answer.selections.map(id=>opts.get(id));
-  if(new Set(picked.map(option=>option.baseId)).size!==picked.length)throw capabilityError(502,'INVALID_RESPONSE');
+  if(new Set(picked.map(option=>option.baseId)).size!==picked.length)throw invalid('DUPLICATE_DEAL_SELECTION');
   return picked;
 }
 
@@ -378,7 +396,7 @@ function present(context,request,selection,offered,picked,providerStatus) {
     asOf:context.asOf,today:context.today,timeZone:context.timeZone,notice:selection.notice||null,intent:selection.intent||null,
     followed:!!selection.followed,
     coverage:{total:clarification?null:total,detailed,matched,excluded:matched-detailed,method:request.mode==='ask'?'Current question and authorized source records':'Canonical priority order',
-      providerDetailed:['complete','invalid_response','timeout','rate_limited'].includes(providerStatus)?offered.filter(entry=>entry.options.length).length:0},
+      providerDetailed:['complete','no_selection','invalid_response','timeout','rate_limited'].includes(providerStatus)?offered.filter(entry=>entry.options.length).length:0},
     providerStatus,providerSelections:picked.length,summary:clarification?null:context.summary,closing,priority,commitments,assistance,
     closingScope:selection.window?{window:selection.window,label:WINDOW_LABELS[selection.window],matches:closingMatches}:null,
     facts:selection.entries.map(entry=>entry.facts),week:{...week,activities:schedule},

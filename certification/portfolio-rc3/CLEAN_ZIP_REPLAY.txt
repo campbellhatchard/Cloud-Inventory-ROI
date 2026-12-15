@@ -1,0 +1,6 @@
+    ok 1 - Portfolio Analysis and Weekly Plan use the production structured transport and log safe validation metadata
+# tests 32
+# pass 32
+# fail 0
+# skipped 0
+# duration_ms 26284.5174

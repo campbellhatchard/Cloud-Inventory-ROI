@@ -4,6 +4,8 @@ const assert=require('node:assert/strict');
 const {randomBytes,randomUUID}=require('node:crypto');
 const {mkdir}=require('node:fs/promises');
 const path=require('node:path');
+const {mock}=require('node:test');
+const {mockPortfolioAnthropic,selectionEnvelope}=require('./fixtures/portfolio-anthropic.cjs');
 
 async function main(){
   const url=new URL(process.env.DATABASE_URL);
@@ -13,6 +15,17 @@ async function main(){
   const {query,pool}=require('../src/db');
   await require('../src/migrate').runMigrations();
   const {app}=require('../server');
+  const structuredFixture=process.env.PORTFOLIO_CHROME_MOCK_PROVIDER==='1';
+  const providerModes=[];
+  if(structuredFixture){
+    mockPortfolioAnthropic(mock,payload=>{
+      assert.equal(payload.output_config?.format?.type,'json_schema');
+      const context=JSON.parse(payload.messages[0].content);
+      providerModes.push(context.mode);
+      return {body:JSON.stringify(selectionEnvelope(context.deals.map(deal=>deal.options[0].id)))};
+    });
+    process.env.ANTHROPIC_API_KEY='local-mock-only';
+  }
   const qa='QA-6957-'+randomBytes(4).toString('hex');
   const password=randomBytes(24).toString('hex')+'Aa1!';
   const hash=await require('bcrypt').hash(password,8);
@@ -113,11 +126,14 @@ async function main(){
     await page.keyboard.press('Enter');
     await panel.getByRole('heading',{name:'Portfolio analysis'}).waitFor();
     assert.equal(coachCalls.length,1);
-    assert.match(await panel.getByRole('status').textContent(),/unavailable.*saved deal facts/);
+    const providerNotice=structuredFixture?/Christie reviewed the available actions/:/unavailable.*saved deal facts/;
+    assert.match(await panel.getByRole('status').textContent(),providerNotice);
     assert.equal(await page.evaluate(()=>document.activeElement.textContent),'Portfolio analysis');
     await capture('analysis-1440');
     await panel.getByRole('button',{name:'Build my weekly plan'}).click();
     await panel.getByRole('heading',{name:'Weekly execution plan'}).waitFor();
+    assert.match(await panel.getByRole('status').textContent(),providerNotice);
+    if(structuredFixture)assert.deepEqual(providerModes,['analysis','weekly']);
     await panel.getByRole('button',{name:'Copy weekly plan'}).click();
     assert.match(await page.evaluate(()=>navigator.clipboard.readText()),/As of.*opportunities[\s\S]+Proposed internal activities[\s\S]+Suggested owner[\s\S]+Existing saved commitments/);
     await capture('weekly-plan');
@@ -247,7 +263,7 @@ async function main(){
     await page.goBack();
     assert.equal(await page.getByText('Field inventory optimization',{exact:true}).count(),0);
     assert.deepEqual(errors,[]);
-    console.log('Installed Chrome: analysis, plan, copy, chat, follow-up, source, stale recovery, keyboard and five widths passed.');
+    console.log('Installed Chrome: analysis, plan, copy, chat, follow-up, source, stale recovery, keyboard and five widths passed. Provider: '+(structuredFixture?'mocked structured success':'unconfigured fallback')+'.');
   }finally{
     await browser.close();
     await new Promise(resolve=>server.close(resolve));

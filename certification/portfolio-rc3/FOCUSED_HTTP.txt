@@ -1,0 +1,7 @@
+    ok 1 - Portfolio Analysis and Weekly Plan use the production structured transport and log safe validation metadata
+ok 1 - PC-T008/T009/T021/T031/T034/T045–048/T059/T064: real HTTP/PostgreSQL role and saved-data boundaries
+# tests 2
+# pass 2
+# fail 0
+# skipped 0
+# duration_ms 29873.3965

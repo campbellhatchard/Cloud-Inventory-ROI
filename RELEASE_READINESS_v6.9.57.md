@@ -1,5 +1,5 @@
-# Pre-deployment readiness for v6.9.57-RC2
+# Pre-deployment readiness for v6.9.57-RC3
 
-Conditional local handoff. The two corrective behaviors were exercised using the production service, PostgreSQL-backed HTTP and installed Chrome. Read-only source behavior and authenticated scope were evaluated on synthetic records. See the QA results and focused matrix for explicit limits.
+The RC3 provider correction is verified locally using the production transport with deterministic Anthropic response fixtures. The RC2 focused matrix and related reports remain historical evidence. See the RC3 report and machine release gates for current results.
 
-Real provider and isolated R2 evidence require approved local configurations. The native replay and accessibility evidence are representative, and the performance report distinguishes completed timings from outstanding measurements. Live Render and production certification are deferred by Product Owner direction. Final production classification remains with the Product Owner.
+Real Anthropic execution and isolated R2 are unverified for this candidate. After deployment, check that Portfolio Analysis and Weekly Plan each accept a provider selection, using the RC3 provider report for log interpretation. Final production classification remains with the Product Owner.
