@@ -102,6 +102,9 @@ def main():
             if '"reachable":false' in error:
                 tour_failures.append(case)
                 parent_dispositions.append({"case": case, "obstructionReproduced": True})
+            elif "next.evaluate" in error and "document.activeElement===el" in error:
+                parent_dispositions.append({"case": case, "obstructionReproduced": False,
+                                            "laterFailure": "Known Next keyboard-focus loss"})
             else:
                 # The tour case also checks GBP labels after reload. A known
                 # currency failure there must not be counted as an obstruction.
