@@ -974,7 +974,8 @@ async function _doSave(v, dataBlob, baseId, note) {
       customerId:saved.customerId||window.currentScenarioCustomerId||null,
       name:saved.name||v.name,
       version:Number(saved.version||1),
-      isCurrent:true
+      isCurrent:true,
+      canSaveVersion:true
     };
     window._appliedValueDrafts = {};
     window._scenarioLoaded = true;
@@ -1054,7 +1055,8 @@ async function loadScenario(id, options = {}) {
       customerId: fullData.customer_id || scenario?.customerId || null,
       name: fullData.name || inputs.name || scenario?.name || 'Untitled',
       version: Number(fullData.version || scenario?.version || 1),
-      isCurrent: fullData.is_current !== false
+      isCurrent: fullData.is_current !== false,
+      canSaveVersion: fullData.canSaveVersion === true
     };
     const cid = (fullData && fullData.customer_id)
              || (scenario && scenario.customerId)

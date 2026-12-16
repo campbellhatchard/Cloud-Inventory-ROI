@@ -180,7 +180,7 @@ function initUxEnhancements() {
     const origSave = window.saveScenario;
     window.saveScenario = async function(...args) {
       const r = await origSave.apply(this, args);
-      markSaved();
+      if (r) markSaved();
       return r;
     };
     window.saveScenario._uxSaveWrapped = true;

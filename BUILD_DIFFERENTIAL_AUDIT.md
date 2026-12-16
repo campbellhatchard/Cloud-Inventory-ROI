@@ -1,3 +1,13 @@
+# Cloud Inventory ROI v6.9.57 final differential audit
+
+The final build is derived from the verified 994-file RC4 import `87858bbc52645b558d8da4e6a2910094a7fcda03`. `src/routes/scenarios.js` now applies the existing scenario edit authority alongside its owner and Admin write boundary. The save response carries the transaction's final PostgreSQL JSON projection, including immutable Value History provenance. The scenario read supplies the same authority to `public/app.js`, `public/app-context.js` and `public/versioning.js`, so direct loads keep shared viewers' save controls disabled. `public/index.html` versions those three scripts together.
+
+Permanent HTTP coverage compares the response with both the saved row and a subsequent read, and checks that a shared viewer can open but cannot save a new version. The inherited static production assertion now traces the final saved projection through the history writer. Two standalone installed-Chrome test runners cover calculator persistence and Christie role/provider behavior. The remaining changes are release lineage, reports, and evidence.
+
+No production file was removed. No migration was added or edited. The shared authorization policy and supported role representations, Christie selection and provider implementation, all 29 output definitions, ROI formulas, dependency lock, and Render configuration are inherited from RC4. SE Solution Fit retains its cross-account capability only for Solution Fit discovery, creation, viewing, and editing.
+
+---
+
 # Cloud Inventory ROI v6.9.56 Differential Audit
 
 ## v6.9.56 differential
@@ -162,3 +172,6 @@ Christie Portfolio Coach extends the personal My Deals projection with optional 
 The browser adds the Coach panel and guarded navigation. The server extends the existing provider transport with an optional timeout signal and strict error handling for this caller. Application-generated text, authorized source links and deterministic Deal Health rank remain outside provider control. Metrics are aggregate request metadata only.
 
 No ROI formula, schema/migration, active output owner, authorization matrix, dependency resolution or service configuration change is part of this differential. Version, help, test monotonicity, pipeline artifact names and release documentation are updated.
+
+## v6.9.57-RC4 (2026-12-15)
+Exact RC3 archive SHA-256 92D5589E5DD0CB391F57391177A26F0F9E4C890A95BFDD2CE0D1BD9DEA20A003; source ZIP revision 53cbd37d5d1b3b4a9e02287371a646a4cf8b1761, reported deployed commit 104a1e4 (not independently reconciled). Exact import baseline 31b49159babd485ad802ef597019ce32c364e8a1. Only four production browser files modified for RC3-QA-01; no backend, schema, provider, role, Deal Health, ROI engine, dependency-lock or Render config source changes. New permanent tests and gate wiring, updated lineage and evidence. Review the candidate-specific report and evidence under certification/portfolio-rc4. Local execution was constrained; no production readiness approval implied.

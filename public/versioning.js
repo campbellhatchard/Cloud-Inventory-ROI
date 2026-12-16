@@ -13,6 +13,10 @@
    existing scenarios) or saves directly.
    ───────────────────────────────────────── */
 async function saveScenarioWithVersion(skipDialog) {
+  if (document.body.classList.contains('customer-readonly') || window.CIAppContext?.canWriteScenario?.() === false) {
+    showToast('This customer is read-only.');
+    return null;
+  }
   const v = getVals(), r = calcROI(v);
 
   /* The server persists ROI Model v2.8. A legacy scenario must use the

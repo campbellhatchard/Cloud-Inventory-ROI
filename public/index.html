@@ -1547,7 +1547,7 @@
 <script src="competitive-context.js"></script>
 <script src="app-alerts.js"></script>
 <script src="workspace-context.js"></script>
-<script src="app.js"></script>
+<script src="app.js?v=6.9.57-final"></script>
 <script src="features.js"></script>
 <script src="narrative.js"></script>
 <script src="transient-overlays.js"></script>
@@ -1558,7 +1558,7 @@
 <script src="prospect-evidence-summary.js"></script>
 <script src="discovery.js"></script>
 <script src="impact-map.js"></script>
-<script src="versioning.js"></script>
+<script src="versioning.js?v=6.9.57-final"></script>
 <!-- PowerPoint runtime: JSZip must load before the browser PptxGenJS bundle. -->
 <script src="/jszip.min.js"></script>
 <script src="/pptxgen.min.js"></script>
@@ -1568,13 +1568,13 @@
 <script src="pptx-export.js"></script>
 <script src="companies.js"></script>
 <script src="customer-gate.js"></script>
-<script src="ux-enhancements.js"></script>
+<script src="ux-enhancements.js?v=6.9.57-rc4"></script>
 <script>const APP_VERSION="6.9.57";</script>
 <script src="version-history.js"></script>
 <script src="calc-wizard.js"></script>
 <script src="ai-session.js"></script>
 <script src="customer-switcher.js"></script>
-<script src="app-context.js"></script>
+<script src="app-context.js?v=6.9.57-final"></script>
 <script src="customer-setup-core.js"></script>
 <script src="customer-setup.js"></script>
 <script src="application-knowledge.js"></script>
@@ -3089,10 +3089,20 @@ function _showUnsavedBanner() {
   bar.id = 'unsavedBanner';
   bar.style.cssText = 'position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:9999;background:var(--navy);border:1.5px solid #F59E0B;border-radius:10px;padding:10px 18px;display:flex;align-items:center;gap:14px;box-shadow:0 4px 24px rgba(0,0,0,.25);font-size:13px;color:rgba(255,255,255,.9);white-space:nowrap;';
   bar.innerHTML = '<span style="color:#F59E0B;">⚠</span> You have unsaved changes.'
-    + ' <button onclick="switchTab(\'calc\');document.getElementById(\'unsavedBanner\')?.remove();" style="background:#F59E0B;color:#1E2931;border:none;border-radius:6px;padding:4px 12px;font-size:12px;font-weight:700;cursor:pointer;">Save now</button>'
+    + ' <button data-context-action="save" onclick="saveUnsavedScenario()" style="background:#F59E0B;color:#1E2931;border:none;border-radius:6px;padding:4px 12px;font-size:12px;font-weight:700;cursor:pointer;">Save now</button>'
     + ' <button onclick="this.closest(\'#unsavedBanner\').remove();" style="background:none;border:none;color:rgba(255,255,255,.5);font-size:16px;cursor:pointer;padding:0 2px;">✕</button>';
   document.body.appendChild(bar);
+  window.CIAppContext?.sync();
   setTimeout(() => bar.remove(), 7000);
+}
+async function saveUnsavedScenario() {
+  switchTab('calc');
+  window.CIAppContext?.sync();
+  const save = document.getElementById('calcSaveBtn');
+  if (!save || save.disabled) return null;
+  const saved = await window.saveScenario();
+  if (saved) document.getElementById('unsavedBanner')?.remove();
+  return saved;
 }
 /* Escape closes the active modal.
    Covers all dynamically created modals (version history, diff, template

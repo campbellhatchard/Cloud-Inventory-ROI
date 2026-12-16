@@ -338,3 +338,60 @@ test('PC-T034/T049/T058/T059: late data, revocation, duplicate, timeout and canc
   good.state.actor={...actor,role:'se',roleKeys:['se']};
   await assert.rejects(good.coach.resolveSource(actor,{actionId:accepted.priority[0].next.id}),{code:'FORBIDDEN'});
 });
+
+// RC4 gate: exercise the same service in both operator modes without a real
+// provider or database. The portfolio loader supplies the scoped projection;
+// live cross-account filtering and closed-stage persistence remain HTTP/DB gates.
+for (const mode of ['analysis','weekly']) {
+  for (const [label, primary, keys, permitted] of [
+    ['Rep','rep',['rep'],true],
+    ['Rep + Sales Leader','rep',['rep','sales_manager'],true],
+    ['Rep + SE','rep',['rep','se'],true],
+    ['SE only','se',['se'],false],
+    ['Admin only','admin',['admin'],false],
+    ['legacy rep primary plus leader key','rep',['sales_manager'],true],
+  ]) {
+    test('RC4 '+mode+' role projection: '+label, async()=>{
+      const {coach,state}=harness([deal(1),deal(2)]);
+      const user={...actor,role:primary,roleKeys:keys};
+      state.actor=user;
+      if(!permitted){
+        await assert.rejects(coach.generate(user,{mode,timeZone:'America/Chicago'}),{code:'FORBIDDEN'});
+        assert.equal(state.calls,0);assert.equal(state.reads,0);return;
+      }
+      const result=await coach.generate(user,{mode,timeZone:'America/Chicago'});
+      assert.equal(result.providerStatus,'complete');assert.equal(result.providerSelections,2);
+      assert.deepEqual(result.facts.map(f=>f.baseId),[id(1),id(2)]);
+      assert.equal(state.calls,1);
+    });
+  }
+  test('RC4 '+mode+' empty scoped projection does not request a provider',async()=>{
+    const {run,state}=harness([]);
+    const result=await run({mode});
+    assert.equal(result.providerStatus,'not_requested');
+    assert.equal(result.providerSelections,0);
+    assert.equal(state.calls,0);
+    assert.deepEqual(result.facts,[]);
+  });
+  for(const [label, response, status, code] of [
+    ['empty selection',()=>choice(),'no_selection',null],
+    ['unknown action',()=>choice('unknown_action'),'invalid_response','UNKNOWN_ACTION_ID'],
+    ['timeout',()=>new Promise(()=>{}),'timeout','PROVIDER_TIMEOUT']
+  ]){
+    test('RC4 '+mode+' controlled '+label+' retains governed suggestions and diagnostics',async()=>{
+      const events=[];
+      const {run}=harness([deal(1),deal(2)],{providerMs:15,metrics:event=>events.push(event),
+        callProvider:async(_messages,_system,_tokens,options)=>{
+          Object.assign(options.diagnostics,{requestId:'fixture-only',model:'fixture',httpStatus:200});
+          return response();
+        }});
+      const result=await run({mode});
+      assert.equal(result.providerStatus,status);
+      assert.equal(result.providerSelections,0);
+      assert.equal(result.priority.length,2);
+      assert.ok(result.priority.every(entry=>entry.next?.source));
+      assert.equal(events.length,1);assert.equal(events[0].status,status);
+      assert.equal(events[0].failureCode,code);assert.equal(events[0].selectionCount,0);
+    });
+  }
+}

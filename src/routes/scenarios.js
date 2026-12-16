@@ -52,6 +52,12 @@ async function authorizedScenario(user,id,mode='view'){
   return rows[0]||{error:'Scenario not found.',status:404};
 }
 
+async function canSaveScenarioVersion(user, scenario, dataQuery = query) {
+  if (scenario.owner_id !== user.id && !hasRole(user, 'admin')) return false;
+  const access = await scenarioAccess(user, scenario.id, 'edit', dataQuery);
+  return access.allowed;
+}
+
 async function captureScenarioValueHistory(client,{scenario,sourceScenarioId,data,userId}){
   const rows=buildSnapshotRows(data),ids=rows.map(x=>x.originEventId).filter(Boolean);
   const events=ids.length?(await client.query(`SELECT e.*,u.is_active AS internal_actor_valid FROM roi_value_events e LEFT JOIN users u ON u.id=e.actor_user_id WHERE e.id=ANY($1::uuid[]) AND e.base_id=$2`,[ids,scenario.base_id])).rows:[];
@@ -72,7 +78,8 @@ async function captureScenarioValueHistory(client,{scenario,sourceScenarioId,dat
     fieldStates[row.canonicalInput]=row.fieldState;fieldProvenance[row.canonicalInput]={...(row.provenance||{}),eventId:origin||undefined};
     await client.query(`INSERT INTO scenario_roi_value_snapshots(scenario_id,base_id,scenario_version,canonical_input,value_text,normalized_value,unit,currency,field_state,provenance,origin_event_id,captured_at) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12)`,[scenario.id,scenario.base_id,scenario.version,row.canonicalInput,row.valueText,row.normalizedValue,row.unit,row.currency,row.fieldState,JSON.stringify(fieldProvenance[row.canonicalInput]),origin,scenario.created_at||new Date()]);
   }
-  await client.query(`UPDATE scenarios SET data=jsonb_set(jsonb_set(data,'{fieldStates}',$2::jsonb,true),'{fieldProvenance}',$3::jsonb,true) WHERE id=$1`,[scenario.id,JSON.stringify(fieldStates),JSON.stringify(fieldProvenance)]);
+  const {rows:[saved]}=await client.query(`UPDATE scenarios SET data=jsonb_set(jsonb_set(data,'{fieldStates}',$2::jsonb,true),'{fieldProvenance}',$3::jsonb,true) WHERE id=$1 RETURNING data`,[scenario.id,JSON.stringify(fieldStates),JSON.stringify(fieldProvenance)]);
+  return saved.data;
 }
 
 const WHY_META_KEYS=Object.freeze({threeWhysAct:'whyChange',threeWhysCi:'whyCloudInventory',threeWhysNow:'whyNow'});
@@ -415,7 +422,7 @@ router.get('/:id', async (req, res) => {
       detail: { name: rows[0].name, company: rows[0].company }, ipAddress: req.ip
     });
 
-    res.json(presentScenario(rows[0]));
+    res.json({ ...presentScenario(rows[0]), canSaveVersion: await canSaveScenarioVersion(req.user, rows[0]) });
   } catch (err) {
     console.error('Get scenario error:', err.message);
     res.status(500).json({ error: 'Failed to load scenario.' });
@@ -588,15 +595,14 @@ router.post('/', async (req, res) => {
       if (resolvedBaseId) {
         /* Versioning an existing scenario — verify ownership */
         const { rows: existing } = await client.query(
-          `SELECT id, version, owner_id, customer_id, shared_with FROM scenarios
+          `SELECT id, version, owner_id, customer_id FROM scenarios
            WHERE base_id = $1 AND deleted_at IS NULL
            ORDER BY version DESC LIMIT 1`,
           [resolvedBaseId]
         );
 
         if (existing.length) {
-          const explicitlyShared=(existing[0].shared_with||[]).some(id=>String(id)===String(req.user.id));
-          if (existing[0].owner_id !== req.user.id && !explicitlyShared && !hasRole(req.user,'admin')) {
+          if (!await canSaveScenarioVersion(req.user, existing[0], client.query.bind(client))) {
             throw Object.assign(new Error('Access denied.'), { status: 403 });
           }
           nextVersion = (existing[0].version || 1) + 1;
@@ -735,7 +741,7 @@ router.post('/', async (req, res) => {
       /* Preserve exactly what this version used. This may append a rep_updated
          safety event and downgrade a mismatched customer claim, but never
          changes any ROI formula or any prior scenario. */
-      await captureScenarioValueHistory(client,{scenario:rows[0],sourceScenarioId,data:dataWithMetrics,userId:req.user.id});
+      rows[0].data=await captureScenarioValueHistory(client,{scenario:rows[0],sourceScenarioId,data:dataWithMetrics,userId:req.user.id});
 
       if(sourceGovernance){
         await client.query(`INSERT INTO scenario_stage_governance
@@ -756,7 +762,6 @@ router.post('/', async (req, res) => {
       /* The response carries the exact projection that was persisted. The
          browser must adopt this object after save rather than continuing to
          display a pre-save calculation from a stale tab or model version. */
-      rows[0].data=dataWithMetrics;
 
       return { row: rows[0], recomputeDiscrepancy, adminOnBehalfOwner };
     });

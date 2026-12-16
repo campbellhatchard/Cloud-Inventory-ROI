@@ -154,6 +154,45 @@ describe('HTTP API integration', { skip: HAS_DB ? false : 'DATABASE_URL not set 
     if (data && data.annualBenefit !== undefined) {
       assert.ok(Number(data.annualBenefit) > 0, 'server should compute a positive annual benefit');
     }
+    const reloaded = await api('/api/scenarios/' + id, { token: adminToken });
+    assert.strictEqual(reloaded.status, 200);
+    assert.strictEqual(reloaded.json.canSaveVersion, true);
+    assert.ok(data.fieldProvenance.revenue.eventId, 'the immediate response must include the persisted origin event');
+    assert.deepStrictEqual(data.fieldProvenance, reloaded.json.data.fieldProvenance);
+    assert.deepStrictEqual(data.fieldStates, reloaded.json.data.fieldStates);
+
+    const db = require('../src/db');
+    const { rows: [persisted] } = await db.query('SELECT data FROM scenarios WHERE id=$1', [id]);
+    assert.deepStrictEqual(data, persisted.data);
+    const { randomUUID } = require('node:crypto');
+    const suffix = randomUUID().slice(0, 12);
+    const viewerName = 'qa-view-' + suffix;
+    const viewerPassword = randomUUID() + 'Aa1!';
+    const viewerHash = await require('bcrypt').hash(viewerPassword, 4);
+    const { rows: [viewer] } = await db.query(
+      "INSERT INTO users(username,email,password_hash,role,roles,first_login) VALUES($1,$2,$3,'rep',ARRAY['rep'],FALSE) RETURNING id",
+      [viewerName, viewerName + '@example.invalid', viewerHash]
+    );
+    try {
+      const shared = await api('/api/scenarios/' + id + '/share', { method: 'PATCH', token: adminToken, body: { shareWith: [viewer.id] } });
+      assert.strictEqual(shared.status, 200);
+      const signedIn = await api('/api/auth/login', { method: 'POST', body: { username: viewerName, password: viewerPassword } });
+      assert.strictEqual(signedIn.status, 200);
+      const token = signedIn.json.token;
+      const view = await api('/api/scenarios/' + id, { token });
+      assert.strictEqual(view.status, 200);
+      assert.strictEqual(view.json.canSaveVersion, false);
+      const versions = () => db.query('SELECT id,version,is_current,customer_id,owner_id,data FROM scenarios WHERE base_id=$1 ORDER BY version', [baseId]).then(result => result.rows);
+      const before = await versions();
+      const denied = await api('/api/scenarios', {
+        method: 'POST', token, body: { baseId, name: inputs.name, company: inputs.company, data: { ...inputs, revenue: 250000 } }
+      });
+      assert.strictEqual(denied.status, 403);
+      assert.deepStrictEqual(await versions(), before, 'read-only version save must leave the opportunity unchanged');
+    } finally {
+      await api('/api/scenarios/' + id + '/share', { method: 'PATCH', token: adminToken, body: { shareWith: [] } });
+      await db.query('DELETE FROM users WHERE id=$1', [viewer.id]);
+    }
 
     // The legacy group outcome writer is permanently retired. Closure must use
     // Buyer Readiness, even when the caller supplies a formerly valid payload.

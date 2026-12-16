@@ -1,3 +1,15 @@
+# Cloud Inventory ROI v6.9.57 final baseline inheritance audit
+
+The sole application baseline is `cloud-inventory-roi-v6.9.57-RC4-render-ready.zip` with SHA-256 `4D2645B7656505ABA89096399D90B54DBF7315CD76B915C7D151910B5F477F0E`. Checksum verification preceded a fresh extraction. The exact 994-file import was committed as `87858bbc52645b558d8da4e6a2910094a7fcda03`. The original RC4 archive was built at `afa39ecbd54b853e4ac15515ad56f432cc60ba2b`. The included RC4 lineage records its RC3 archive and source revision. Render's historical RC3 deployment `104a1e4` is a separate recorded identity.
+
+Application 6.9.57 retains ROI Model v2.8 (28), Brand System 1.0, Application Knowledge 1.0, Christie Persona 1.0, migrations 001–046, all 90 permanent protections, the locked dependencies, and the 29 active output registry entries. Customer Business Case continues to use the frozen public projection. Executive and Proposal use the canonical story and governed export paths. The Champion Pack remains retired. Battlecard export uses the approved saved revision. Solution Fit uses saved customer-scoped product, application, gap, and evidence authority.
+
+SE Solution Fit Scope. Sales Engineers have cross-account access to all active customers for Solution Fit discovery, creation, viewing, and editing only. This capability grants no general customer, scenario, or opportunity access.
+
+RC3-QA-02 remains deferred to the separate Sales Leader authorization initiative. Historical PS Turnover, blank-gap autosave, presentation, R2, and production deployment observations are retained for disposition in the final report.
+
+---
+
 # Cloud Inventory ROI v6.9.55 Baseline Inheritance Audit
 
 ## v6.9.56 authoritative import
@@ -344,3 +356,6 @@ The attached `cloud-inventory-roi-v6.9.56-render-ready.zip` was extracted into a
 An independent baseline run on Node 22.22.0, npm 10.9.0 and disposable PostgreSQL 16.15 produced 37 passing gates and one R2 gate not tested. The full suite reported 804 passes, PostgreSQL 81, production locks 450 and the output matrix 30. These suites overlap. See the v6.9.57 QA report for candidate evidence and the original My Deals browser replay.
 
 ROI Model v2.8, modelVersion 28, migrations through 046, brand, application knowledge, Christie persona and the active output registry are inherited. The prior live PS Turnover Package and associated presentation/autosave findings remain open under the inherited defect ledger.
+
+## v6.9.57-RC4 (2026-12-15)
+Exact RC3 archive SHA-256 92D5589E5DD0CB391F57391177A26F0F9E4C890A95BFDD2CE0D1BD9DEA20A003; source ZIP revision 53cbd37d5d1b3b4a9e02287371a646a4cf8b1761, reported deployed commit 104a1e4 (not independently reconciled). Exact import baseline 31b49159babd485ad802ef597019ce32c364e8a1. Only four production browser files modified for RC3-QA-01; no backend, schema, provider, role, Deal Health, ROI engine, dependency-lock or Render config source changes. New permanent tests and gate wiring, updated lineage and evidence. Review the candidate-specific report and evidence under certification/portfolio-rc4. Local execution was constrained; no production readiness approval implied.

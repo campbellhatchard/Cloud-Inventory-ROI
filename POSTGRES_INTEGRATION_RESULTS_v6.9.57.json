@@ -1,8 +1,8 @@
 {
   "release": "6.9.57",
-  "generatedAt": "2026-12-15T17:09:05.078Z",
+  "generatedAt": "2026-12-15T22:50:09.137Z",
   "databaseUrlPresent": true,
-  "databaseName": "rc3_6957_test",
+  "databaseName": "rc4_final_gates_test",
   "postgresqlVersion": "PostgreSQL 16.15, compiled by Visual C++ build 1944, 64-bit",
   "node": "v22.22.0",
   "migration": {
@@ -38,6 +38,6 @@
   "cancelled": 0,
   "skipped": 0,
   "notTested": 0,
-  "durationMs": 527547,
+  "durationMs": 297114,
   "result": "PASS"
 }

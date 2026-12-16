@@ -1,3 +1,20 @@
+# Cloud Inventory ROI v6.9.57 final local certification
+
+Parent archive: `cloud-inventory-roi-v6.9.57-RC4-render-ready.zip`
+
+Parent SHA-256: `4D2645B7656505ABA89096399D90B54DBF7315CD76B915C7D151910B5F477F0E`
+
+Final archive: `cloud-inventory-roi-v6.9.57-render-ready.zip`. Application version 6.9.57, Node 22.22.0, 46 migrations, ROI Model v2.8 (28), Brand System 1.0, Application Knowledge 1.0 and Christie Persona 1.0. The final report records each result and any outstanding provider or permissions checks. The Product Owner controls deployment and production classification.
+
+## RC4 manifest (historical)
+
+Parent archive: `cloud-inventory-roi-v6.9.57-RC3-render-ready.zip`
+
+Parent SHA-256: `92D5589E5DD0CB391F57391177A26F0F9E4C890A95BFDD2CE0D1BD9DEA20A003`
+
+Corrective source candidate: `cloud-inventory-roi-v6.9.57-RC4-render-ready.zip`. RC3 archive source revision and reported deployment commit differ; see release-lineage.json and corrective certification report. Application version 6.9.57 remains; 46 migrations, Node 22.22.0 target, lockfile, ROI Model 28, all protected authorities and Render configuration preserved. Corrected formatted-input save and Save now; Sales Leader-only design is separate. Candidate must complete local browser/DB certification before Render deployment. See RC4_CORRECTIVE_CERTIFICATION_REPORT_v6.9.57.md.
+
+## Previous RC3 manifest (historical)
 # Cloud Inventory ROI v6.9.57-RC3
 
 Parent archive: `cloud-inventory-roi-v6.9.56-render-ready.zip`

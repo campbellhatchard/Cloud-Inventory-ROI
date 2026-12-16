@@ -17,7 +17,8 @@
     if (!doc) return false;
     const name = String(doc.getElementById('scenarioName')?.value || '').trim();
     if (!name || name === 'Unnamed scenario') return false;
-    return ['revenue', 'inventoryValue', 'userCount'].some(id => Number(doc.getElementById(id)?.value || 0) > 0);
+    // Use the same calculator reader as getVals() and the save handler.
+    return typeof root?.g === 'function' && ['revenue', 'inventoryValue', 'userCount'].some(id => root.g(id) > 0);
   }
 
   function derive(snapshot = {}) {
@@ -44,12 +45,17 @@
     if (!available) control.setAttribute('tabindex', '-1'); else control.removeAttribute('tabindex');
   }
 
+  function canWriteScenario() {
+    return !root?.document?.body.classList.contains('customer-readonly')
+      && root?._calcLoadedScenarioMeta?.canSaveVersion !== false;
+  }
+
   function sync() {
     if (!root || !root.document) return STATES.NO_CUSTOMER;
     const current = snapshot();
     const state = derive(current);
     root.document.body.dataset.appContext = state;
-    const canSave = !root.document.body.classList.contains('customer-readonly')
+    const canSave = canWriteScenario()
       && (state === STATES.WORKING_UNSAVED || state === STATES.SAVED || state === STATES.DIRTY_SAVED);
     const canUseSavedOutputs = state === STATES.SAVED;
     root.document.querySelectorAll('[data-context-action="save"]').forEach(node => setAction(node, canSave, false));
@@ -81,7 +87,7 @@
     return false;
   }
 
-  const api = { STATES, derive, snapshot, sync, requireSaved, hasValidWorkingScenario };
+  const api = { STATES, derive, snapshot, sync, requireSaved, hasValidWorkingScenario, canWriteScenario };
   if (root && root.document) {
     root.addEventListener('load', sync);
     root.document.addEventListener('input', event => {

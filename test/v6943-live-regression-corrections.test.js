@@ -63,7 +63,7 @@ test('customer switching, Executive, Proposal and AI consumers all enforce the a
 
 test('scenario save returns and adopts the exact server-authoritative ROI projection',()=>{
   const route=read('src/routes/scenarios.js'),app=read('public/app.js'),versioning=read('public/versioning.js');
-  assert.match(route,/rows\[0\]\.data=dataWithMetrics/);
+  assert.match(route,/rows\[0\]\.data=await captureScenarioValueHistory/);
   assert.match(app,/if \(saved\.data && typeof loadFromObject === 'function'\)/);
   assert.match(app,/loadFromObject\(saved\.data\)/);
   assert.match(app,/window\._roiModelVersion = Number\(saved\.data\.modelVersion\) \|\| 28/);

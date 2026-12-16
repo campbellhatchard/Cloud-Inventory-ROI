@@ -27,6 +27,7 @@ const COMMANDS = [
   command('r2-integration', 'npm run test:r2', npm('run', 'test:r2'), { r2Only: true }),
   command('full-test-suite', 'npm test', npm('test')),
   command('my-deals', 'node --test test/v6956-my-deals.test.js', [process.execPath, ['--test', 'test/v6956-my-deals.test.js']]),
+  command('rc4-calculator-save', 'node --test test/v6957-rc4-calculator-save.test.js', [process.execPath, ['--test', 'test/v6957-rc4-calculator-save.test.js']]),
   command('christie-portfolio', 'node --test test/v6957-portfolio-coach.test.js', [process.execPath, ['--test', 'test/v6957-portfolio-coach.test.js']]),
   command('v6954-buyer-evidence-proposal-alignment', 'npm run test:v6954', npm('run', 'test:v6954')),
   command('v6953-jpp-date-boundary', 'npm run test:v6953', npm('run', 'test:v6953')),
