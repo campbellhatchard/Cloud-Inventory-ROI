@@ -89,7 +89,9 @@ async function setup(id, name=id) {
   const start=page.getByRole('button',{name:'Start Customer Setup',exact:true});
   if (await start.isVisible()) await start.click();
   else {
-    await page.getByRole('button',{name:'Switch customer',exact:true}).click();
+    // Use the calculator toolbar control. The duplicate context-header
+    // control can be covered by application notifications after a reload.
+    await page.locator('#calcSwitchCustomerBtn').click();
     await page.getByRole('button',{name:/Create New Customer/}).click();
   }
   const dialog=page.getByRole('dialog',{name:'Customer Setup'});
