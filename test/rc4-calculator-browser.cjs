@@ -55,7 +55,22 @@ async function login(target) {
   await help.waitFor({state:'visible',timeout:4000}).catch(()=>{});
   if(await help.isVisible())await help.click();
   if(await skip.isVisible())await skip.click();
+  await customerContextReady(pg);
   return {ctx,pg};
+}
+
+async function customerContextReady(pg) {
+  await pg.evaluate(() => window._authReady);
+  // Reload restores the last customer asynchronously after the first scenario
+  // response. A visible gate alone is not a settled customer workspace.
+  await pg.waitForFunction(() => {
+    if (!window._scenarioLoadResolved || _scenariosLoading || window._workspaceLoading) return false;
+    const user = window.ciAuth.getUser();
+    const key = `ci_customer_recent:${user.id || user.username || 'user'}:active`;
+    const saved = JSON.parse(sessionStorage.getItem(key) || 'null');
+    if (!saved?.customerId) return window._activeCustomerRestoreAttempted === true;
+    return String(window.currentScenarioCustomerId || window._currentCustomerId || '') === String(saved.customerId);
+  });
 }
 
 function responseFor(pg, method, path) {
@@ -69,6 +84,7 @@ async function saveWith(pg, click) {
 
 async function setup(id, name=id) {
   const company='RC4 QA '+run+' '+id;
+  await customerContextReady(page);
   await page.getByRole('button',{name:/ROI Calculator/}).click();
   const start=page.getByRole('button',{name:'Start Customer Setup',exact:true});
   if (await start.isVisible()) await start.click();
@@ -105,6 +121,7 @@ async function openSaved(pg, name, id) {
 async function reopen(pg,name,id) {
   await pg.reload({waitUntil:'domcontentloaded',timeout:90000});
   await pg.locator('#scenarioName').waitFor({state:'attached'});
+  await customerContextReady(pg);
   await openSaved(pg,name,id);
 }
 async function readValueHistory(pg,id,field){
@@ -129,6 +146,7 @@ async function rowBy(company) {
 async function discardBeforeNext() {
   await page.reload({waitUntil:'domcontentloaded',timeout:90000});
   await page.getByRole('button',{name:/ROI Calculator/}).waitFor();
+  await customerContextReady(page);
 }
 function test(name, callback) {jobs.push([name,callback]);}
 

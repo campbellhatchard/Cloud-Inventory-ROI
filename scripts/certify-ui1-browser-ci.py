@@ -36,6 +36,7 @@ def database(name):
 
 
 def run(label, source, command, db=None, extra=None, expected_failure=False):
+    print("Starting " + label, flush=True)
     env = ENV.copy()
     if db:
         env["DATABASE_URL"] = database(db)
@@ -47,6 +48,7 @@ def run(label, source, command, db=None, extra=None, expected_failure=False):
         result = subprocess.run(command, cwd=source, env=env,
                                 stdout=log, stderr=subprocess.STDOUT)
     RUNS.append({"name": label, "command": command, "exitCode": result.returncode})
+    print(label + ": exit " + str(result.returncode), flush=True)
     if not expected_failure:
         assert result.returncode == 0, label + " failed; inspect its captured log"
     return out
@@ -125,13 +127,19 @@ def main():
     assert not any(pg[k] for k in ["failed", "cancelled", "skipped", "notTested"])
     outputs = json.loads((ROOT / "OUTPUT_RUNTIME_RESULTS_v6.9.57.json").read_text())["results"]
     assert len(outputs) == 29 and all(r["executed"] and r["passed"] and r["artifactValidated"] for r in outputs)
+    failures = []
     for label, script, db, filename, expected in [
         ("calculator", "test/rc4-calculator-browser.cjs", "ui1_calculator_test", "calculator-browser-results.json", 22),
         ("christie", "test/rc4-christie-browser.cjs", "ui1_christie_test", "christie-role-fallback-results.json", 25),
     ]:
-        out = run(label, ROOT, ["node", script], db)
+        # Collect both independent matrices even when the first one fails.
+        # The final assertion remains strict: all 47 cases must pass.
+        out = run(label, ROOT, ["node", script], db, expected_failure=True)
         result = json.loads((out / filename).read_text())
-        assert result["passed"] == expected and result["failed"] == result["skipped"] == 0
+        if RUNS[-1]["exitCode"] or result["passed"] != expected or result["failed"] or result["skipped"]:
+            failures.append({"matrix": label, "passed": result["passed"],
+                             "failed": result["failed"], "skipped": result["skipped"]})
+    assert not failures, json.dumps(failures)
 
 
 try:
