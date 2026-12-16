@@ -149,7 +149,7 @@ async function main(){
   const {app}=require('../server');
   server=await new Promise(resolve=>{const listener=app.listen(0,'127.0.0.1',()=>resolve(listener));});
   origin='http://127.0.0.1:'+server.address().port;
-  browser=await chromium.launch({channel:'chrome',headless:true});
+  browser=await chromium.launch({headless:true,...(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{channel:'chrome'})});
   const start=await snapshot();
 
   for(const [role] of roleSpecs){

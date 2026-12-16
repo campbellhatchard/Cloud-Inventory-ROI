@@ -409,7 +409,7 @@ const CONFIDENCE_FIELDS = [
   { id: 'revenue',         label: 'Revenue',            weight: 15, group: 'Prospect inputs' },
   { id: 'userCount',       label: 'User count',         weight: 10, group: 'Prospect inputs' },
   { id: 'inventoryValue',  label: 'Inventory value',    weight: 15, group: 'Prospect inputs' },
-  { id: 'annualWriteOff',  label: 'Annual write-off $', weight: 12, group: 'Prospect inputs' },
+  { id: 'annualWriteOff',  label: 'Annual write-off', weight: 12, group: 'Prospect inputs' },
   { id: 'otifBaseline',    label: 'Current OTIF %',     weight: 10, group: 'Prospect inputs' },
   { id: 'invTurnsCurrent', label: 'Inventory turns',    weight: 8,  group: 'Prospect inputs' },
   { id: 'itCost',          label: 'IT/legacy cost',     weight: 8,  group: 'Prospect inputs' },

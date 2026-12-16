@@ -26,6 +26,7 @@ function setCurrency(code) {
   _activeCurrency = CURRENCIES[code] ? code : 'USD';
   const sel = document.getElementById('currencySelect');
   if (sel && sel.value !== _activeCurrency) sel.value = _activeCurrency;
+  updateCalculatorCurrencyLabels();
   /* Re-render anything showing money. */
   if (typeof recalc === 'function') recalc();
   if (typeof renderExec === 'function' && document.getElementById('tab-exec')?.classList.contains('active')) renderExec();
@@ -37,6 +38,22 @@ function setCurrency(code) {
 }
 function updateOpportunityValueCurrencyDisplay(){const code=window._opportunityValueStoredCurrency||_activeCurrency,cfg=CURRENCIES[code]||CURRENCIES.USD;const label=document.getElementById('opportunityValueCurrency'),symbol=document.getElementById('opportunityValueSymbol');if(label)label.textContent=`${code} · Total expected contract value`;if(symbol)symbol.textContent=cfg.symbol;}
 function useModeledInvestmentForOpportunityValue(){const input=document.getElementById('opportunityValue');if(!input)return;const r=typeof calcROI==='function'&&typeof getVals==='function'?calcROI(getVals()):null;if(!r)return;input.value=Math.round(r.totalContractInvestment||0).toLocaleString('en-US');window._opportunityValueOriginal=NaN;window._opportunityValueStoredCurrency=_activeCurrency;updateOpportunityValueCurrencyDisplay();if(typeof markCalcDirty==='function')markCalcDirty();if(typeof showToast==='function')showToast('Modeled Investment copied. Future ROI changes will not update Opportunity Value.');}
+/* Input affixes historically distinguish AUD and NZD from USD. Derive
+   that presentation from the scenario's governed currency, never its amount. */
+function calculatorInputCurrencySymbol() {
+  const code = currencyCode(), symbol = currencySymbol();
+  return code === 'AUD' ? 'A' + symbol : code === 'NZD' ? 'NZ' + symbol : symbol;
+}
+function updateCalculatorCurrencyLabels() {
+  for (const mark of document.querySelectorAll('#tab-calc .affix-pre')) {
+    const symbol = calculatorInputCurrencySymbol();
+    if (mark.textContent !== symbol) mark.textContent = symbol;
+  }
+  for (const mark of document.querySelectorAll('#tab-calc [data-scenario-currency-symbol]')) {
+    const symbol = currencySymbol();
+    if (mark.textContent !== symbol) mark.textContent = symbol;
+  }
+}
 function getCurrency() { return _activeCurrency; }
 function currencySymbol() { return (CURRENCIES[_activeCurrency] || CURRENCIES.USD).symbol; }
 function currencyCode()   { return (CURRENCIES[_activeCurrency] || CURRENCIES.USD).code; }
@@ -62,6 +79,7 @@ function moneyAbbrev(n) {
 }
 
 function initCurrency() {
+  updateCalculatorCurrencyLabels();
   const sel = document.getElementById('currencySelect');
   if (sel && !sel._curBound) {
     sel.addEventListener('change', () => setCurrency(sel.value));
@@ -74,6 +92,7 @@ if (typeof window !== 'undefined') {
   window.setCurrency = setCurrency;
   window.getCurrency = getCurrency;
   window.currencySymbol = currencySymbol;
+  window.calculatorInputCurrencySymbol = calculatorInputCurrencySymbol;
   window.currencyCode = currencyCode;
   window.moneyFull = moneyFull;
   window.moneyAbbrev = moneyAbbrev;

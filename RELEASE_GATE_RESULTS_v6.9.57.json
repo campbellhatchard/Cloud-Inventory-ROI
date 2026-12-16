@@ -1,6 +1,6 @@
 {
   "release": "6.9.57",
-  "candidate": "v6.9.57-final",
+  "candidate": "v6.9.57-UI1",
   "correctivePredecessor": {
     "archive": "cloud-inventory-roi-v6.9.57-RC3-render-ready.zip",
     "sha256": "92D5589E5DD0CB391F57391177A26F0F9E4C890A95BFDD2CE0D1BD9DEA20A003",
@@ -9,14 +9,14 @@
     "deployedCommitReportedByProductOwner": "104a1e4"
   },
   "baseline": {
-    "archive": "cloud-inventory-roi-v6.9.57-RC4-render-ready.zip",
-    "sha256": "4D2645B7656505ABA89096399D90B54DBF7315CD76B915C7D151910B5F477F0E"
+    "archive": "cloud-inventory-roi-v6.9.57-render-ready(1).zip",
+    "sha256": "9D07933389FD04E96E58F493A4E48979F07FF88AB8C7889AFC687E8DEB98841F"
   },
-  "generatedAt": "2026-12-15T22:50:09.141Z",
+  "generatedAt": "2026-12-16T22:22:20.801Z",
   "environment": {
     "node": "v22.22.0",
-    "npm": "10.9.4",
-    "platform": "win32-x64",
+    "npm": "11.21.3",
+    "platform": "linux-x64",
     "databaseAvailable": true,
     "databaseIntegrationRequired": true,
     "r2Available": false,
@@ -33,7 +33,7 @@
       "failed": 0,
       "skipped": 0,
       "notTested": 0,
-      "durationMs": 13115,
+      "durationMs": 3401,
       "result": "PASS"
     },
     {
@@ -46,7 +46,7 @@
       "failed": 0,
       "skipped": 0,
       "notTested": 0,
-      "durationMs": 2715,
+      "durationMs": 1985,
       "result": "PASS"
     },
     {
@@ -59,7 +59,7 @@
       "failed": 0,
       "skipped": 0,
       "notTested": 0,
-      "durationMs": 297114,
+      "durationMs": 241963,
       "result": "PASS"
     },
     {
@@ -79,13 +79,13 @@
       "command": "npm test",
       "executedCommand": "npm test",
       "executed": true,
-      "exitCode": 0,
-      "passed": 851,
-      "failed": 0,
+      "exitCode": 1,
+      "passed": 149,
+      "failed": 1,
       "skipped": 0,
       "notTested": 0,
-      "durationMs": 53893,
-      "result": "PASS"
+      "durationMs": 2187,
+      "result": "FAIL"
     },
     {
       "name": "my-deals",
@@ -97,7 +97,20 @@
       "failed": 0,
       "skipped": 0,
       "notTested": 0,
-      "durationMs": 619,
+      "durationMs": 272,
+      "result": "PASS"
+    },
+    {
+      "name": "ui1-calculator-presentation",
+      "command": "node --test test/v6957-ui1-calculator-presentation.test.js",
+      "executedCommand": "node --test test/v6957-ui1-calculator-presentation.test.js",
+      "executed": true,
+      "exitCode": 0,
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "notTested": 0,
+      "durationMs": 172,
       "result": "PASS"
     },
     {
@@ -110,7 +123,7 @@
       "failed": 0,
       "skipped": 0,
       "notTested": 0,
-      "durationMs": 391,
+      "durationMs": 221,
       "result": "PASS"
     },
     {
@@ -123,7 +136,7 @@
       "failed": 0,
       "skipped": 0,
       "notTested": 0,
-      "durationMs": 803,
+      "durationMs": 385,
       "result": "PASS"
     },
     {
@@ -131,13 +144,13 @@
       "command": "npm run test:v6954",
       "executedCommand": "npm run test:v6954",
       "executed": true,
-      "exitCode": 0,
-      "passed": 90,
-      "failed": 0,
+      "exitCode": 1,
+      "passed": 89,
+      "failed": 1,
       "skipped": 0,
       "notTested": 0,
-      "durationMs": 5852,
-      "result": "PASS"
+      "durationMs": 1496,
+      "result": "FAIL"
     },
     {
       "name": "v6953-jpp-date-boundary",
@@ -149,7 +162,7 @@
       "failed": 0,
       "skipped": 0,
       "notTested": 0,
-      "durationMs": 3614,
+      "durationMs": 1442,
       "result": "PASS"
     },
     {
@@ -162,7 +175,7 @@
       "failed": 0,
       "skipped": 0,
       "notTested": 0,
-      "durationMs": 2501,
+      "durationMs": 1447,
       "result": "PASS"
     },
     {
@@ -175,7 +188,7 @@
       "failed": 0,
       "skipped": 0,
       "notTested": 0,
-      "durationMs": 2214,
+      "durationMs": 1458,
       "result": "PASS"
     },
     {
@@ -183,26 +196,26 @@
       "command": "npm run test:v6950",
       "executedCommand": "npm run test:v6950",
       "executed": true,
-      "exitCode": 0,
-      "passed": 141,
-      "failed": 0,
+      "exitCode": 1,
+      "passed": 140,
+      "failed": 1,
       "skipped": 0,
       "notTested": 0,
-      "durationMs": 5554,
-      "result": "PASS"
+      "durationMs": 1599,
+      "result": "FAIL"
     },
     {
       "name": "v6949-solution-fit-header-sync",
       "command": "npm run test:v6949",
       "executedCommand": "npm run test:v6949",
       "executed": true,
-      "exitCode": 0,
-      "passed": 140,
-      "failed": 0,
+      "exitCode": 1,
+      "passed": 139,
+      "failed": 1,
       "skipped": 0,
       "notTested": 0,
-      "durationMs": 6934,
-      "result": "PASS"
+      "durationMs": 1491,
+      "result": "FAIL"
     },
     {
       "name": "v6948-executive-narrative-authority",
@@ -214,7 +227,7 @@
       "failed": 0,
       "skipped": 0,
       "notTested": 0,
-      "durationMs": 4182,
+      "durationMs": 1578,
       "result": "PASS"
     },
     {
@@ -227,7 +240,7 @@
       "failed": 0,
       "skipped": 0,
       "notTested": 0,
-      "durationMs": 6773,
+      "durationMs": 1824,
       "result": "PASS"
     },
     {
@@ -240,7 +253,7 @@
       "failed": 0,
       "skipped": 0,
       "notTested": 0,
-      "durationMs": 3949,
+      "durationMs": 1581,
       "result": "PASS"
     },
     {
@@ -253,7 +266,7 @@
       "failed": 0,
       "skipped": 0,
       "notTested": 0,
-      "durationMs": 3745,
+      "durationMs": 1673,
       "result": "PASS"
     },
     {
@@ -266,7 +279,7 @@
       "failed": 0,
       "skipped": 0,
       "notTested": 0,
-      "durationMs": 2038,
+      "durationMs": 668,
       "result": "PASS"
     },
     {
@@ -279,7 +292,7 @@
       "failed": 0,
       "skipped": 0,
       "notTested": 0,
-      "durationMs": 4722,
+      "durationMs": 634,
       "result": "PASS"
     },
     {
@@ -292,7 +305,7 @@
       "failed": 0,
       "skipped": 0,
       "notTested": 0,
-      "durationMs": 8302,
+      "durationMs": 1533,
       "result": "PASS"
     },
     {
@@ -305,7 +318,7 @@
       "failed": 0,
       "skipped": 0,
       "notTested": 0,
-      "durationMs": 6955,
+      "durationMs": 1559,
       "result": "PASS"
     },
     {
@@ -318,7 +331,7 @@
       "failed": 0,
       "skipped": 0,
       "notTested": 0,
-      "durationMs": 6950,
+      "durationMs": 1262,
       "result": "PASS"
     },
     {
@@ -331,7 +344,7 @@
       "failed": 0,
       "skipped": 0,
       "notTested": 0,
-      "durationMs": 3469,
+      "durationMs": 908,
       "result": "PASS"
     },
     {
@@ -344,7 +357,7 @@
       "failed": 0,
       "skipped": 0,
       "notTested": 0,
-      "durationMs": 4470,
+      "durationMs": 1575,
       "result": "PASS"
     },
     {
@@ -352,13 +365,13 @@
       "command": "npm run test:v6936",
       "executedCommand": "npm run test:v6936",
       "executed": true,
-      "exitCode": 0,
-      "passed": 108,
-      "failed": 0,
+      "exitCode": 1,
+      "passed": 100,
+      "failed": 1,
       "skipped": 0,
       "notTested": 0,
-      "durationMs": 3548,
-      "result": "PASS"
+      "durationMs": 528,
+      "result": "FAIL"
     },
     {
       "name": "v6935-customer-ownership-transfer",
@@ -370,7 +383,7 @@
       "failed": 0,
       "skipped": 0,
       "notTested": 0,
-      "durationMs": 1311,
+      "durationMs": 437,
       "result": "PASS"
     },
     {
@@ -383,7 +396,7 @@
       "failed": 0,
       "skipped": 0,
       "notTested": 0,
-      "durationMs": 1275,
+      "durationMs": 393,
       "result": "PASS"
     },
     {
@@ -396,7 +409,7 @@
       "failed": 0,
       "skipped": 0,
       "notTested": 0,
-      "durationMs": 3601,
+      "durationMs": 1341,
       "result": "PASS"
     },
     {
@@ -409,7 +422,7 @@
       "failed": 0,
       "skipped": 0,
       "notTested": 0,
-      "durationMs": 1014,
+      "durationMs": 414,
       "result": "PASS"
     },
     {
@@ -422,7 +435,7 @@
       "failed": 0,
       "skipped": 0,
       "notTested": 0,
-      "durationMs": 1810,
+      "durationMs": 523,
       "result": "PASS"
     },
     {
@@ -435,7 +448,7 @@
       "failed": 0,
       "skipped": 0,
       "notTested": 0,
-      "durationMs": 1159,
+      "durationMs": 379,
       "result": "PASS"
     },
     {
@@ -443,13 +456,13 @@
       "command": "npm run test:production-locks",
       "executedCommand": "npm run test:production-locks",
       "executed": true,
-      "exitCode": 0,
-      "passed": 497,
-      "failed": 0,
+      "exitCode": 1,
+      "passed": 149,
+      "failed": 1,
       "skipped": 0,
       "notTested": 0,
-      "durationMs": 28433,
-      "result": "PASS"
+      "durationMs": 1817,
+      "result": "FAIL"
     },
     {
       "name": "routes",
@@ -461,7 +474,7 @@
       "failed": 0,
       "skipped": 0,
       "notTested": 0,
-      "durationMs": 37170,
+      "durationMs": 33439,
       "result": "PASS"
     },
     {
@@ -474,7 +487,7 @@
       "failed": 0,
       "skipped": 0,
       "notTested": 0,
-      "durationMs": 797,
+      "durationMs": 434,
       "result": "PASS"
     },
     {
@@ -487,7 +500,7 @@
       "failed": 0,
       "skipped": 0,
       "notTested": 0,
-      "durationMs": 129,
+      "durationMs": 77,
       "result": "PASS"
     },
     {
@@ -500,7 +513,7 @@
       "failed": 0,
       "skipped": 0,
       "notTested": 0,
-      "durationMs": 142,
+      "durationMs": 91,
       "result": "PASS"
     },
     {
@@ -513,7 +526,7 @@
       "failed": 0,
       "skipped": 0,
       "notTested": 0,
-      "durationMs": 118,
+      "durationMs": 129,
       "result": "PASS"
     },
     {
@@ -526,7 +539,7 @@
       "failed": 0,
       "skipped": 0,
       "notTested": 0,
-      "durationMs": 122,
+      "durationMs": 57,
       "result": "PASS"
     },
     {
@@ -539,7 +552,7 @@
       "failed": 0,
       "skipped": 0,
       "notTested": 0,
-      "durationMs": 1377,
+      "durationMs": 1402,
       "result": "PASS",
       "outputResults": [
         {
@@ -551,7 +564,7 @@
           "passed": true,
           "audience": "internal",
           "artifactValidated": true,
-          "durationMs": 55,
+          "durationMs": 65,
           "error": null
         },
         {
@@ -563,7 +576,7 @@
           "passed": true,
           "audience": "internal",
           "artifactValidated": true,
-          "durationMs": 35,
+          "durationMs": 42,
           "error": null
         },
         {
@@ -575,7 +588,7 @@
           "passed": true,
           "audience": "customer",
           "artifactValidated": true,
-          "durationMs": 7,
+          "durationMs": 8,
           "error": null
         },
         {
@@ -587,7 +600,7 @@
           "passed": true,
           "audience": "customer",
           "artifactValidated": true,
-          "durationMs": 16,
+          "durationMs": 19,
           "error": null
         },
         {
@@ -599,7 +612,7 @@
           "passed": true,
           "audience": "customer",
           "artifactValidated": true,
-          "durationMs": 75,
+          "durationMs": 81,
           "error": null
         },
         {
@@ -611,7 +624,7 @@
           "passed": true,
           "audience": "customer",
           "artifactValidated": true,
-          "durationMs": 30,
+          "durationMs": 37,
           "error": null
         },
         {
@@ -623,7 +636,7 @@
           "passed": true,
           "audience": "customer",
           "artifactValidated": true,
-          "durationMs": 33,
+          "durationMs": 49,
           "error": null
         },
         {
@@ -635,7 +648,7 @@
           "passed": true,
           "audience": "customer",
           "artifactValidated": true,
-          "durationMs": 3,
+          "durationMs": 4,
           "error": null
         },
         {
@@ -647,7 +660,7 @@
           "passed": true,
           "audience": "internal",
           "artifactValidated": true,
-          "durationMs": 18,
+          "durationMs": 42,
           "error": null
         },
         {
@@ -659,7 +672,7 @@
           "passed": true,
           "audience": "customer",
           "artifactValidated": true,
-          "durationMs": 21,
+          "durationMs": 43,
           "error": null
         },
         {
@@ -683,7 +696,7 @@
           "passed": true,
           "audience": "internal",
           "artifactValidated": true,
-          "durationMs": 20,
+          "durationMs": 21,
           "error": null
         },
         {
@@ -695,7 +708,7 @@
           "passed": true,
           "audience": "internal",
           "artifactValidated": true,
-          "durationMs": 8,
+          "durationMs": 11,
           "error": null
         },
         {
@@ -707,7 +720,7 @@
           "passed": true,
           "audience": "customer",
           "artifactValidated": true,
-          "durationMs": 14,
+          "durationMs": 17,
           "error": null
         },
         {
@@ -719,7 +732,7 @@
           "passed": true,
           "audience": "customer",
           "artifactValidated": true,
-          "durationMs": 19,
+          "durationMs": 27,
           "error": null
         },
         {
@@ -743,7 +756,7 @@
           "passed": true,
           "audience": "customer",
           "artifactValidated": true,
-          "durationMs": 1,
+          "durationMs": 3,
           "error": null
         },
         {
@@ -755,7 +768,7 @@
           "passed": true,
           "audience": "customer",
           "artifactValidated": true,
-          "durationMs": 19,
+          "durationMs": 25,
           "error": null
         },
         {
@@ -767,7 +780,7 @@
           "passed": true,
           "audience": "customer",
           "artifactValidated": true,
-          "durationMs": 3,
+          "durationMs": 5,
           "error": null
         },
         {
@@ -779,7 +792,7 @@
           "passed": true,
           "audience": "internal",
           "artifactValidated": true,
-          "durationMs": 18,
+          "durationMs": 28,
           "error": null
         },
         {
@@ -791,7 +804,7 @@
           "passed": true,
           "audience": "internal",
           "artifactValidated": true,
-          "durationMs": 14,
+          "durationMs": 23,
           "error": null
         },
         {
@@ -803,7 +816,7 @@
           "passed": true,
           "audience": "internal",
           "artifactValidated": true,
-          "durationMs": 9,
+          "durationMs": 11,
           "error": null
         },
         {
@@ -815,7 +828,7 @@
           "passed": true,
           "audience": "internal",
           "artifactValidated": true,
-          "durationMs": 27,
+          "durationMs": 20,
           "error": null
         },
         {
@@ -839,7 +852,7 @@
           "passed": true,
           "audience": "customer",
           "artifactValidated": true,
-          "durationMs": 18,
+          "durationMs": 22,
           "error": null
         },
         {
@@ -851,7 +864,7 @@
           "passed": true,
           "audience": "internal",
           "artifactValidated": true,
-          "durationMs": 25,
+          "durationMs": 51,
           "error": null
         },
         {
@@ -863,7 +876,7 @@
           "passed": true,
           "audience": "internal",
           "artifactValidated": true,
-          "durationMs": 61,
+          "durationMs": 247,
           "error": null
         },
         {
@@ -875,7 +888,7 @@
           "passed": true,
           "audience": "internal",
           "artifactValidated": true,
-          "durationMs": 31,
+          "durationMs": 20,
           "error": null
         },
         {
@@ -887,7 +900,7 @@
           "passed": true,
           "audience": "internal",
           "artifactValidated": true,
-          "durationMs": 12,
+          "durationMs": 7,
           "error": null
         }
       ]
@@ -895,10 +908,10 @@
   ],
   "postgresIntegration": {
     "release": "6.9.57",
-    "generatedAt": "2026-12-15T22:50:09.137Z",
+    "generatedAt": "2026-12-16T22:22:20.799Z",
     "databaseUrlPresent": true,
-    "databaseName": "rc4_final_gates_test",
-    "postgresqlVersion": "PostgreSQL 16.15, compiled by Visual C++ build 1944, 64-bit",
+    "databaseName": "ui1_seeded_gates_test",
+    "postgresqlVersion": "PostgreSQL 16.16 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit",
     "node": "v22.22.0",
     "migration": {
       "executed": true,
@@ -933,12 +946,12 @@
     "cancelled": 0,
     "skipped": 0,
     "notTested": 0,
-    "durationMs": 297114,
+    "durationMs": 241963,
     "result": "PASS"
   },
   "r2Integration": {
     "release": "6.9.57",
-    "generatedAt": "2026-12-15T22:50:09.140Z",
+    "generatedAt": "2026-12-16T22:22:20.801Z",
     "endpointHost": null,
     "bucket": null,
     "region": "auto",
@@ -964,8 +977,15 @@
     "result": "NOT TESTED"
   },
   "summary": {
-    "passed": true,
-    "failedGates": [],
+    "passed": false,
+    "failedGates": [
+      "full-test-suite",
+      "v6954-buyer-evidence-proposal-alignment",
+      "v6950-production-integrity",
+      "v6949-solution-fit-header-sync",
+      "v6936-admin-bulk-cleanup",
+      "production-locks"
+    ],
     "databaseDependentTests": "PASS",
     "r2Integration": "NOT TESTED"
   }

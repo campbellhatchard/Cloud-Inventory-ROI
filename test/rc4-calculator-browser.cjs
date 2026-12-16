@@ -107,6 +107,22 @@ async function reopen(pg,name,id) {
   await pg.locator('#scenarioName').waitFor({state:'attached'});
   await openSaved(pg,name,id);
 }
+async function readValueHistory(pg,id,field){
+  const token=await pg.evaluate(()=>sessionStorage.getItem('ci_token'));
+  const response=await fetch(base+'/api/scenarios/'+id+'/value-history?input='+encodeURIComponent(field),{headers:{Authorization:'Bearer '+token}});
+  assert.equal(response.status,200);
+  return response.json();
+}
+async function checkHistory(pg,row,field,expected,currency){
+  const history=await readValueHistory(pg,row.id,field);
+  assert.equal(history.selectedScenario.id,row.id);
+  const current=history.inputs[field]?.valueUsed;
+  assert.ok(current,'Missing governed value history: '+field);
+  assert.equal(Number(current.normalized_value),expected);
+  assert.equal(current.currency,currency);
+  assert.deepEqual(current.provenance||{},row.data.fieldProvenance?.[field]||{});
+  return current;
+}
 async function rowBy(company) {
   return (await query('SELECT id,base_id,customer_id,name,version,is_current,owner_id,deal_stage,data FROM scenarios WHERE company=$1 ORDER BY version',[company])).rows;
 }
@@ -146,8 +162,9 @@ for (const [n, field] of Object.keys(fields).entries()) {
       await reopen(page,scenario,row.id);
       assert.equal(await page.locator('#'+field).inputValue(),date[field]);
       assert.equal(await page.locator('#currencySelect').inputValue(),'GBP');
+      const history=await checkHistory(page,row,field,Number(date[field].replaceAll(',','')),'GBP');
       await page.screenshot({path:join(output,name+'-reloaded.png')});
-      return {id:row.id, field, value:row.data[fields[field]], currency:row.data.currency,current:row.is_current,stage:row.deal_stage,versions:rows.length};
+      return {valueHistory:history,id:row.id, field, value:row.data[fields[field]], currency:row.data.currency,current:row.is_current,stage:row.deal_stage,versions:rows.length};
     });
   }
 }
@@ -226,6 +243,158 @@ test('read-only-browser-and-api',async () => {
   }finally{await ctx.close();}
 });
 
+// UI1: exercise actual pointer geometry and save path, never force-click.
+const desktop={width:1440,height:1000};
+const viewports=[{width:1440,height:1000},{width:1280,height:800},{width:390,height:844}];
+if(process.env.UI1_REPRO_VIEWPORT){
+  const [width,height]=process.env.UI1_REPRO_VIEWPORT.split('x').map(Number);
+  assert.ok(width>=320&&height>=320);if(!viewports.some(v=>v.width===width&&v.height===height))viewports.unshift({width,height});
+}
+const symbolFor={USD:'$',GBP:'£',EUR:'€',AUD:'A$',NZD:'NZ$'};
+async function openTourAndBanner(viewport){
+  await page.evaluate(()=>window.startHelpTour(true));
+  await page.locator('.help-tour').getByText('Customer & Scenario',{exact:true}).waitFor();
+  await page.setViewportSize(viewport);
+  if(viewport.width<=900)await page.getByRole('button',{name:'Toggle menu'}).click();
+  await page.getByRole('button',{name:/Saved Scenarios/}).click();
+  const banner=page.getByRole('button',{name:'Save now',exact:true});
+  await banner.waitFor();
+  assert.equal(await banner.isEnabled(),true);
+  return banner;
+}
+async function hit(locator){
+  return locator.evaluate(el=>{
+    const r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
+    const at=document.elementFromPoint(x,y);
+    return {x,y,reachable:!!at&&el.contains(at),hit:at?.outerHTML.slice(0,180)};
+  });
+}
+async function checkLabels(currency){
+  await page.waitForFunction(()=>document.querySelectorAll('#tab-calc .affix-pre').length===17);
+  const labels=await page.locator('#tab-calc .affix-pre').allTextContents();
+  assert.equal(labels.length,17);
+  assert.ok(labels.every(s=>s===symbolFor[currency]),JSON.stringify(labels));
+}
+for(const viewport of viewports){
+  test('UI1-tour-pointer-'+viewport.width+'x'+viewport.height,async name=>{
+    await page.setViewportSize(desktop);
+    await discardBeforeNext();
+    const {company,scenario}=await setup(name);
+    await fill('revenue',date.revenue);
+    try{
+      const banner=await openTourAndBanner(viewport);
+      const geometry=await hit(banner);
+      await page.screenshot({path:join(output,name+'-tour-banner.png')});
+      assert.equal(geometry.reachable,true,JSON.stringify(geometry));
+      for(const button of ['Close','Next']){
+        const target=page.locator('.help-tour').getByRole('button',{name:button,exact:true});
+        assert.equal((await hit(target)).reachable,true,button+' must remain reachable');
+      }
+      let posts=0;const count=req=>{if(req.method()==='POST'&&new URL(req.url()).pathname==='/api/scenarios')posts++;};
+      page.on('request',count);
+      try{
+        const saved=await saveWith(page,()=>page.mouse.click(geometry.x,geometry.y));
+        await page.waitForFunction(()=>document.body.dataset.appContext==='saved_scenario');
+        assert.equal(await page.locator('.help-tour').isVisible(),true);
+        const next=page.locator('.help-tour').getByRole('button',{name:'Next',exact:true});
+        await next.focus();await next.press('Enter');
+        await page.locator('.help-tour').getByText('ROI Calculator + Discovery',{exact:true}).waitFor();
+        assert.ok(await next.evaluate(el=>document.activeElement===el));
+        await page.locator('.help-tour').getByRole('button',{name:'Close',exact:true}).press('Enter');
+        await page.setViewportSize(desktop);
+        await reopen(page,scenario,saved.id);
+        assert.equal(await page.locator('#revenue').inputValue(),date.revenue);
+        assert.equal(await page.locator('#currencySelect').inputValue(),'GBP');
+        await checkLabels('GBP');
+        const rows=await rowBy(company);
+        assert.equal(rows.length,1);assert.equal(rows[0].version,1);assert.equal(rows[0].data.revenue,1250000);
+        assert.deepEqual(rows[0].data.fieldProvenance||{},saved.data.fieldProvenance||{});
+        assert.equal(posts,1);await page.screenshot({path:join(output,name+'-reloaded.png')});
+        return {viewport,geometry,posts,versions:rows.length};
+      }finally{page.off('request',count);}
+    }finally{await page.setViewportSize(desktop);}
+  });
+}
+test('UI1-tour-keyboard-failed-save-retry',async name=>{
+  await discardBeforeNext();const {company,scenario}=await setup(name);
+  await fill('inventoryValue',date.inventoryValue);
+  const reject=route=>route.request().method()==='POST'?route.fulfill({status:503,contentType:'application/json',body:JSON.stringify({error:'UI1 simulated failure'})}):route.continue();
+  await page.route('**/api/scenarios',reject);
+  try{
+    const banner=await openTourAndBanner({width:1280,height:800});
+    await banner.focus();
+    const [response]=await Promise.all([responseFor(page,'POST','/api/scenarios'),banner.press('Enter')]);
+    assert.equal(response.status(),503);
+    await page.getByText(/Save failed: UI1 simulated failure/).waitFor();
+    assert.equal(await page.locator('#inventoryValue').inputValue(),date.inventoryValue);
+    assert.equal(await page.locator('body').getAttribute('data-app-context'),'working_unsaved_scenario');
+    assert.equal((await rowBy(company)).length,0);
+    assert.ok(await page.locator('.help-tour').isVisible());
+  }finally{await page.unroute('**/api/scenarios',reject);}
+  await page.getByRole('button',{name:/Saved Scenarios/}).click();
+  const banner=page.getByRole('button',{name:'Save now',exact:true});
+  await banner.focus();
+  const saved=await saveWith(page,()=>banner.press('Enter'));
+  await page.waitForFunction(()=>document.body.dataset.appContext==='saved_scenario');
+  assert.ok(await page.locator('.help-tour').isVisible());
+  await page.locator('.help-tour').getByRole('button',{name:'Close',exact:true}).click();
+  await page.setViewportSize(desktop);
+  await reopen(page,scenario,saved.id);
+  assert.equal(await page.locator('#inventoryValue').inputValue(),date.inventoryValue);
+  assert.equal((await rowBy(company)).length,1);
+  return {failedStatus:503,retained:true,versions:1};
+});
+for(const currency of Object.keys(symbolFor)){
+  test('UI1-currency-'+currency,async name=>{
+    await page.setViewportSize(desktop);
+    await discardBeforeNext();
+    const {company,scenario}=await setup(name);
+    await fill('revenue',date.revenue);await fill('inventoryValue',date.inventoryValue);
+    await page.locator('#currencySelect').selectOption(currency==='USD'?'EUR':'USD');
+    await page.locator('#currencySelect').selectOption(currency);
+    await page.screenshot({path:join(output,name+'-before-save.png')});
+    await checkLabels(currency);
+    assert.equal(await page.locator('#revenue').inputValue(),date.revenue);
+    assert.equal(await page.locator('#inventoryValue').inputValue(),date.inventoryValue);
+    const saved=await saveWith(page,()=>page.locator('#calcSaveBtn').click());
+    const rows=await rowBy(company);
+    assert.equal(rows.length,1);
+    const row=rows[0];assert.equal(row.data.currency,currency);assert.equal(row.data.revenue,1250000);assert.equal(row.data.inventory,250000);
+    assert.equal(row.data.modelVersion,28);assert.deepEqual(row.data.fieldProvenance||{},saved.data.fieldProvenance||{});
+    await reopen(page,scenario,saved.id);await checkLabels(currency);
+    assert.equal(await page.locator('#revenue').inputValue(),date.revenue);
+    assert.equal(await page.locator('#inventoryValue').inputValue(),date.inventoryValue);
+    assert.equal(await page.locator('#currencySelect').inputValue(),currency);
+    await checkHistory(page,row,'revenue',1250000,currency);
+    await checkHistory(page,row,'inventoryValue',250000,currency);
+    if(currency==='GBP'){
+      // Record genuine non-empty provenance with the existing authorized workflow.
+      const token=await page.evaluate(()=>sessionStorage.getItem('ci_token'));
+      const confirmed=await fetch(base+'/api/scenarios/'+row.id+'/value-history/revenue/rep-confirm',{
+        method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},
+        body:JSON.stringify({value:'1,250,000',note:'UI1 synthetic provenance'})});
+      assert.equal(confirmed.status,201);
+      const event=await confirmed.json();
+      assert.equal(event.currency,'GBP');
+      await reopen(page,scenario,saved.id);await checkLabels('GBP');
+      const updated=(await rowBy(company))[0];
+      assert.equal(updated.data.fieldProvenance.revenue.eventId,event.id);
+      await page.locator('#currencySelect').selectOption('EUR');
+      assert.equal(await page.locator('#revenue').inputValue(),date.revenue);
+      await page.locator('#currencySelect').selectOption('GBP');
+      assert.equal(await page.evaluate(()=>fieldProvenance.revenue.eventId),event.id);
+      const unchanged=(await rowBy(company))[0];
+      assert.deepEqual(unchanged.data.fieldProvenance,updated.data.fieldProvenance);
+      const history=await readValueHistory(page,row.id,'revenue');
+      assert.equal(history.events.filter(e=>e.event_type==='rep_confirmed').length,1);
+      assert.equal(history.events.find(e=>e.id===event.id).currency,'GBP');
+      await reopen(page,scenario,saved.id);await checkLabels('GBP');
+    }
+    await page.screenshot({path:join(output,name+'-reloaded.png')});
+    return {currency,revenue:row.data.revenue,inventory:row.data.inventory,versions:rows.length};
+  });
+}
+
 async function runTests() {
   await mkdir(output,{recursive:true});
   pool.options.connectionTimeoutMillis=30000;
@@ -240,7 +409,7 @@ async function runTests() {
   server=await new Promise(resolve=>{const s=app.listen(0,'127.0.0.1',()=>resolve(s));});
   base='http://127.0.0.1:'+server.address().port;
   const health=await fetch(base+'/health');assert.equal(health.status,200);
-  browser=await chromium.launch({channel:'chrome',headless:true});
+  browser=await chromium.launch({headless:true,...(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{channel:'chrome'})});
   ({ctx:context,pg:page}=await login(owner));
   const selected=process.env.RC4_CALCULATOR_CASE;
   if(['existing-version-cancel-confirm','read-only-browser-and-api'].includes(selected)) {
@@ -251,6 +420,7 @@ async function runTests() {
     if(selected && name!==selected)continue;
     if(cooldownUntil > Date.now())await new Promise(resolve=>setTimeout(resolve,cooldownUntil-Date.now()));
     try {
+      await page.setViewportSize({width:1440,height:1000});
       const details=await callback(name);
       results.push({name,result:'PASS',...details});
     } catch(error) {

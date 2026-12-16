@@ -1,3 +1,7 @@
+# Current UI1 local results
+
+PostgreSQL: 83 passed, zero failed/skipped. Non-browser main: 853 passed; production locks: 499 passed. All 29 active output paths validated. Mandatory 22-case Calculator and 25-case Christie browser matrices did not execute because Chrome socket creation is denied. The complete release gate remains failed; UI1 is NOT CERTIFIED. See CORRECTIVE_CERTIFICATION_REPORT_v6.9.57-UI1.md and certification/ui1/local/summary.json. All following v6.9.57 final/RC3 results are historical parent evidence.
+
 # v6.9.57 local certification
 
 The final candidate was exercised using Node 22.22.0, npm 10.9.4, installed Chrome, and disposable loopback PostgreSQL 16.15. The release runner exercised the inherited commands and generated `RELEASE_GATE_RESULTS_v6.9.57.json`, `POSTGRES_INTEGRATION_RESULTS_v6.9.57.json`, `OUTPUT_RUNTIME_RESULTS_v6.9.57.json` and `R2_INTEGRATION_RESULTS_v6.9.57.json`. Machine evidence includes the exact commands, durations, and per-test and per-output results. See the detached evidence for case details and the fresh ZIP replay.

@@ -14,22 +14,22 @@
    order-of-magnitude entry error (e.g. revenue typed as "50" meaning $50M).
    Floors are deliberately conservative so small-but-real values don't warn. */
 const DOLLAR_FIELDS = {
-  revenue:            { label: 'Annual revenue',   floor: 100000,  hint: 'Whole dollars — commas added automatically (e.g. 50,000,000)' },
-  inventoryValue:     { label: 'Inventory value',  floor: 10000,   hint: 'Whole dollars — commas added automatically (e.g. 10,000,000)' },
-  annualWriteOff:     { label: 'Write-off value',  floor: 1000,    hint: 'Whole dollars — annual figure (e.g. 200,000)' },
-  itCost:             { label: 'IT / systems cost',floor: 1000,    hint: 'Whole dollars — annual figure (e.g. 240,000)' },
-  invest:             { label: 'Investment',       floor: 1000,    hint: 'Whole dollars — annual license/subscription (e.g. 120,000)' },
-  laborCost:          { label: 'Fully-loaded labor cost', floor: 10000, hint: 'Whole dollars per person/year (e.g. 60,000)' },
-  expediteSpendYr:    { label: 'Expedite spend',   floor: 1000,    hint: 'Whole dollars per year (e.g. 400,000)' },
-  fieldInvValue:      { label: 'Field inventory value', floor: 1000, hint: 'Whole dollars (e.g. 2,000,000)' },
-  fieldReconcileCost: { label: 'Reconciliation cost', floor: 10,    hint: 'Whole dollars per reconciliation (e.g. 500)' },
-  psvcCost:           { label: 'Professional services', floor: 100, hint: 'One-time whole dollars (e.g. 50,000)' },
-  hwCost:             { label: 'Hardware',          floor: 100,     hint: 'One-time whole dollars (e.g. 30,000)' },
-  trainCost:          { label: 'Training',          floor: 100,     hint: 'One-time whole dollars (e.g. 10,000)' },
-  costPerTruckRoll:   { label: 'Cost per truck roll', floor: 10,   hint: 'Whole dollars per visit (e.g. 300)' },
-  costPerOrder:       { label: 'Cost per order',   floor: 0.1,     hint: 'Dollars per order (e.g. 3.50)' },
-  costPerError:       { label: 'Cost per error',   floor: 1,       hint: 'Dollars per mis-ship (e.g. 120)' },
-  downtimeCostPerHr:  { label: 'Downtime cost/hr', floor: 10,      hint: 'Whole dollars per hour (e.g. 5,000)' }
+  revenue:            { label: 'Annual revenue',   floor: 100000,  hint: 'Whole currency units — commas added automatically (e.g. 50,000,000)' },
+  inventoryValue:     { label: 'Inventory value',  floor: 10000,   hint: 'Whole currency units — commas added automatically (e.g. 10,000,000)' },
+  annualWriteOff:     { label: 'Write-off value',  floor: 1000,    hint: 'Whole currency units — annual figure (e.g. 200,000)' },
+  itCost:             { label: 'IT / systems cost',floor: 1000,    hint: 'Whole currency units — annual figure (e.g. 240,000)' },
+  invest:             { label: 'Investment',       floor: 1000,    hint: 'Whole currency units — annual license/subscription (e.g. 120,000)' },
+  laborCost:          { label: 'Fully-loaded labor cost', floor: 10000, hint: 'Whole currency units per person/year (e.g. 60,000)' },
+  expediteSpendYr:    { label: 'Expedite spend',   floor: 1000,    hint: 'Whole currency units per year (e.g. 400,000)' },
+  fieldInvValue:      { label: 'Field inventory value', floor: 1000, hint: 'Whole currency units (e.g. 2,000,000)' },
+  fieldReconcileCost: { label: 'Reconciliation cost', floor: 10,    hint: 'Whole currency units per reconciliation (e.g. 500)' },
+  psvcCost:           { label: 'Professional services', floor: 100, hint: 'One-time whole currency units (e.g. 50,000)' },
+  hwCost:             { label: 'Hardware',          floor: 100,     hint: 'One-time whole currency units (e.g. 30,000)' },
+  trainCost:          { label: 'Training',          floor: 100,     hint: 'One-time whole currency units (e.g. 10,000)' },
+  costPerTruckRoll:   { label: 'Cost per truck roll', floor: 10,   hint: 'Whole currency units per visit (e.g. 300)' },
+  costPerOrder:       { label: 'Cost per order',   floor: 0.1,     hint: 'Currency units per order (e.g. 3.50)' },
+  costPerError:       { label: 'Cost per error',   floor: 1,       hint: 'Currency units per mis-ship (e.g. 120)' },
+  downtimeCostPerHr:  { label: 'Downtime cost/hr', floor: 10,      hint: 'Whole currency units per hour (e.g. 5,000)' }
 };
 
 /* Parse a loosely-formatted money string into a number.

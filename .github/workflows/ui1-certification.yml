@@ -1,0 +1,52 @@
+name: UI1 browser certification
+on:
+  push:
+    branches: [certification/v6.9.57-ui1]
+permissions:
+  contents: read
+jobs:
+  certify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: ui1_control_test
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres -d ui1_control_test"
+          --health-interval 10s --health-timeout 5s --health-retries 5
+    env:
+      NODE_ENV: test
+      DATABASE_URL: postgres://postgres:postgres@127.0.0.1:5432/ui1_control_test
+      REQUIRE_DATABASE_INTEGRATION: '1'
+      JWT_SECRET: ui1-disposable-ci-fixture
+      ADMIN_PASSWORD: CloudInventory2026!
+      PGPASSWORD: postgres
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.22.0'
+      - name: Install preserved application lockfile
+        run: npm ci --omit=dev --no-audit --no-fund
+      - name: Install browser test tooling outside the application
+        run: npm install --prefix "$RUNNER_TEMP/ui1-browser-tools" --no-audit --no-fund playwright@1.66.0
+      - name: Certify parent reproduction and corrective browser matrices
+        run: python scripts/certify-ui1-browser-ci.py
+      - name: Upload exact-commit certification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ui1-certification-${{ github.sha }}
+          if-no-files-found: error
+          path: |
+            certification/ui1/ci-results/
+            RELEASE_GATE_RESULTS_v6.9.57.json
+            POSTGRES_INTEGRATION_RESULTS_v6.9.57.json
+            OUTPUT_RUNTIME_RESULTS_v6.9.57.json
+            R2_INTEGRATION_RESULTS_v6.9.57.json

@@ -495,7 +495,7 @@ function recalc() {
     if (v.annualWriteOff > 0) {
       const sourceState=typeof fieldStates!=='undefined'?fieldStates.annualWriteOff:null;
       const sourceLabel=sourceState==='confirmed_prospect'?'Prospect submitted':sourceState==='confirmed_customer'?'Customer revalidated':sourceState==='confirmed'?'Internally confirmed':sourceState==='estimated'?'Rep estimate':'Source not yet classified';
-      woHint.textContent = `Using $${v.annualWriteOff.toLocaleString()} — ${sourceLabel}`;
+      woHint.textContent = `Using ${fmtFull(v.annualWriteOff)} — ${sourceLabel}`;
       woHint.style.color = ['confirmed_prospect','confirmed_customer'].includes(sourceState)?'var(--green)':'var(--amber)';
     } else if (v.inventory > 0) {
       woHint.textContent = `Derived: ${fmtFull(v.inventory)} × ${fmtPct(v.shrinkRate*100)} = ${fmtFull(v.effectiveShrinkBase)} — enter actual figure to improve accuracy`;
@@ -621,7 +621,7 @@ function recalc() {
       const goLiveMonth = v.implMonths + 1;
       const governedPayback = r.contractPayback;
       const fromGoLive = governedPayback == null ? null : Math.max(0, governedPayback - Number(v.implMonths || 0));
-      implHint.textContent = `Go-live month ${goLiveMonth}. Months 1–${v.implMonths}: $0 benefit. Payback from signing: ${governedPayback == null ? '—' : governedPayback.toFixed(1)+' mo'} (${fromGoLive == null ? '—' : fromGoLive.toFixed(1)+' mo from go-live'}).`;
+      implHint.textContent = `Go-live month ${goLiveMonth}. Months 1–${v.implMonths}: ${fmtFull(0)} benefit. Payback from signing: ${governedPayback == null ? '—' : governedPayback.toFixed(1)+' mo'} (${fromGoLive == null ? '—' : fromGoLive.toFixed(1)+' mo from go-live'}).`;
       implHint.style.color = 'var(--blue)';
     } else {
       implHint.textContent = 'Set delivery months above 0 to account for implementation time before ROI begins.';
@@ -638,7 +638,7 @@ function recalc() {
         ${months.map(m => {
           const isPre = m.postGoLive <= 0;
           const pct   = Math.round(m.eff * 100);
-          return `<div class="ramp-month" title="Month ${m.month}: ${isPre ? 'Implementation ($0)' : pct+'% efficiency → '+fmtFull(m.benefit)+''}">
+          return `<div class="ramp-month" title="Month ${m.month}: ${isPre ? 'Implementation ('+fmtFull(0)+')' : pct+'% efficiency → '+fmtFull(m.benefit)+''}">
             <div class="ramp-fill" style="height:${isPre ? 0 : pct}%;background:${isPre ? '#E2E8F0' : pct===100 ? 'var(--green)' : 'var(--cyan)'}"></div>
             <div class="ramp-month-label">${m.month}</div>
           </div>`;

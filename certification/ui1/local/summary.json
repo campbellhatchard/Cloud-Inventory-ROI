@@ -1,0 +1,66 @@
+{
+  "status": "HOLD \u2014 NOT CERTIFIED",
+  "date": "2026-12-16",
+  "node": "22.22.0",
+  "postgres": {
+    "passed": 83,
+    "failed": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "notTested": 0,
+    "result": "PASS"
+  },
+  "chromeInstalled": "159.0.8154.107",
+  "chromeRuntime": "BLOCKED: process_singleton_posix.cc socket() failed: Operation not permitted",
+  "playwright": "1.66.0",
+  "candidateArchiveSha256": "87063409A89657DA7C2C2DFB2EF1D632585EB1F0FB6E32F79A3FAF4DEBB8E31D",
+  "fullGateStatuses": {
+    "PASS": 34,
+    "NOT TESTED": 1,
+    "FAIL": 6
+  },
+  "fullGateFailures": [
+    "full-test-suite",
+    "v6954-buyer-evidence-proposal-alignment",
+    "v6950-production-integrity",
+    "v6949-solution-fit-header-sync",
+    "v6936-admin-bulk-cleanup",
+    "production-locks"
+  ],
+  "activeOutputPaths": {
+    "executed": 29,
+    "passed": 29
+  },
+  "focusedNode": {
+    "passed": 62,
+    "failed": 0,
+    "skipped": 0
+  },
+  "parentPresentationNegativeControl": {
+    "passed": 1,
+    "expectedFailures": 5
+  },
+  "nonbrowserMain": {
+    "passed": 853,
+    "failed": 0,
+    "skipped": 0
+  },
+  "nonbrowserProductionLocks": {
+    "passed": 499,
+    "failed": 0,
+    "skipped": 0
+  },
+  "cleanupGateRetry": {
+    "passed": 108,
+    "failed": 0,
+    "skipped": 0
+  },
+  "browserCasesNotTested": {
+    "candidateCalculator": 22,
+    "candidateChristie": 25,
+    "parentNegativeControls": 4
+  },
+  "r2": "NOT TESTED \u2014 no approved isolated credentials supplied",
+  "externalChanges": "None: no GitHub push, no Render deploy or configuration changes",
+  "proposedCertificationBranch": "certification/v6.9.57-ui1"
+}

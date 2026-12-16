@@ -1,9 +1,9 @@
 {
   "release": "6.9.57",
-  "generatedAt": "2026-12-15T22:50:09.137Z",
+  "generatedAt": "2026-12-16T22:22:20.799Z",
   "databaseUrlPresent": true,
-  "databaseName": "rc4_final_gates_test",
-  "postgresqlVersion": "PostgreSQL 16.15, compiled by Visual C++ build 1944, 64-bit",
+  "databaseName": "ui1_seeded_gates_test",
+  "postgresqlVersion": "PostgreSQL 16.16 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit",
   "node": "v22.22.0",
   "migration": {
     "executed": true,
@@ -38,6 +38,6 @@
   "cancelled": 0,
   "skipped": 0,
   "notTested": 0,
-  "durationMs": 297114,
+  "durationMs": 241963,
   "result": "PASS"
 }

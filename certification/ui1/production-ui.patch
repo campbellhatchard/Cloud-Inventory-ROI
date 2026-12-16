@@ -1,0 +1,267 @@
+diff --git a/public/app.js b/public/app.js
+index 5fc565c..3a83efb 100644
+--- a/public/app.js
++++ b/public/app.js
+@@ -495,7 +495,7 @@ function recalc() {
+     if (v.annualWriteOff > 0) {
+       const sourceState=typeof fieldStates!=='undefined'?fieldStates.annualWriteOff:null;
+       const sourceLabel=sourceState==='confirmed_prospect'?'Prospect submitted':sourceState==='confirmed_customer'?'Customer revalidated':sourceState==='confirmed'?'Internally confirmed':sourceState==='estimated'?'Rep estimate':'Source not yet classified';
+-      woHint.textContent = `Using $${v.annualWriteOff.toLocaleString()} — ${sourceLabel}`;
++      woHint.textContent = `Using ${fmtFull(v.annualWriteOff)} — ${sourceLabel}`;
+       woHint.style.color = ['confirmed_prospect','confirmed_customer'].includes(sourceState)?'var(--green)':'var(--amber)';
+     } else if (v.inventory > 0) {
+       woHint.textContent = `Derived: ${fmtFull(v.inventory)} × ${fmtPct(v.shrinkRate*100)} = ${fmtFull(v.effectiveShrinkBase)} — enter actual figure to improve accuracy`;
+@@ -621,7 +621,7 @@ function recalc() {
+       const goLiveMonth = v.implMonths + 1;
+       const governedPayback = r.contractPayback;
+       const fromGoLive = governedPayback == null ? null : Math.max(0, governedPayback - Number(v.implMonths || 0));
+-      implHint.textContent = `Go-live month ${goLiveMonth}. Months 1–${v.implMonths}: $0 benefit. Payback from signing: ${governedPayback == null ? '—' : governedPayback.toFixed(1)+' mo'} (${fromGoLive == null ? '—' : fromGoLive.toFixed(1)+' mo from go-live'}).`;
++      implHint.textContent = `Go-live month ${goLiveMonth}. Months 1–${v.implMonths}: ${fmtFull(0)} benefit. Payback from signing: ${governedPayback == null ? '—' : governedPayback.toFixed(1)+' mo'} (${fromGoLive == null ? '—' : fromGoLive.toFixed(1)+' mo from go-live'}).`;
+       implHint.style.color = 'var(--blue)';
+     } else {
+       implHint.textContent = 'Set delivery months above 0 to account for implementation time before ROI begins.';
+@@ -638,7 +638,7 @@ function recalc() {
+         ${months.map(m => {
+           const isPre = m.postGoLive <= 0;
+           const pct   = Math.round(m.eff * 100);
+-          return `<div class="ramp-month" title="Month ${m.month}: ${isPre ? 'Implementation ($0)' : pct+'% efficiency → '+fmtFull(m.benefit)+''}">
++          return `<div class="ramp-month" title="Month ${m.month}: ${isPre ? 'Implementation ('+fmtFull(0)+')' : pct+'% efficiency → '+fmtFull(m.benefit)+''}">
+             <div class="ramp-fill" style="height:${isPre ? 0 : pct}%;background:${isPre ? '#E2E8F0' : pct===100 ? 'var(--green)' : 'var(--cyan)'}"></div>
+             <div class="ramp-month-label">${m.month}</div>
+           </div>`;
+diff --git a/public/currency.js b/public/currency.js
+index d6322e6..2983715 100644
+--- a/public/currency.js
++++ b/public/currency.js
+@@ -26,6 +26,7 @@ function setCurrency(code) {
+   _activeCurrency = CURRENCIES[code] ? code : 'USD';
+   const sel = document.getElementById('currencySelect');
+   if (sel && sel.value !== _activeCurrency) sel.value = _activeCurrency;
++  updateCalculatorCurrencyLabels();
+   /* Re-render anything showing money. */
+   if (typeof recalc === 'function') recalc();
+   if (typeof renderExec === 'function' && document.getElementById('tab-exec')?.classList.contains('active')) renderExec();
+@@ -37,6 +38,22 @@ function setCurrency(code) {
+ }
+ function updateOpportunityValueCurrencyDisplay(){const code=window._opportunityValueStoredCurrency||_activeCurrency,cfg=CURRENCIES[code]||CURRENCIES.USD;const label=document.getElementById('opportunityValueCurrency'),symbol=document.getElementById('opportunityValueSymbol');if(label)label.textContent=`${code} · Total expected contract value`;if(symbol)symbol.textContent=cfg.symbol;}
+ function useModeledInvestmentForOpportunityValue(){const input=document.getElementById('opportunityValue');if(!input)return;const r=typeof calcROI==='function'&&typeof getVals==='function'?calcROI(getVals()):null;if(!r)return;input.value=Math.round(r.totalContractInvestment||0).toLocaleString('en-US');window._opportunityValueOriginal=NaN;window._opportunityValueStoredCurrency=_activeCurrency;updateOpportunityValueCurrencyDisplay();if(typeof markCalcDirty==='function')markCalcDirty();if(typeof showToast==='function')showToast('Modeled Investment copied. Future ROI changes will not update Opportunity Value.');}
++/* Input affixes historically distinguish AUD and NZD from USD. Derive
++   that presentation from the scenario's governed currency, never its amount. */
++function calculatorInputCurrencySymbol() {
++  const code = currencyCode(), symbol = currencySymbol();
++  return code === 'AUD' ? 'A' + symbol : code === 'NZD' ? 'NZ' + symbol : symbol;
++}
++function updateCalculatorCurrencyLabels() {
++  for (const mark of document.querySelectorAll('#tab-calc .affix-pre')) {
++    const symbol = calculatorInputCurrencySymbol();
++    if (mark.textContent !== symbol) mark.textContent = symbol;
++  }
++  for (const mark of document.querySelectorAll('#tab-calc [data-scenario-currency-symbol]')) {
++    const symbol = currencySymbol();
++    if (mark.textContent !== symbol) mark.textContent = symbol;
++  }
++}
+ function getCurrency() { return _activeCurrency; }
+ function currencySymbol() { return (CURRENCIES[_activeCurrency] || CURRENCIES.USD).symbol; }
+ function currencyCode()   { return (CURRENCIES[_activeCurrency] || CURRENCIES.USD).code; }
+@@ -62,6 +79,7 @@ function moneyAbbrev(n) {
+ }
+ 
+ function initCurrency() {
++  updateCalculatorCurrencyLabels();
+   const sel = document.getElementById('currencySelect');
+   if (sel && !sel._curBound) {
+     sel.addEventListener('change', () => setCurrency(sel.value));
+@@ -74,6 +92,7 @@ if (typeof window !== 'undefined') {
+   window.setCurrency = setCurrency;
+   window.getCurrency = getCurrency;
+   window.currencySymbol = currencySymbol;
++  window.calculatorInputCurrencySymbol = calculatorInputCurrencySymbol;
+   window.currencyCode = currencyCode;
+   window.moneyFull = moneyFull;
+   window.moneyAbbrev = moneyAbbrev;
+diff --git a/public/features.js b/public/features.js
+index 8cbcd5b..307d073 100644
+--- a/public/features.js
++++ b/public/features.js
+@@ -409,7 +409,7 @@ const CONFIDENCE_FIELDS = [
+   { id: 'revenue',         label: 'Revenue',            weight: 15, group: 'Prospect inputs' },
+   { id: 'userCount',       label: 'User count',         weight: 10, group: 'Prospect inputs' },
+   { id: 'inventoryValue',  label: 'Inventory value',    weight: 15, group: 'Prospect inputs' },
+-  { id: 'annualWriteOff',  label: 'Annual write-off $', weight: 12, group: 'Prospect inputs' },
++  { id: 'annualWriteOff',  label: 'Annual write-off', weight: 12, group: 'Prospect inputs' },
+   { id: 'otifBaseline',    label: 'Current OTIF %',     weight: 10, group: 'Prospect inputs' },
+   { id: 'invTurnsCurrent', label: 'Inventory turns',    weight: 8,  group: 'Prospect inputs' },
+   { id: 'itCost',          label: 'IT/legacy cost',     weight: 8,  group: 'Prospect inputs' },
+diff --git a/public/help-v6.css b/public/help-v6.css
+index 9e43874..2caf6cf 100644
+--- a/public/help-v6.css
++++ b/public/help-v6.css
+@@ -1 +1,5 @@
+ .help-v6-search{padding:10px}.help-v6-search input{width:100%;padding:10px;border:1px solid var(--gray-200);border-radius:8px}.help-toc-group{padding:8px 10px 2px}.help-toc-group>strong{display:block;padding:8px 4px 5px;color:var(--gray-500);font-size:10px;letter-spacing:.08em;text-transform:uppercase}.help-toc-item small{display:block;color:var(--gray-500);font-size:10px}.help-topic-group>h2{margin:24px 0 10px;font-size:17px;color:var(--navy)}.help-v6-hero{display:flex;justify-content:space-between;gap:20px;align-items:center;background:#effbfe;border:1px solid #bdeaf3;border-radius:12px;padding:24px;margin-bottom:16px}.help-v6-hero span,.help-v6-topic header span,.context-help header span{font-size:10px;letter-spacing:.1em;font-weight:800;color:#008da9}.help-v6-topic{background:#fff;border:1px solid var(--gray-200);border-radius:12px;padding:22px;margin-bottom:14px;scroll-margin-top:110px}.help-v6-topic h3{margin:4px 0 14px}.help-v6-topic table{width:100%;border-collapse:collapse}.help-v6-topic th,.help-v6-topic td{padding:10px;border-bottom:1px solid var(--gray-200);text-align:left;vertical-align:top}.help-callout{background:#effbfe;border-left:3px solid #00a6c7;padding:12px}.context-help-bg{position:fixed;inset:0;background:#0f1d2780;z-index:10030;display:flex;justify-content:flex-end}.context-help{width:min(520px,94vw);height:100%;background:#fff;padding:22px;overflow:auto}.context-help header{display:flex;justify-content:space-between;border-bottom:1px solid var(--gray-200)}.context-help header button{border:0;background:none;font-size:28px}.context-help footer{display:flex;gap:8px;margin-top:24px}.help-tour{position:fixed;right:24px;bottom:24px;width:min(420px,calc(100vw - 32px));background:#152631;color:#fff;padding:22px;border-radius:14px;z-index:10040;box-shadow:0 15px 50px #0006}.help-tour>span{color:#6ee7f7;font-size:11px;font-weight:800}.help-tour p{color:#d5e1e8}.help-tour>div{display:flex;justify-content:flex-end;gap:8px}@media(max-width:800px){.help-v6-hero{align-items:flex-start;flex-direction:column}.help-v6-topic{padding:16px}}
++
++/* The save reminder and help tour must remain independently actionable.
++   Move the tour away from the bottom reminder without closing or repainting it. */
++body:has(#unsavedBanner) .help-tour { top: 16px; bottom: auto; right: 16px; box-sizing: border-box; max-height: calc(100vh - 160px); max-height: calc(100dvh - 160px); overflow-y: auto; }
+diff --git a/public/help-v6.js b/public/help-v6.js
+index 71185d1..74fb75c 100644
+--- a/public/help-v6.js
++++ b/public/help-v6.js
+@@ -41,6 +41,6 @@ const esc=s=>String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"
+ function render(q=''){q=q.toLowerCase();const a=T.filter(x=>!q||`${x[2]} ${x[3]} ${x[4].replace(/<[^>]+>/g,' ')}`.toLowerCase().includes(q)),toc=document.getElementById('helpToc'),c=document.getElementById('helpContent');if(!toc||!c)return;toc.innerHTML=`<div class="help-v6-search"><input id="helpSearchV6" placeholder="Search current tasks and workspaces…"></div>`+Object.entries(GROUPS).map(([k,n])=>{const items=a.filter(x=>x[0]===k);return items.length?`<div class="help-toc-group"><strong>${n}</strong>${items.map(x=>`<button class="help-toc-item" onclick="openHelpTopic('${x[1]}')">${esc(x[2])}<small>${esc(x[3])}</small></button>`).join('')}</div>`:''}).join('');c.innerHTML=`<div class="help-v6-hero"><div><span>HOW TO USE</span><h1>Move from customer evidence to a defensible value decision</h1><p>Help describes the current product. Release notes are in Admin → Version History.</p></div><button class="btn btn-primary" onclick="startHelpTour(true)">Start 2-minute tour</button></div>`+Object.entries(GROUPS).map(([k,n])=>{const items=a.filter(x=>x[0]===k);return items.length?`<section class="help-topic-group"><h2>${n}</h2>${items.map(x=>`<article class="help-v6-topic" id="help-${x[1]}"><header><span>${esc(x[3])}</span><h3>${esc(x[2])}</h3></header>${x[4]}</article>`).join('')}</section>`:''}).join('');document.getElementById('helpSearchV6').oninput=e=>render(e.target.value)}
+ window.openHelpTopic=id=>{switchTab('help');setTimeout(()=>document.getElementById('help-'+id)?.scrollIntoView({behavior:'smooth'}),80)};
+ window.openContextHelp=(id,title)=>{document.getElementById('contextHelpDrawer')?.remove();const x=T.find(t=>t[1]===id)||T[0],d=document.createElement('div');d.id='contextHelpDrawer';d.className='context-help-bg';d.innerHTML=`<aside class="context-help"><header><div><span>CONTEXTUAL HELP</span><h2>${esc(title||x[2])}</h2></div><button aria-label="Close">×</button></header>${x[4]}<footer><button class="btn btn-secondary" onclick="openHelpTopic('${x[1]}')">Open full Help</button><button class="btn btn-primary" onclick="document.getElementById('asstFab')?.click()">Ask AI Help</button></footer></aside>`;d.onclick=e=>{if(e.target===d)d.remove()};d.querySelector('header button').onclick=()=>d.remove();document.body.appendChild(d)};
+-window.startHelpTour=force=>{if(!force&&sessionStorage.getItem('ci_help_tour_done'))return;const s=[['Customer & Scenario','Select the customer and current scenario.'],['ROI Calculator + Discovery','Build and save the customer-supported economic baseline.'],['Buyer Evidence','Capture criterion-specific buyer actions and validation.'],['Stakeholders + Solution Fit + Joint Project Plan','Develop buyer coverage, technical confidence, and the next customer commitment.'],['Christie / Deal Coaching','Challenge progress and prepare the next customer conversation.'],['Executive Outputs','Review readiness and create customer-safe outputs.']],d=document.createElement('div');d.className='help-tour';let i=0;const done=()=>{sessionStorage.setItem('ci_help_tour_done','1');d.remove()},paint=()=>{d.innerHTML=`<span>${i+1} of ${s.length}</span><h2>${s[i][0]}</h2><p>${s[i][1]}</p><div><button class="btn btn-secondary">Close</button><button class="btn btn-primary">${i===s.length-1?'Finish':'Next'}</button></div>`;d.querySelector('.btn-secondary').onclick=done;d.querySelector('.btn-primary').onclick=()=>{if(++i>=s.length)done();else paint()}};document.body.appendChild(d);paint()};
++window.startHelpTour=force=>{if(!force&&sessionStorage.getItem('ci_help_tour_done'))return;const s=[['Customer & Scenario','Select the customer and current scenario.'],['ROI Calculator + Discovery','Build and save the customer-supported economic baseline.'],['Buyer Evidence','Capture criterion-specific buyer actions and validation.'],['Stakeholders + Solution Fit + Joint Project Plan','Develop buyer coverage, technical confidence, and the next customer commitment.'],['Christie / Deal Coaching','Challenge progress and prepare the next customer conversation.'],['Executive Outputs','Review readiness and create customer-safe outputs.']],d=document.createElement('div');d.className='help-tour';let i=0;const done=()=>{sessionStorage.setItem('ci_help_tour_done','1');d.remove()},paint=()=>{d.innerHTML=`<span>${i+1} of ${s.length}</span><h2>${s[i][0]}</h2><p>${s[i][1]}</p><div><button class="btn btn-secondary">Close</button><button class="btn btn-primary">${i===s.length-1?'Finish':'Next'}</button></div>`;d.querySelector('.btn-secondary').onclick=done;d.querySelector('.btn-primary').onclick=()=>{const hadFocus=document.activeElement===d.querySelector('.btn-primary');if(++i>=s.length)done();else{paint();if(hadFocus)d.querySelector('.btn-primary').focus()}}};document.body.appendChild(d);paint()};
+ document.addEventListener('DOMContentLoaded',()=>{window.initHelpTab=()=>render();const observer=new MutationObserver(()=>{const source=document.querySelector('.br-drawer .br-source');if(source&&!source.querySelector('.blocking-help')){const b=document.createElement('button');b.type='button';b.className='btn btn-tertiary btn-sm blocking-help';b.textContent='Why is this blocking me?';b.onclick=()=>openContextHelp('evidence');source.appendChild(b)}});observer.observe(document.body,{childList:true,subtree:true});setTimeout(()=>startHelpTour(false),1200)});
+ })();
+diff --git a/public/index.html b/public/index.html
+index 9775307..cb2843a 100644
+--- a/public/index.html
++++ b/public/index.html
+@@ -401,7 +401,7 @@
+           <div class="field"><label title="Scanners, mobile devices, printers">Hardware — scanners &amp; devices ($)</label><input type="text" inputmode="numeric" id="hwCost" placeholder="e.g. 30,000" oninput="recalc()" min="0"/></div>
+         </div>
+         <div class="field"><label title="End-user training and change management">Training &amp; change management ($)</label><input type="text" inputmode="numeric" id="trainCost" placeholder="e.g. 10,000" oninput="recalc()" min="0"/></div>
+-        <div class="otc-total"><span class="label">Total one-time cost</span><span class="value" id="totalOTC">$0</span></div>
++        <div class="otc-total"><span class="label">Total one-time cost</span><span class="value" id="totalOTC"><span data-scenario-currency-symbol>$</span>0</span></div>
+       </div>
+ 
+       <div class="card">
+@@ -426,7 +426,7 @@
+             <span class="field-badge field-badge-primary">ROI starts at go-live</span>
+           </label>
+           <input type="number" id="implMonths" value="3" oninput="recalc()" min="0" max="18" step="1"/>
+-          <div class="field-hint" id="implHint">ROI begins when the project is delivered. Benefits during implementation = $0.</div>
++          <div class="field-hint" id="implHint">ROI begins when the project is delivered. Benefits during implementation = <span data-scenario-currency-symbol>$</span>0.</div>
+         </div>
+         <div class="card-title" style="margin-top:10px;margin-bottom:8px;">Post go-live efficiency ramp</div>
+         <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
+@@ -461,7 +461,7 @@
+             <div class="baseline-section-head">Write-off / shrinkage baseline</div>
+             <div class="two-col">
+               <div class="field">
+-                <label title="Enter the dollar amount of inventory written off annually. If left blank, the model uses inventory value × shrinkage rate %.">
++                <label title="Enter the currency amount of inventory written off annually. If left blank, the model uses inventory value × shrinkage rate %.">
+                   Annual write-off / shrinkage ($)
+                   <span class="field-badge field-badge-primary">Preferred</span>
+                 </label>
+@@ -469,7 +469,7 @@
+                 <div class="field-hint" id="writeOffHint"></div>
+               </div>
+               <div class="field">
+-                <label title="Annual inventory losses as % of total inventory value. Used only if dollar amount above is blank.">
++                <label title="Annual inventory losses as % of total inventory value. Used only if currency amount above is blank.">
+                   Shrinkage rate (% of inventory)
+                   <span class="field-badge">Fallback</span>
+                 </label>
+@@ -1540,15 +1540,15 @@
+ <script src="/questionnaire-roi-registry.js"></script>
+ <script src="brand-system.js"></script>
+ <script src="brand-palette.js"></script>
+-<script src="currency.js"></script>
++<script src="currency.js?v=6.9.57-ui1"></script>
+ <script src="format-utils.js"></script>
+ <script src="industry-data.js"></script>
+ <script src="scenario-templates.js"></script>
+ <script src="competitive-context.js"></script>
+ <script src="app-alerts.js"></script>
+ <script src="workspace-context.js"></script>
+-<script src="app.js?v=6.9.57-final"></script>
+-<script src="features.js"></script>
++<script src="app.js?v=6.9.57-ui1"></script>
++<script src="features.js?v=6.9.57-ui1"></script>
+ <script src="narrative.js"></script>
+ <script src="transient-overlays.js"></script>
+ <script src="internal-field-context.js"></script>
+@@ -1579,7 +1579,7 @@
+ <script src="customer-setup.js"></script>
+ <script src="application-knowledge.js"></script>
+ <script src="assistant.js"></script>
+-<script src="input-format.js"></script>
++<script src="input-format.js?v=6.9.57-ui1"></script>
+ <script src="exec-infographics.js"></script>
+ <script src="benchmark-provenance.js"></script>
+ <script src="/handoff-readiness.js"></script>
+@@ -3087,7 +3087,7 @@ function _showUnsavedBanner() {
+   if (document.getElementById('unsavedBanner')) return;
+   const bar = document.createElement('div');
+   bar.id = 'unsavedBanner';
+-  bar.style.cssText = 'position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:9999;background:var(--navy);border:1.5px solid #F59E0B;border-radius:10px;padding:10px 18px;display:flex;align-items:center;gap:14px;box-shadow:0 4px 24px rgba(0,0,0,.25);font-size:13px;color:rgba(255,255,255,.9);white-space:nowrap;';
++  bar.style.cssText = 'position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:9999;background:var(--navy);border:1.5px solid #F59E0B;border-radius:10px;padding:10px 18px;display:flex;align-items:center;gap:14px;box-shadow:0 4px 24px rgba(0,0,0,.25);font-size:13px;color:rgba(255,255,255,.9);white-space:normal;max-width:calc(100vw - 32px);width:max-content;box-sizing:border-box;flex-wrap:wrap;';
+   bar.innerHTML = '<span style="color:#F59E0B;">⚠</span> You have unsaved changes.'
+     + ' <button data-context-action="save" onclick="saveUnsavedScenario()" style="background:#F59E0B;color:#1E2931;border:none;border-radius:6px;padding:4px 12px;font-size:12px;font-weight:700;cursor:pointer;">Save now</button>'
+     + ' <button onclick="this.closest(\'#unsavedBanner\').remove();" style="background:none;border:none;color:rgba(255,255,255,.5);font-size:16px;cursor:pointer;padding:0 2px;">✕</button>';
+@@ -3176,14 +3176,14 @@ const _fabEl = document.getElementById('fabRow'); if (_fabEl) _fabEl.style.displ
+   </button>
+ </div>
+ 
+-<link rel="stylesheet" href="help-v6.css">
+-<script src="help-v6.js"></script>
++<link rel="stylesheet" href="help-v6.css?v=6.9.57-ui1">
++<script src="help-v6.js?v=6.9.57-ui1"></script>
+ <script src="admin-cleanup-v661.js"></script>
+ <link rel="stylesheet" href="competitive-intelligence-v662.css">
+ <script src="competitive-intelligence-v662.js"></script>
+ <link rel="stylesheet" href="teams-admin.css">
+ <script src="teams-admin.js"></script>
+-<script src="ui-v4.js"></script>
++<script src="ui-v4.js?v=6.9.57-ui1"></script>
+ <script src="roi-assumptions-report.js"></script>
+ <script src="executive-output-adapters.js"></script>
+ </body>
+diff --git a/public/input-format.js b/public/input-format.js
+index 0f7e2fb..7881dfb 100644
+--- a/public/input-format.js
++++ b/public/input-format.js
+@@ -14,22 +14,22 @@
+    order-of-magnitude entry error (e.g. revenue typed as "50" meaning $50M).
+    Floors are deliberately conservative so small-but-real values don't warn. */
+ const DOLLAR_FIELDS = {
+-  revenue:            { label: 'Annual revenue',   floor: 100000,  hint: 'Whole dollars — commas added automatically (e.g. 50,000,000)' },
+-  inventoryValue:     { label: 'Inventory value',  floor: 10000,   hint: 'Whole dollars — commas added automatically (e.g. 10,000,000)' },
+-  annualWriteOff:     { label: 'Write-off value',  floor: 1000,    hint: 'Whole dollars — annual figure (e.g. 200,000)' },
+-  itCost:             { label: 'IT / systems cost',floor: 1000,    hint: 'Whole dollars — annual figure (e.g. 240,000)' },
+-  invest:             { label: 'Investment',       floor: 1000,    hint: 'Whole dollars — annual license/subscription (e.g. 120,000)' },
+-  laborCost:          { label: 'Fully-loaded labor cost', floor: 10000, hint: 'Whole dollars per person/year (e.g. 60,000)' },
+-  expediteSpendYr:    { label: 'Expedite spend',   floor: 1000,    hint: 'Whole dollars per year (e.g. 400,000)' },
+-  fieldInvValue:      { label: 'Field inventory value', floor: 1000, hint: 'Whole dollars (e.g. 2,000,000)' },
+-  fieldReconcileCost: { label: 'Reconciliation cost', floor: 10,    hint: 'Whole dollars per reconciliation (e.g. 500)' },
+-  psvcCost:           { label: 'Professional services', floor: 100, hint: 'One-time whole dollars (e.g. 50,000)' },
+-  hwCost:             { label: 'Hardware',          floor: 100,     hint: 'One-time whole dollars (e.g. 30,000)' },
+-  trainCost:          { label: 'Training',          floor: 100,     hint: 'One-time whole dollars (e.g. 10,000)' },
+-  costPerTruckRoll:   { label: 'Cost per truck roll', floor: 10,   hint: 'Whole dollars per visit (e.g. 300)' },
+-  costPerOrder:       { label: 'Cost per order',   floor: 0.1,     hint: 'Dollars per order (e.g. 3.50)' },
+-  costPerError:       { label: 'Cost per error',   floor: 1,       hint: 'Dollars per mis-ship (e.g. 120)' },
+-  downtimeCostPerHr:  { label: 'Downtime cost/hr', floor: 10,      hint: 'Whole dollars per hour (e.g. 5,000)' }
++  revenue:            { label: 'Annual revenue',   floor: 100000,  hint: 'Whole currency units — commas added automatically (e.g. 50,000,000)' },
++  inventoryValue:     { label: 'Inventory value',  floor: 10000,   hint: 'Whole currency units — commas added automatically (e.g. 10,000,000)' },
++  annualWriteOff:     { label: 'Write-off value',  floor: 1000,    hint: 'Whole currency units — annual figure (e.g. 200,000)' },
++  itCost:             { label: 'IT / systems cost',floor: 1000,    hint: 'Whole currency units — annual figure (e.g. 240,000)' },
++  invest:             { label: 'Investment',       floor: 1000,    hint: 'Whole currency units — annual license/subscription (e.g. 120,000)' },
++  laborCost:          { label: 'Fully-loaded labor cost', floor: 10000, hint: 'Whole currency units per person/year (e.g. 60,000)' },
++  expediteSpendYr:    { label: 'Expedite spend',   floor: 1000,    hint: 'Whole currency units per year (e.g. 400,000)' },
++  fieldInvValue:      { label: 'Field inventory value', floor: 1000, hint: 'Whole currency units (e.g. 2,000,000)' },
++  fieldReconcileCost: { label: 'Reconciliation cost', floor: 10,    hint: 'Whole currency units per reconciliation (e.g. 500)' },
++  psvcCost:           { label: 'Professional services', floor: 100, hint: 'One-time whole currency units (e.g. 50,000)' },
++  hwCost:             { label: 'Hardware',          floor: 100,     hint: 'One-time whole currency units (e.g. 30,000)' },
++  trainCost:          { label: 'Training',          floor: 100,     hint: 'One-time whole currency units (e.g. 10,000)' },
++  costPerTruckRoll:   { label: 'Cost per truck roll', floor: 10,   hint: 'Whole currency units per visit (e.g. 300)' },
++  costPerOrder:       { label: 'Cost per order',   floor: 0.1,     hint: 'Currency units per order (e.g. 3.50)' },
++  costPerError:       { label: 'Cost per error',   floor: 1,       hint: 'Currency units per mis-ship (e.g. 120)' },
++  downtimeCostPerHr:  { label: 'Downtime cost/hr', floor: 10,      hint: 'Whole currency units per hour (e.g. 5,000)' }
+ };
+ 
+ /* Parse a loosely-formatted money string into a number.
+diff --git a/public/ui-v4.js b/public/ui-v4.js
+index b6ac803..b933fc5 100644
+--- a/public/ui-v4.js
++++ b/public/ui-v4.js
+@@ -206,6 +206,7 @@
+ 
+   var SYMBOLS = { USD: '$', GBP: '£', EUR: '€', AUD: 'A$', NZD: 'NZ$' };
+   function currencySymbol() {
++    if (typeof window.calculatorInputCurrencySymbol === 'function') return window.calculatorInputCurrencySymbol();
+     var sel = document.getElementById('currencySelect');
+     return (sel && SYMBOLS[sel.value]) || '$';
+   }

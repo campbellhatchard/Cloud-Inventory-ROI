@@ -1,3 +1,8 @@
+# v6.9.57-UI1 corrective candidate (not certified)
+Parent archive: `cloud-inventory-roi-v6.9.57-render-ready(1).zip` (provided final ZIP).
+Parent SHA-256: `9D07933389FD04E96E58F493A4E48979F07FF88AB8C7889AFC687E8DEB98841F`.
+Archive revision d44a5a68034be8bd8dd91470708c31efdb474cc7 (ZIP comment); Render commit reported a7ac3f6aa3c59e6432b5abf53fe7632b8fcb13e0; tree equivalence NOT TESTED. App version remains 6.9.57, UI1 asset cache marker; 46 migrations, model 28 and lockfile unchanged. Only calculator help-tour/save reminder layout and currency presentation are changed in production. SE-only users retain separate cross-account Solution Fit authority without general ROI/customer access. No production deployment performed. Original final manifest preserved below.
+
 # Cloud Inventory ROI v6.9.57 final local certification
 
 Parent archive: `cloud-inventory-roi-v6.9.57-RC4-render-ready.zip`

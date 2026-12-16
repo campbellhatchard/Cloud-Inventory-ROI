@@ -1,0 +1,88 @@
+TAP version 13
+# Subtest: revenue independently enables and saves through saveMain
+ok 1 - revenue independently enables and saves through saveMain
+  ---
+  duration_ms: 10.444261
+  type: 'test'
+  ...
+# Subtest: revenue independently enables and saves through saveBanner
+ok 2 - revenue independently enables and saves through saveBanner
+  ---
+  duration_ms: 4.946105
+  type: 'test'
+  ...
+# Subtest: inventoryValue independently enables and saves through saveMain
+ok 3 - inventoryValue independently enables and saves through saveMain
+  ---
+  duration_ms: 3.96154
+  type: 'test'
+  ...
+# Subtest: inventoryValue independently enables and saves through saveBanner
+ok 4 - inventoryValue independently enables and saves through saveBanner
+  ---
+  duration_ms: 4.223976
+  type: 'test'
+  ...
+# Subtest: userCount independently enables and saves through saveMain
+ok 5 - userCount independently enables and saves through saveMain
+  ---
+  duration_ms: 5.623615
+  type: 'test'
+  ...
+# Subtest: userCount independently enables and saves through saveBanner
+ok 6 - userCount independently enables and saves through saveBanner
+  ---
+  duration_ms: 2.738257
+  type: 'test'
+  ...
+# Subtest: missing name disables both save controls and sends no save
+ok 7 - missing name disables both save controls and sends no save
+  ---
+  duration_ms: 1.638109
+  type: 'test'
+  ...
+# Subtest: placeholder name disables both save controls and sends no save
+ok 8 - placeholder name disables both save controls and sends no save
+  ---
+  duration_ms: 1.525008
+  type: 'test'
+  ...
+# Subtest: all blank disables both save controls and sends no save
+ok 9 - all blank disables both save controls and sends no save
+  ---
+  duration_ms: 1.720483
+  type: 'test'
+  ...
+# Subtest: all zero disables both save controls and sends no save
+ok 10 - all zero disables both save controls and sends no save
+  ---
+  duration_ms: 1.764068
+  type: 'test'
+  ...
+# Subtest: read-only disables both save controls and sends no save
+ok 11 - read-only disables both save controls and sends no save
+  ---
+  duration_ms: 1.602325
+  type: 'test'
+  ...
+# Subtest: Save now reports a failed save without adopting a scenario or losing dirty draft
+ok 12 - Save now reports a failed save without adopting a scenario or losing dirty draft
+  ---
+  duration_ms: 3.427946
+  type: 'test'
+  ...
+# Subtest: production save wrapper only marks confirmed success
+ok 13 - production save wrapper only marks confirmed success
+  ---
+  duration_ms: 0.415897
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 220.0399

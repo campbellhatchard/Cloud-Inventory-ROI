@@ -1,10 +1,10 @@
 {
   "applicationVersion": "6.9.57",
-  "parentVersion": "6.9.57-RC4",
-  "parentArchive": "cloud-inventory-roi-v6.9.57-RC4-render-ready.zip",
-  "parentSha256": "4D2645B7656505ABA89096399D90B54DBF7315CD76B915C7D151910B5F477F0E",
-  "parentCommit": "afa39ecbd54b853e4ac15515ad56f432cc60ba2b",
-  "candidate": "v6.9.57-final",
+  "parentVersion": "6.9.57-final",
+  "parentArchive": "cloud-inventory-roi-v6.9.57-render-ready(1).zip",
+  "parentSha256": "9D07933389FD04E96E58F493A4E48979F07FF88AB8C7889AFC687E8DEB98841F",
+  "parentCommit": "d44a5a68034be8bd8dd91470708c31efdb474cc7",
+  "candidate": "v6.9.57-UI1",
   "correctivePredecessor": {
     "archive": "cloud-inventory-roi-v6.9.57-RC3-render-ready.zip",
     "sha256": "92D5589E5DD0CB391F57391177A26F0F9E4C890A95BFDD2CE0D1BD9DEA20A003",
@@ -28,7 +28,7 @@
     "frozenSourceRevision": "4e04def77ffe93fc270d1af982f0aec1044c4315",
     "archiveImportRevision": "4496e549dec87ebd92dc4b0d4d0e291067d1cf85"
   },
-  "baselineImportCommit": "87858bbc52645b558d8da4e6a2910094a7fcda03",
+  "baselineImportCommit": "4d6c20f672928033d78c2ac0578a0515dd4ad7e2",
   "rc4BaselineLineage": {
     "applicationVersion": "6.9.57",
     "parentVersion": "6.9.57-RC3",
@@ -47,5 +47,58 @@
     "brandSystemVersion": "1.0",
     "applicationKnowledgeVersion": "1.0",
     "christiePersonaVersion": "1.0"
+  },
+  "reportedProductionCommit": "a7ac3f6aa3c59e6432b5abf53fe7632b8fcb13e0",
+  "deployedTreeVerification": "All application source matches deployed a7ac3f6; 985 parent files match and 13 historical logs are omitted by *.log. See certification/ui1/local/baseline-comparison.json. UI1 remains NOT CERTIFIED.",
+  "finalBaselineLineage": {
+    "applicationVersion": "6.9.57",
+    "parentVersion": "6.9.57-RC4",
+    "parentArchive": "cloud-inventory-roi-v6.9.57-RC4-render-ready.zip",
+    "parentSha256": "4D2645B7656505ABA89096399D90B54DBF7315CD76B915C7D151910B5F477F0E",
+    "parentCommit": "afa39ecbd54b853e4ac15515ad56f432cc60ba2b",
+    "candidate": "v6.9.57-final",
+    "correctivePredecessor": {
+      "archive": "cloud-inventory-roi-v6.9.57-RC3-render-ready.zip",
+      "sha256": "92D5589E5DD0CB391F57391177A26F0F9E4C890A95BFDD2CE0D1BD9DEA20A003",
+      "frozenSourceRevision": "53cbd37d5d1b3b4a9e02287371a646a4cf8b1761",
+      "archiveImportRevision": "31b49159babd485ad802ef597019ce32c364e8a1",
+      "deployedCommitReportedByProductOwner": "104a1e4"
+    },
+    "roiModelVersion": 28,
+    "brandSystemVersion": "1.0",
+    "applicationKnowledgeVersion": "1.0",
+    "christiePersonaVersion": "1.0",
+    "originalReleaseParent": {
+      "parentVersion": "6.9.56",
+      "parentArchive": "cloud-inventory-roi-v6.9.56-render-ready.zip",
+      "parentSha256": "E4A1D2A4361FDF462BDEE6A999CE5D7C3C1F8E0979F02788EDF562457C4750F1",
+      "parentCommit": "3c92f71d16c92ee834089a579650627971a14773"
+    },
+    "priorCorrectivePredecessor": {
+      "archive": "cloud-inventory-roi-v6.9.57-corrective-render-ready.zip",
+      "sha256": "FDCB51229E52125B15BC800A1DA85D87644CB83FC395FD044186E4D90C28EFD7",
+      "frozenSourceRevision": "4e04def77ffe93fc270d1af982f0aec1044c4315",
+      "archiveImportRevision": "4496e549dec87ebd92dc4b0d4d0e291067d1cf85"
+    },
+    "baselineImportCommit": "87858bbc52645b558d8da4e6a2910094a7fcda03",
+    "rc4BaselineLineage": {
+      "applicationVersion": "6.9.57",
+      "parentVersion": "6.9.57-RC3",
+      "parentArchive": "cloud-inventory-roi-v6.9.57-RC3-render-ready.zip",
+      "parentSha256": "92D5589E5DD0CB391F57391177A26F0F9E4C890A95BFDD2CE0D1BD9DEA20A003",
+      "parentCommit": "53cbd37d5d1b3b4a9e02287371a646a4cf8b1761",
+      "candidate": "v6.9.57-RC4",
+      "correctivePredecessor": {
+        "archive": "cloud-inventory-roi-v6.9.57-RC3-render-ready.zip",
+        "sha256": "92D5589E5DD0CB391F57391177A26F0F9E4C890A95BFDD2CE0D1BD9DEA20A003",
+        "frozenSourceRevision": "53cbd37d5d1b3b4a9e02287371a646a4cf8b1761",
+        "archiveImportRevision": "31b49159babd485ad802ef597019ce32c364e8a1",
+        "deployedCommitReportedByProductOwner": "104a1e4"
+      },
+      "roiModelVersion": 28,
+      "brandSystemVersion": "1.0",
+      "applicationKnowledgeVersion": "1.0",
+      "christiePersonaVersion": "1.0"
+    }
   }
 }

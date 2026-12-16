@@ -1,0 +1,25 @@
+{
+  "parentArchiveSha256": "9D07933389FD04E96E58F493A4E48979F07FF88AB8C7889AFC687E8DEB98841F",
+  "candidateArchiveSha256": "87063409A89657DA7C2C2DFB2EF1D632585EB1F0FB6E32F79A3FAF4DEBB8E31D",
+  "deployedCommit": "a7ac3f6aa3c59e6432b5abf53fe7632b8fcb13e0",
+  "deployedTree": "ddc02ea279d90ab5c9fd648a915fe45ab69a0a52",
+  "archiveFileCount": 998,
+  "matchingTrackedParentFiles": 985,
+  "unexpectedApplicationDifferences": [],
+  "omittedHistoricalLogs": [
+    "certification/portfolio-rc4/rc4-baseline.log",
+    "certification/portfolio-rc4/rc4-coach-expanded.log",
+    "certification/portfolio-rc4/rc4-coach.log",
+    "certification/portfolio-rc4/rc4-core-isolated.log",
+    "certification/portfolio-rc4/rc4-core.log",
+    "certification/portfolio-rc4/rc4-governance.log",
+    "certification/portfolio-rc4/rc4-npm-test.log",
+    "certification/portfolio-rc4/rc4-output-paths.log",
+    "certification/portfolio-rc4/rc4-parent-core.log",
+    "certification/portfolio-rc4/rc4-parent-npm-test.log",
+    "certification/portfolio-rc4/rc4-parent-roi.log",
+    "certification/portfolio-rc4/rc4-roi-engine.log",
+    "certification/portfolio-rc4/rc4-unit.log"
+  ],
+  "cause": "Repository .gitignore ignores *.log; prior all-file verification checked local files, not every published Git blob."
+}

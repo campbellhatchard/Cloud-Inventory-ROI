@@ -1,0 +1,57 @@
+[
+  {
+    "script": "migrate",
+    "exitCode": 0,
+    "counts": {
+      "pass": 0,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0
+    },
+    "excludedLocalBrowserTest": "test/v6949-solution-fit-header-sync.test.js"
+  },
+  {
+    "script": "pretest",
+    "exitCode": 0,
+    "counts": {
+      "pass": 146,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0
+    },
+    "excludedLocalBrowserTest": "test/v6949-solution-fit-header-sync.test.js"
+  },
+  {
+    "script": "test",
+    "exitCode": 0,
+    "counts": {
+      "pass": 707,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0
+    },
+    "excludedLocalBrowserTest": "test/v6949-solution-fit-header-sync.test.js"
+  },
+  {
+    "script": "pretest:production-locks",
+    "exitCode": 0,
+    "counts": {
+      "pass": 146,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0
+    },
+    "excludedLocalBrowserTest": "test/v6949-solution-fit-header-sync.test.js"
+  },
+  {
+    "script": "test:production-locks",
+    "exitCode": 0,
+    "counts": {
+      "pass": 353,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0
+    },
+    "excludedLocalBrowserTest": "test/v6949-solution-fit-header-sync.test.js"
+  }
+]
