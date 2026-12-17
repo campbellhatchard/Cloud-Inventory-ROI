@@ -366,8 +366,11 @@ test('UI1-tour-keyboard-failed-save-retry',async name=>{
 });
 for(const currency of Object.keys(symbolFor)){
   test('UI1-currency-'+currency,async name=>{
-    await page.setViewportSize(desktop);
-    await discardBeforeNext();
+    // Currency cases are independent browser sessions. Keep saved database
+    // records, but do not inherit notifications or navigation from the prior
+    // deliberate failed-save case. Authenticate through the normal login UI.
+    await context.close();
+    ({ctx:context,pg:page}=await login(owner));
     const {company,scenario}=await setup(name);
     await fill('revenue',date.revenue);await fill('inventoryValue',date.inventoryValue);
     await page.locator('#currencySelect').selectOption(currency==='USD'?'EUR':'USD');
