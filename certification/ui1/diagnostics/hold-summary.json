@@ -1,5 +1,5 @@
 {
-  "checkedAtCentral": "2026-12-16T18:59:06-06:00",
+  "checkedAtCentral": "2026-12-16T19:18:03-06:00",
   "disposition": "HOLD: UI1 not certified or deployed",
   "testedCommit": "0350b2e0a19e0467945a261b3f6dbf9e36075589",
   "testedTree": "546f8f84ab617d380c7c84a60dea5495779de591",
@@ -24,7 +24,7 @@
       {
         "name": "UI1-currency-NZD",
         "result": "FAIL",
-        "error": "locator.waitFor: Timeout 55000ms exceeded.\nCall log:\n  - waiting for locator('#scenarioName') to be visible\n    113 \u00d7 locator resolved to hidden <input type=\"text\" maxlength=\"120\" id=\"scenarioName\" placeholder=\"e.g. ACME Corp \u2013 Q3\"/>\n"
+        "error": "locator.waitFor: Timeout 55000ms exceeded.\nCall log:\n  - waiting for locator('#scenarioName') to be visible\n    113 × locator resolved to hidden <input type=\"text\" maxlength=\"120\" id=\"scenarioName\" placeholder=\"e.g. ACME Corp – Q3\"/>\n"
       }
     ]
   },
@@ -86,6 +86,25 @@
     "proposedUpdatePassed": true,
     "applicationRouteChanged": false,
     "applicationEndpointRetested": false,
-    "fixture": "Disposable loopback PostgreSQL; transaction rolled back and cluster removed"
+    "fixture": "Disposable loopback PostgreSQL; transaction rolled back and cluster removed",
+    "githubTemporaryTableRunId": 49946739542,
+    "githubTemporaryTableResult": "PASS"
+  },
+  "focusedDiagnostics": {
+    "testedCommit": "60a292849c9804415480e4fff9312a70973dd5f8",
+    "testedTree": "207d6ea44373a4d63728d11db0ae6775cb2c31dd",
+    "runId": 49946739542,
+    "conclusion": "success",
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "cases": [
+      "UI1-currency-EUR",
+      "UI1-currency-NZD"
+    ],
+    "standardCiRunId": 49946739243,
+    "standardCiConclusion": "success",
+    "fullMatrixRerun": false,
+    "applicationRouteChanged": false
   }
 }
