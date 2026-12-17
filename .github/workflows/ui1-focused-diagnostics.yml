@@ -1,0 +1,62 @@
+name: UI1 focused diagnostics
+on:
+  push:
+    branches: [diagnostics/ui1-fixtures-0350b2e]
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: ui1_focus_test
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres -d ui1_focus_test"
+          --health-interval 10s --health-timeout 5s --health-retries 5
+    env:
+      NODE_ENV: test
+      DATABASE_URL: postgres://postgres:postgres@127.0.0.1:5432/ui1_focus_test
+      REQUIRE_DATABASE_INTEGRATION: '1'
+      JWT_SECRET: ui1-disposable-diagnostic-fixture
+      ADMIN_PASSWORD: CloudInventory2026!
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.22.0'
+      - name: Install preserved application lock
+        run: npm ci --omit=dev --no-audit --no-fund
+      - name: Review SQL proposal on a temporary table only
+        run: node certification/ui1/diagnostics/rep-confirm-sql-proposal.cjs
+      - name: Install isolated browser tooling
+        run: npm install --prefix "$RUNNER_TEMP/ui1-browser-tools" --no-audit --no-fund playwright@1.66.0
+      - name: Inspect EUR and NZD fixtures
+        run: |
+          export CHROME_PATH="$(command -v google-chrome)"
+          export MY_DEALS_PLAYWRIGHT="$RUNNER_TEMP/ui1-browser-tools/node_modules/playwright"
+          python - <<'PY'
+          import json, os, pathlib, subprocess
+          failed = []
+          for case in ['UI1-currency-EUR', 'UI1-currency-NZD']:
+              out = pathlib.Path(os.environ['RUNNER_TEMP']) / 'ui1-focused' / case
+              out.mkdir(parents=True, exist_ok=True)
+              env = dict(os.environ, RC4_CALCULATOR_CASE=case, RC4_BROWSER_OUTPUT=str(out))
+              result = subprocess.run(['node', 'test/rc4-calculator-browser.cjs'], env=env)
+              data = json.loads((out / 'calculator-browser-results.json').read_text())
+              print(json.dumps({'case': case, 'passed': data['passed'], 'failed': data['failed'], 'skipped': data['skipped']}), flush=True)
+              if result.returncode or data['passed'] != 1 or data['failed'] or data['skipped']:
+                  failed.append(case)
+          assert not failed, failed
+          PY
+      - name: Save focused diagnostic evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ui1-focused-diagnostics-${{ github.sha }}
+          path: ${{ runner.temp }}/ui1-focused/
+          if-no-files-found: warn

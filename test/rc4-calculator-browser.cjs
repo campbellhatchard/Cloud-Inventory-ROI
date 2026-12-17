@@ -21,6 +21,19 @@ const jobs = [];
 const results = [];
 let browser, server, context, page, base, viewer, owner, first, stats;
 let cooldownUntil = 0;
+function observeRateLimit(headers) {
+  const header = name => typeof headers.get === 'function' ? headers.get(name) : headers[name];
+  const remaining=Number(header('ratelimit-remaining')), reset=Number(header('ratelimit-reset'));
+  if(Number(header('ratelimit-limit'))===100 && Number.isFinite(remaining) && Number.isFinite(reset) && remaining<45)
+    cooldownUntil=Math.max(cooldownUntil,Date.now()+(reset+1)*1000);
+}
+async function waitForRequestBudget() {
+  while(cooldownUntil>Date.now())await new Promise(resolve=>setTimeout(resolve,cooldownUntil-Date.now()));
+}
+async function fetchWithBudget(url,options) {
+  await waitForRequestBudget();
+  const response=await fetch(url,options);observeRateLimit(response.headers);return response;
+}
 const date = { revenue: '1,250,000', inventoryValue: '250,000', userCount: '23' };
 const fields = { revenue: 'revenue', inventoryValue: 'inventory', userCount: 'users' };
 
@@ -32,18 +45,13 @@ async function user(name) {
 }
 
 async function login(target) {
+  await waitForRequestBudget();
   const ctx = await browser.newContext({ viewport:{width:1440,height:1000}, timezoneId:'America/Chicago' });
   await ctx.route(url => url.hostname !== '127.0.0.1', route=>route.abort());
   const pg = await ctx.newPage();
-  pg.on('response', response => {
-    const headers = response.headers();
-    const remaining = Number(headers['ratelimit-remaining']);
-    const reset = Number(headers['ratelimit-reset']);
-    if (Number(headers['ratelimit-limit']) === 100 && Number.isFinite(remaining) && Number.isFinite(reset) && remaining < 45) {
-      cooldownUntil = Math.max(cooldownUntil, Date.now() + (reset + 1) * 1000);
-    }
-  });
+  pg.on('response', response => observeRateLimit(response.headers()));
   pg.setDefaultTimeout(55000);
+  pg.on('console', message => {if(message.type()==='error' && /loadScenario error:|429/.test(message.text()))console.error('browser.error',message.text().slice(0,1500));});
   await pg.goto(base+'/login.html', {waitUntil:'commit'});
   await pg.getByLabel('Username').fill(target.username);
   await pg.getByLabel('Password',{exact:true}).fill(password);
@@ -77,6 +85,7 @@ function responseFor(pg, method, path) {
   return pg.waitForResponse(r => r.request().method()===method && new URL(r.url()).pathname===path, {timeout:24000});
 }
 async function saveWith(pg, click) {
+  await waitForRequestBudget();
   const [response] = await Promise.all([responseFor(pg,'POST','/api/scenarios'),click()]);
   assert.equal(response.status(), 201, await response.text());
   return response.json();
@@ -84,6 +93,7 @@ async function saveWith(pg, click) {
 
 async function setup(id, name=id) {
   const company='RC4 QA '+run+' '+id;
+  await waitForRequestBudget();
   await customerContextReady(page);
   await page.getByRole('button',{name:/ROI Calculator/}).click();
   const start=page.getByRole('button',{name:'Start Customer Setup',exact:true});
@@ -111,25 +121,30 @@ async function fill(field,value) {
   await page.locator('#'+field).press('Tab');
 }
 async function openSaved(pg, name, id) {
+  await waitForRequestBudget();
   await pg.waitForFunction(() => typeof window.loadScenario === 'function');
-  const [response] = await Promise.all([
+  const [response,loaded] = await Promise.all([
     responseFor(pg,'GET','/api/scenarios/'+id),
     pg.evaluate(scenarioId => window.loadScenario(scenarioId), id)
   ]);
-  assert.equal(response.status(),200);
+  assert.equal(response.status(),200,await response.text());
+  assert.notEqual(loaded,false,'Canonical scenario loader returned false');
   await pg.locator('#scenarioName').waitFor();
   await pg.waitForFunction(({name})=>document.getElementById('scenarioName')?.value===name && document.body.dataset.appContext==='saved_scenario',{name});
+  await pg.waitForLoadState('networkidle');
 }
 async function reopen(pg,name,id) {
+  await waitForRequestBudget();
   await pg.reload({waitUntil:'domcontentloaded',timeout:90000});
   await pg.locator('#scenarioName').waitFor({state:'attached'});
   await customerContextReady(pg);
+  await pg.waitForLoadState('networkidle');
   await openSaved(pg,name,id);
 }
 async function readValueHistory(pg,id,field){
   const token=await pg.evaluate(()=>sessionStorage.getItem('ci_token'));
-  const response=await fetch(base+'/api/scenarios/'+id+'/value-history?input='+encodeURIComponent(field),{headers:{Authorization:'Bearer '+token}});
-  assert.equal(response.status,200);
+  const response=await fetchWithBudget(base+'/api/scenarios/'+id+'/value-history?input='+encodeURIComponent(field),{headers:{Authorization:'Bearer '+token}});
+  assert.equal(response.status,200,await response.clone().text());
   return response.json();
 }
 async function checkHistory(pg,row,field,expected,currency){
@@ -146,6 +161,7 @@ async function rowBy(company) {
   return (await query('SELECT id,base_id,customer_id,name,version,is_current,owner_id,deal_stage,data FROM scenarios WHERE company=$1 ORDER BY version',[company])).rows;
 }
 async function discardBeforeNext() {
+  await waitForRequestBudget();
   await page.reload({waitUntil:'domcontentloaded',timeout:90000});
   await page.getByRole('button',{name:/ROI Calculator/}).waitFor();
   await customerContextReady(page);
@@ -256,7 +272,7 @@ test('read-only-browser-and-api',async () => {
     assert.equal(await pg.getByRole('button',{name:'Save now',exact:true}).isEnabled(),false);
     const token=await pg.evaluate(()=>sessionStorage.getItem('ci_token'));
     assert.ok(token);
-    const resp=await fetch(base+'/api/scenarios',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({name:current.name,company:first.company,baseId:first.base_id,data:current.data})});
+    const resp=await fetchWithBudget(base+'/api/scenarios',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({name:current.name,company:first.company,baseId:first.base_id,data:current.data})});
     assert.equal(resp.status,403);
     assert.deepEqual(await rowBy(first.company),rows);
     return {status:403,writes:0};
@@ -272,6 +288,7 @@ if(process.env.UI1_REPRO_VIEWPORT){
 }
 const symbolFor={USD:'$',GBP:'£',EUR:'€',AUD:'A$',NZD:'NZ$'};
 async function openTourAndBanner(viewport){
+  await waitForRequestBudget();
   await page.evaluate(()=>window.startHelpTour(true));
   await page.locator('.help-tour').getByText('Customer & Scenario',{exact:true}).waitFor();
   await page.setViewportSize(viewport);
@@ -393,10 +410,10 @@ for(const currency of Object.keys(symbolFor)){
     if(currency==='GBP'){
       // Record genuine non-empty provenance with the existing authorized workflow.
       const token=await page.evaluate(()=>sessionStorage.getItem('ci_token'));
-      const confirmed=await fetch(base+'/api/scenarios/'+row.id+'/value-history/revenue/rep-confirm',{
+      const confirmed=await fetchWithBudget(base+'/api/scenarios/'+row.id+'/value-history/revenue/rep-confirm',{
         method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},
         body:JSON.stringify({value:'1,250,000',note:'UI1 synthetic provenance'})});
-      assert.equal(confirmed.status,201);
+      assert.equal(confirmed.status,201,await confirmed.clone().text());
       const event=await confirmed.json();
       assert.equal(event.currency,'GBP');
       await reopen(page,scenario,saved.id);await checkLabels('GBP');
@@ -431,7 +448,7 @@ async function runTests() {
   const {app}=require('../server');
   server=await new Promise(resolve=>{const s=app.listen(0,'127.0.0.1',()=>resolve(s));});
   base='http://127.0.0.1:'+server.address().port;
-  const health=await fetch(base+'/health');assert.equal(health.status,200);
+  const health=await fetchWithBudget(base+'/health');assert.equal(health.status,200);
   browser=await chromium.launch({headless:true,...(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{channel:'chrome'})});
   ({ctx:context,pg:page}=await login(owner));
   const selected=process.env.RC4_CALCULATOR_CASE;

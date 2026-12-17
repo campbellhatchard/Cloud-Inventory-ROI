@@ -1,0 +1,91 @@
+{
+  "checkedAtCentral": "2026-12-16T18:59:06-06:00",
+  "disposition": "HOLD: UI1 not certified or deployed",
+  "testedCommit": "0350b2e0a19e0467945a261b3f6dbf9e36075589",
+  "testedTree": "546f8f84ab617d380c7c84a60dea5495779de591",
+  "browserRunId": 49937717665,
+  "browserArtifactId": 17064702756,
+  "browserArtifactSha256": "877a9951f65e4e5acb00c58d3a0361c6aa6a048933771598e3004bf9c18b8c46",
+  "calculator": {
+    "passed": 19,
+    "failed": 3,
+    "skipped": 0,
+    "failures": [
+      {
+        "name": "UI1-currency-GBP",
+        "result": "FAIL",
+        "error": "Expected values to be strictly equal:\n\n500 !== 201\n"
+      },
+      {
+        "name": "UI1-currency-EUR",
+        "result": "FAIL",
+        "error": "Expected values to be strictly equal:\n\n429 !== 200\n"
+      },
+      {
+        "name": "UI1-currency-NZD",
+        "result": "FAIL",
+        "error": "locator.waitFor: Timeout 55000ms exceeded.\nCall log:\n  - waiting for locator('#scenarioName') to be visible\n    113 \u00d7 locator resolved to hidden <input type=\"text\" maxlength=\"120\" id=\"scenarioName\" placeholder=\"e.g. ACME Corp \u2013 Q3\"/>\n"
+      }
+    ]
+  },
+  "christie": {
+    "passed": 25,
+    "failed": 0,
+    "skipped": 0
+  },
+  "releaseGates": {
+    "passed": true,
+    "failedGates": [],
+    "databaseDependentTests": "PASS",
+    "r2Integration": "NOT TESTED"
+  },
+  "passingGateCount": 40,
+  "counts": [
+    {
+      "name": "postgres-integration",
+      "passed": 83,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "name": "full-test-suite",
+      "passed": 857,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "name": "production-locks",
+      "passed": 503,
+      "failed": 0,
+      "skipped": 0
+    }
+  ],
+  "activeOutputPaths": 29,
+  "existingLiveCommit": "a7ac3f6aa3c59e6432b5abf53fe7632b8fcb13e0",
+  "existingLiveDeploy": "dep-dchak197lnhs73dblt6g",
+  "autoDeploy": "off",
+  "health": {
+    "httpStatus": 200,
+    "body": {
+      "status": "ok",
+      "version": "6.9.57",
+      "database": "connected",
+      "phase": "production"
+    }
+  },
+  "proposedSqlCorrection": {
+    "result": "PROPOSAL VALIDATED ON TEMPORARY TABLE ONLY",
+    "node": "v22.22.0",
+    "postgres": "16.16",
+    "sourceBlob": "e3d31a788b15233f3830ea1595b3c4e231948bf4",
+    "originalError": {
+      "code": "42P18",
+      "message": "could not determine data type of parameter $2"
+    },
+    "proposedKeyCasts": 2,
+    "proposedUpdatePassed": true,
+    "applicationRouteChanged": false,
+    "applicationEndpointRetested": false,
+    "fixture": "Disposable loopback PostgreSQL; transaction rolled back and cluster removed"
+  }
+}

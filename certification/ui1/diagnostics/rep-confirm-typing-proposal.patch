@@ -1,0 +1,11 @@
+--- a/src/routes/scenarios.js
++++ b/src/routes/scenarios.js
+@@ -379,7 +379,7 @@
+     const previous=await client.query(`SELECT id FROM roi_value_events WHERE base_id=$1 AND canonical_input=$2 AND event_type='rep_confirmed' ORDER BY created_at DESC LIMIT 1`,[sc.base_id,input]);
+     const created=await client.query(`INSERT INTO roi_value_events(base_id,canonical_input,event_type,value_text,normalized_value,currency,unit,source_scenario_id,source_scenario_version,evidence_source,evidence_note,evidence_date,actor_user_id,provenance_state,supersedes_event_id) VALUES($1,$2,'rep_confirmed',$3,$4,$5,$6,$7,$8,'Internal review',$9,CURRENT_DATE,$10,'confirmed',$11) RETURNING *`,[sc.base_id,input,String(b.value),value,savedScenarioCurrency(sc.data),unitFor(input),sc.id,sc.version,note,req.user.id,previous.rows[0]?.id||null]);
+     const event=created.rows[0],provenance={state:'confirmed',eventId:event.id,source:'Internally confirmed',value:event.normalized_value??event.value_text,confirmedBy:actor.rows[0].username,confirmedAt:event.created_at,note:event.evidence_note};
+-    await client.query(`UPDATE scenarios SET data=jsonb_set(jsonb_set(COALESCE(data,'{}'::jsonb),'{fieldStates}',COALESCE(data->'fieldStates','{}'::jsonb)||jsonb_build_object($2,'confirmed'),true),'{fieldProvenance}',COALESCE(data->'fieldProvenance','{}'::jsonb)||jsonb_build_object($2,$3::jsonb),true),updated_at=NOW() WHERE id=$1`,[sc.id,input,JSON.stringify(provenance)]);
++    await client.query(`UPDATE scenarios SET data=jsonb_set(jsonb_set(COALESCE(data,'{}'::jsonb),'{fieldStates}',COALESCE(data->'fieldStates','{}'::jsonb)||jsonb_build_object($2::text,'confirmed'),true),'{fieldProvenance}',COALESCE(data->'fieldProvenance','{}'::jsonb)||jsonb_build_object($2::text,$3::jsonb),true),updated_at=NOW() WHERE id=$1`,[sc.id,input,JSON.stringify(provenance)]);
+     return{event,actor:actor.rows[0],provenance,sc};
+   });
+   await log({userId:req.user.id,action:'roi_value.rep_confirmed',entityType:'roi_value_event',entityId:result.event.id,detail:{baseId:result.sc.base_id,canonicalInput:input,scenarioId:result.sc.id,normalizedValue:value},ipAddress:req.ip});

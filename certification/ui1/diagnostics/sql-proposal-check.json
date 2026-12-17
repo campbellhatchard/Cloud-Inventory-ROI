@@ -1,0 +1,15 @@
+{
+  "result": "PROPOSAL VALIDATED ON TEMPORARY TABLE ONLY",
+  "node": "v22.22.0",
+  "postgres": "16.16",
+  "sourceBlob": "e3d31a788b15233f3830ea1595b3c4e231948bf4",
+  "originalError": {
+    "code": "42P18",
+    "message": "could not determine data type of parameter $2"
+  },
+  "proposedKeyCasts": 2,
+  "proposedUpdatePassed": true,
+  "applicationRouteChanged": false,
+  "applicationEndpointRetested": false,
+  "fixture": "Disposable loopback PostgreSQL; transaction rolled back and cluster removed"
+}

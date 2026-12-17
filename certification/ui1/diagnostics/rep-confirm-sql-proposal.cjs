@@ -1,0 +1,41 @@
+'use strict';
+// Review the SQL proposal without changing the application route.
+const {Client}=require('pg');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const {createHash}=require('node:crypto');
+const url=new URL(process.env.DATABASE_URL);
+assert.ok(['127.0.0.1','localhost'].includes(url.hostname));
+assert.match(url.pathname,/_test$/);
+assert.equal(process.env.NODE_ENV,'test');
+const source=fs.readFileSync(path.resolve(__dirname,'../../../src/routes/scenarios.js'));
+const hash=createHash('sha1').update(Buffer.concat([Buffer.from('blob '+source.length+'\0'),source])).digest('hex');
+assert.equal(hash,'e3d31a788b15233f3830ea1595b3c4e231948bf4');
+const lines=source.toString().split('\n').filter(line=>line.includes('UPDATE scenarios SET data=jsonb_set')&&line.includes('[sc.id,input,JSON.stringify(provenance)]'));
+assert.equal(lines.length,1);
+const original=lines[0].split(String.fromCharCode(96))[1];
+const key='jsonb_build_object($2,';
+assert.equal(original.split(key).length-1,2);
+const proposed=original.replaceAll(key,'jsonb_build_object($2::text,');
+const client=new Client({connectionString:process.env.DATABASE_URL});
+(async()=>{
+ await client.connect();
+ await client.query('BEGIN');
+ await client.query('CREATE TEMP TABLE scenarios(id uuid PRIMARY KEY,data jsonb NOT NULL,updated_at timestamptz) ON COMMIT DROP');
+ const id='00000000-0000-4000-8000-000000000001';
+ const provenance={state:'confirmed',eventId:'synthetic-review-event'};
+ await client.query('INSERT INTO scenarios(id,data) VALUES($1,$2)',[id,JSON.stringify({revenue:1250000,currency:'GBP',modelVersion:28,fieldStates:{},fieldProvenance:{}})]);
+ await client.query('SAVEPOINT original_sql');
+ let error;
+ try{await client.query(original,[id,'revenue',JSON.stringify(provenance)]);}catch(e){error={code:e.code,message:e.message};}
+ await client.query('ROLLBACK TO SAVEPOINT original_sql');
+ assert.equal(error?.code,'42P18');
+ const changed=await client.query(proposed,[id,'revenue',JSON.stringify(provenance)]);assert.equal(changed.rowCount,1);
+ const {rows:[row]}=await client.query('SELECT data FROM scenarios WHERE id=$1',[id]);
+ assert.equal(row.data.fieldStates.revenue,'confirmed');
+ assert.deepEqual(row.data.fieldProvenance.revenue,provenance);
+ assert.equal(row.data.revenue,1250000);assert.equal(row.data.currency,'GBP');assert.equal(row.data.modelVersion,28);
+ await client.query('ROLLBACK');
+ console.log(JSON.stringify({originalError:error,proposedKeyCasts:2,temporaryTableUpdate:'PASS',applicationRouteChanged:false}));
+})().catch(error=>{console.error(error);process.exitCode=1;}).finally(async()=>{await client.end();});
