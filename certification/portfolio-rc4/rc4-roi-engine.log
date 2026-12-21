@@ -1,0 +1,37 @@
+ROI engine tests:
+  ✓ overlap method is explicit
+  ✓ laborSav = users×labor×mLabor
+  ✓ shrinkSav = base×mShrinkage
+  ✓ carrying + turns count only the higher estimate
+  ✓ overlap removed equals the smaller estimate
+  ✓ otifSav uses target-baseline gap
+  ✓ itSav = itCost×mIt
+  ✓ annualBenefit positive
+  ✓ laborWastePct scales labor
+  ✓ labor waste ignored pre-v25
+  ✓ v2.5 levers = 0 at v24
+  ✓ downtimeSav correct at v25
+  ✓ expediteSav correct at v25
+  ✓ WMS levers = 0 at v25
+  ✓ throughputSav correct at v26
+  ✓ accuracySav correct at v26
+  ✓ no-new-lever inputs identical across versions
+  ✓ empty input safe (benefit >= 0, no NaN)
+  ✓ 18-month implementation has no year-1 benefit
+  ✓ 18-month implementation cannot pay back before go-live
+  ✓ year 2 retains post-go-live ramp
+  ✓ explicit zero field assumptions produce zero field benefit
+  ✓ fraction assumptions are capped at 100%
+  ✓ percentage-point inputs are capped at 100
+  ✓ string false does not enable field inventory
+  ✓ zero discount rate stays zero
+  ✓ 36-month term creates three annual and cumulative periods
+  ✓ contract benefit equals sum of displayed annual benefits
+  ✓ contract investment equals one-time plus three annual subscriptions
+  ✓ total contract ROI follows net divided by investment
+  ✓ 18-month term creates a six-month partial second year
+  ✓ partial-year recurring investment is prorated to six months
+  ✓ partial-year benefit uses only months 13 through 18
+  ✓ payback is either within selected contract or explicitly absent
+
+🟢 34 passed, 0 failed

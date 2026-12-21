@@ -1,0 +1,58 @@
+[
+  {
+    "modelVersion": 27,
+    "invTurnsCurrent": 0,
+    "parent": {
+      "basis": "Saved commercial assumptions and benefit-realization timing are applied by ROI Model v2.8 to the authoritative annual benefits.",
+      "overlap": "Included once in total modeled benefit under the ROI Model v2.8 overlap controls."
+    },
+    "corrected": {
+      "basis": "Saved commercial assumptions and benefit-realization timing are applied by ROI Model v2.7 (legacy saved scenario) to the authoritative annual benefits.",
+      "overlap": "Included once in total modeled benefit under ROI Model v2.7 (legacy saved scenario) overlap controls."
+    },
+    "numericProjectionIdentical": true,
+    "evidenceSummaryIdentical": true
+  },
+  {
+    "modelVersion": 27,
+    "invTurnsCurrent": 2.2,
+    "parent": {
+      "basis": "Saved commercial assumptions and benefit-realization timing are applied by ROI Model v2.8 to the authoritative annual benefits.",
+      "overlap": "Overlapping carrying-cost and inventory-turns estimates are included only once in total modeled benefit."
+    },
+    "corrected": {
+      "basis": "Saved commercial assumptions and benefit-realization timing are applied by ROI Model v2.7 (legacy saved scenario) to the authoritative annual benefits.",
+      "overlap": "Overlapping carrying-cost and inventory-turns estimates are included only once in total modeled benefit under ROI Model v2.7 (legacy saved scenario)."
+    },
+    "numericProjectionIdentical": true,
+    "evidenceSummaryIdentical": true
+  },
+  {
+    "modelVersion": 28,
+    "invTurnsCurrent": 0,
+    "parent": {
+      "basis": "Saved commercial assumptions and benefit-realization timing are applied by ROI Model v2.8 to the authoritative annual benefits.",
+      "overlap": "Included once in total modeled benefit under the ROI Model v2.8 overlap controls."
+    },
+    "corrected": {
+      "basis": "Saved commercial assumptions and benefit-realization timing are applied by ROI Model v2.8 to the authoritative annual benefits.",
+      "overlap": "Included once in total modeled benefit under ROI Model v2.8 overlap controls."
+    },
+    "numericProjectionIdentical": true,
+    "evidenceSummaryIdentical": true
+  },
+  {
+    "modelVersion": 28,
+    "invTurnsCurrent": 2.2,
+    "parent": {
+      "basis": "Saved commercial assumptions and benefit-realization timing are applied by ROI Model v2.8 to the authoritative annual benefits.",
+      "overlap": "Overlapping carrying-cost and inventory-turns estimates are included only once in total modeled benefit."
+    },
+    "corrected": {
+      "basis": "Saved commercial assumptions and benefit-realization timing are applied by ROI Model v2.8 to the authoritative annual benefits.",
+      "overlap": "Overlapping carrying-cost and inventory-turns estimates are included only once in total modeled benefit under ROI Model v2.8."
+    },
+    "numericProjectionIdentical": true,
+    "evidenceSummaryIdentical": true
+  }
+]

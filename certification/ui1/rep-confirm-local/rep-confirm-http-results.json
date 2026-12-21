@@ -1,0 +1,44 @@
+{
+  "source": "ui1-rep-confirm-release",
+  "checks": [
+    {
+      "currency": "GBP",
+      "status": 201,
+      "mismatchedValueStatus": 409,
+      "currentHistoryStatus": 200,
+      "eventId": "4bb2b283-3ef2-443d-b2ad-022c7c6398d9",
+      "eventCount": 1,
+      "storedCurrency": "GBP",
+      "storedRevenue": 1250000,
+      "storedInventory": 250000,
+      "versionCount": 1,
+      "modelVersion": 28
+    },
+    {
+      "currency": "USD",
+      "status": 201,
+      "mismatchedValueStatus": 409,
+      "currentHistoryStatus": 200,
+      "eventId": "5fc3415a-15cc-4651-b399-e4615d6706fc",
+      "eventCount": 1,
+      "storedCurrency": "USD",
+      "storedRevenue": 1250000,
+      "storedInventory": 250000,
+      "versionCount": 1,
+      "modelVersion": 28
+    }
+  ],
+  "version": "16.15",
+  "migrations": 46,
+  "untypedKeySqlState": "42P18",
+  "typedKeyTemporaryTable": {
+    "revenue": 1250000,
+    "currency": "GBP",
+    "modelVersion": 28,
+    "fieldProvenance": {
+      "revenue": {
+        "state": "confirmed"
+      }
+    }
+  }
+}

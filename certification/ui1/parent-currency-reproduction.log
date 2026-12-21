@@ -1,0 +1,293 @@
+✖ all 17 calculator monetary fields preserve the existing affix creation contract (9.286648ms)
+✔ USD selection updates all symbols and never converts amounts or overwrites provenance (40.336942ms)
+✖ GBP selection updates all symbols and never converts amounts or overwrites provenance (21.163995ms)
+✖ EUR selection updates all symbols and never converts amounts or overwrites provenance (3.060847ms)
+✖ AUD selection updates all symbols and never converts amounts or overwrites provenance (5.083527ms)
+✖ NZD selection updates all symbols and never converts amounts or overwrites provenance (2.85434ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 1
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 451.683861
+
+✖ failing tests:
+
+test at test/v6957-ui1-calculator-presentation.test.js:11:1
+✖ all 17 calculator monetary fields preserve the existing affix creation contract (9.286648ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /window\.calculatorInputCurrencySymbol/. Input:
+  
+  '/* ═══════════════════════════════════════════════════════════\n' +
+    '   ui-v4.js — Cloud Inventory ROI Builder v4.0.0\n' +
+    '   Presentation-layer enhancement only. It does not calculate,\n' +
+    '   validate, save, or change any value. It rearranges and\n' +
+    '   re-skins controls that already exist:\n' +
+    '\n' +
+    '     1. Hides the live KPI bar on screens with no live model.\n' +
+    '     2. Replaces emoji glyphs in controls with brand SVG icons.\n' +
+    '     3. Collapses long action rows into one primary + one\n' +
+    '        secondary + a "More" menu.\n' +
+    '     4. Gives currency and percentage inputs a real affix\n' +
+    '        instead of "($)" buried in the label text.\n' +
+    '\n' +
+    '   Every element keeps its id, its inline handlers and its\n' +
+    '   position in the DOM tree, so existing app code is unaffected.\n' +
+    '   ═══════════════════════════════════════════════════════════ */\n' +
+    '(function () {\n' +
+    "  'use strict';\n" +
+    '\n' +
+    '  /* ── 1. Live KPI bar belongs to the modelling context ───── */\n' +
+    "  /* Note: 'exec' is intentionally excluded. The Executive view has its own\n" +
+    '     scenario-aware KPI header that responds to the Conservative/Base/Aggressive\n' +
+    '     toggle; the global (unscaled) livebar would contradict it, so we hide it here. */\n' +
+    "  var LIVE_TABS = ['calc', 'sensitivity', 'compare'];\n" +
+    "  var CONTEXT_TABS = ['calc','disc','exec','proposal','solfit','comp','sensitivity','coach','readiness','map','stake','compare','impact'];\n" +
+    '\n' +
+    '  function syncLivebar(name) {\n' +
+    "    document.body.classList.toggle('livebar-off', LIVE_TABS.indexOf(name) === -1);\n" +
+    "    document.body.classList.toggle('context-off', CONTEXT_TABS.indexOf(name) === -1);\n" +
+    '  }\n' +
+    '\n' +
+    '  function hookSwitchTab() {\n' +
+    "    if (typeof window.switchTab !== 'function' || window.switchTab.__v4) return false;\n" +
+    '    var original = window.switchTab;\n' +
+    '    var wrapped = function (name) {\n' +
+    '      var result = original.apply(this, arguments);\n' +
+    '      try { syncLivebar(name); } catch (e) {}\n' +
+    '      return result;\n' +
+    '    };\n' +
+    '    wrapped.__v4 = true;\n' +
+    '    window.switchTab = wrapped;\n' +
+    '    return true;\n' +
+    '  }\n' +
+    '\n' +
+    '  /* ── 2. Icons ───────────────────────────────────────────── */\n' +
+    `  var S = 'width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"';\n` +
+    '  var ICONS = {\n' +
+    `    '🔗': '<svg ' + S + '><path d="M6.5 9.5l3-3M6 4.5l1-1a2.6 2.6 0 013.7 3.7l-1 1M10 11.5l-1 1a2.6 2.6 0 01-3.7-3.7l1-1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',\n` +
+    `    '✉️': '<svg ' + S + '><rect x="1.5" y="3" width="13" height="10" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M2 4.5l6 4 6-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',\n` +
+    `    '✉': '<svg ' + S + '><rect x="1.5" y="3" width="13" height="10" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M2 4.5l6 4 6-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',\n` +
+    `    '📋': '<svg ' + S + '><rect x="3.5" y="2.5" width="9" height="12" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M6 2.5V2a1 1 0 011-1h2a1 1 0 011 1v.5" stroke="currentColor" stroke-width="1.5"/><path d="M6 7h4M6 10h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',\n` +
+    `    '📄': '<svg ' + S + '><path d="M3.5 1.5h5L12.5 5v9.5h-9v-13z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8.5 1.5V5h4M5.5 8.5h5M5.5 11h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',\n` +
+    `    '📊': '<svg ' + S + '><path d="M2.5 13.5V9M6.5 13.5V4M10.5 13.5V7M14 13.5V2.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',\n` +
+    `    '🖥': '<svg ' + S + '><rect x="1.5" y="2.5" width="13" height="9" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 14h5M8 11.5V14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',\n` +
+    `    '👥': '<svg ' + S + '><circle cx="6" cy="6" r="2.4" stroke="currentColor" stroke-width="1.4"/><path d="M1.8 13.5c0-2.3 1.9-3.7 4.2-3.7s4.2 1.4 4.2 3.7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M11 5.2a2 2 0 010 3.9M12 13.5c0-1.6-.5-2.7-1.3-3.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>',\n` +
+    `    '✨': '<svg ' + S + '><path d="M8 1.5l1.4 3.6L13 6.5l-3.6 1.4L8 11.5 6.6 7.9 3 6.5l3.6-1.4L8 1.5z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M12.5 11l.6 1.5 1.4.5-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.5.6-1.5z" fill="currentColor"/></svg>',\n` +
+    `    '↺': '<svg ' + S + '><path d="M2.5 8a5.5 5.5 0 105.5-5.5c-1.8 0-3.4.9-4.4 2.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M2 2v3h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',\n` +
+    `    '⌂': '<svg ' + S + '><path d="M2 7l6-4.8L14 7v6.5a1 1 0 01-1 1H3a1 1 0 01-1-1V7z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>',\n` +
+    `    '＋': '<svg ' + S + '><path d="M8 2.5v11M2.5 8h11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',\n` +
+    `    '☰': '<svg ' + S + '><path d="M2.5 4h11M2.5 8h11M2.5 12h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'\n` +
+    '  };\n' +
+    '  var EMOJI_RE = /(🔗|✉️|✉|📋|📄|📊|🖥️|🖥|👥|✨|↺|⌂|＋|☰|🏢|💰|⚙️|🎯|💻|⚠️|✅|❗|🚀|📈|💡|🔍|📅|🎓)\\uFE0F?\\s*/g;\n' +
+    '\n' +
+    '  function deEmoji(root) {\n' +
+    "    var controls = (root || document).querySelectorAll('button:not([data-v4-icon]), .btn:not([data-v4-icon])');\n" +
+    '    Array.prototype.forEach.call(controls, function (el) {\n' +
+    "      el.setAttribute('data-v4-icon', '1');\n" +
+    '      Array.prototype.forEach.call(el.childNodes, function (node) {\n' +
+    '        if (node.nodeType !== 3) return;\n' +
+    '        var text = node.nodeValue;\n' +
+    '        if (!EMOJI_RE.test(text)) { EMOJI_RE.lastIndex = 0; return; }\n' +
+    '        EMOJI_RE.lastIndex = 0;\n' +
+    '        var glyph = null;\n' +
+    '        var stripped = text.replace(EMOJI_RE, function (m, g) {\n' +
+    '          if (!glyph && ICONS[g]) glyph = ICONS[g];\n' +
+    "          return '';\n" +
+    '        });\n' +
+    "        node.nodeValue = stripped.replace(/\\s{2,}/g, ' ');\n" +
+    "        if (glyph && !el.querySelector('svg')) {\n" +
+    "          var holder = document.createElement('span');\n" +
+    "          holder.style.display = 'inline-flex';\n" +
+    '          holder.innerHTML = glyph;\n' +
+    '          el.insertBefore(holder, el.firstChild);\n' +
+    '        }\n' +
+    '      });\n' +
+    '    });\n' +
+    '    // Selects: drop decorative glyphs from option labels.\n' +
+    "    var options = (root || document).querySelectorAll('select:not([data-v4-icon]) option');\n" +
+    '    Array.prototype.forEach.call(options, function (opt) {\n' +
+    '      if (EMOJI_RE.test(opt.textContent)) {\n' +
+    '        EMOJI_RE.lastIndex = 0;\n' +
+    "        opt.textContent = opt.textContent.replace(EMOJI_RE, '').trim();\n" +
+    '      }\n' +
+    '      EMOJI_RE.lastIndex = 0;\n' +
+    "      if (opt.parentNode) opt.parentNode.setAttribute('data-v4-icon', '1');\n" +
+    '    });\n' +
+    '  }\n' +
+    '\n' +
+    '  /* ── 3. Action rows: one primary, one secondary, then More ─ */\n' +
+    '  function closeMenus(except) {\n' +
+    "    Array.prototype.forEach.call(document.querySelectorAll('.menu.open'), function (m) {\n" +
+    "      if (m !== except) m.classList.remove('open');\n" +
+    '    });\n' +
+    '  }\n' +
+    '\n' +
+    '  function collapseRow(row) {\n' +
+    "    if (row.getAttribute('data-v4-menu')) return;\n" +
+    '    var buttons = Array.prototype.filter.call(row.children, function (el) {\n' +
+    "      return el.tagName === 'BUTTON' && !el.classList.contains('ownership-filter') &&\n" +
+    "             el.getAttribute('data-v4-keep') !== 'no-collapse' && el.style.display !== 'none';\n" +
+    '    });\n' +
+    '    if (buttons.length < 5) return;\n' +
+    "    row.setAttribute('data-v4-menu', '1');\n" +
+    '\n' +
+    '    var keep = [];\n' +
+    '    var loud = buttons.filter(function (b) {\n' +
+    "      return b.classList.contains('btn-primary') || b.classList.contains('btn-cta');\n" +
+    '    });\n' +
+    '    if (loud[0]) keep.push(loud[0]);\n' +
+    '    var quiet = buttons.filter(function (b) { return keep.indexOf(b) === -1; });\n' +
+    '    if (quiet[0]) keep.push(quiet[0]);\n' +
+    '\n' +
+    '    var overflow = buttons.filter(function (b) { return keep.indexOf(b) === -1; });\n' +
+    "    if (overflow.length < 2) { row.removeAttribute('data-v4-menu'); return; }\n" +
+    '\n' +
+    "    var menu = document.createElement('div');\n" +
+    "    menu.className = 'menu';\n" +
+    "    var trigger = document.createElement('button');\n" +
+    "    trigger.type = 'button';\n" +
+    "    trigger.className = 'btn btn-ghost';\n" +
+    "    trigger.setAttribute('aria-haspopup', 'true');\n" +
+    "    trigger.setAttribute('aria-expanded', 'false');\n" +
+    `    trigger.innerHTML = 'More<svg width="10" height="7" viewBox="0 0 10 7" fill="none" aria-hidden="true" style="width:10px;height:7px;"><path d="M1 1.5L5 5.5l4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';\n` +
+    "    var panel = document.createElement('div');\n" +
+    "    panel.className = 'menu-panel';\n" +
+    "    panel.setAttribute('role', 'menu');\n" +
+    '\n' +
+    "    trigger.addEventListener('click', function (e) {\n" +
+    '      e.stopPropagation();\n' +
+    "      var isOpen = menu.classList.contains('open');\n" +
+    '      closeMenus();\n' +
+    "      menu.classList.toggle('open', !isOpen);\n" +
+    "      trigger.setAttribute('aria-expanded', String(!isOpen));\n" +
+    '      if (!isOpen) {\n' +
+    '        // Flip the panel if right-alignment would push it off the left edge.\n' +
+    "        panel.style.left = ''; panel.style.right = '';\n" +
+    '        var box = panel.getBoundingClientRect();\n' +
+    "        if (box.left < 8) { panel.style.left = '0'; panel.style.right = 'auto'; }\n" +
+    '      }\n' +
+    '    });\n' +
+    '\n' +
+    '    menu.appendChild(trigger);\n' +
+    '    menu.appendChild(panel);\n' +
+    '\n' +
+    '    // Insert the menu where the first overflow button sat, then move them in.\n' +
+    '    row.insertBefore(menu, overflow[0]);\n' +
+    '    overflow.forEach(function (b) {\n' +
+    "      b.classList.remove('btn-ghost', 'btn-cta', 'btn-primary', 'btn-sm');\n" +
+    "      b.setAttribute('role', 'menuitem');\n" +
+    "      b.addEventListener('click', function () { menu.classList.remove('open'); });\n" +
+    '      panel.appendChild(b);\n' +
+    '    });\n' +
+    '\n' +
+    '    // Dividers separate exports from send/other actions.\n' +
+    "    Array.prototype.forEach.call(row.querySelectorAll('.export-divider'), function (d) { d.remove(); });\n" +
+    '  }\n' +
+    '\n' +
+    '  function buildMenus(root) {\n' +
+    "    Array.prototype.forEach.call((root || document).querySelectorAll('.btn-row'), collapseRow);\n" +
+    '  }\n' +
+    '\n' +
+    '  /* ── 4. Currency and percentage affixes ─────────────────── */\n' +
+    '  function affix(root) {\n' +
+    "    var fields = (root || document).querySelectorAll('.field:not([data-v4-affix])');\n" +
+    '    Array.prototype.forE'... 3924 more characters
+  
+      at TestContext.<anonymous> (/workspace/scratch/539642732d42/final57_ui_work/test/v6957-ui1-calculator-presentation.test.js:18:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: `/* ═══════════════════════════════════════════════════════════\n   ui-v4.js — Cloud Inventory ROI Builder v4.0.0\n   Presentation-layer enhancement only. It does not calculate,\n   validate, save, or change any value. It rearranges and\n   re-skins controls that already exist:\n\n     1. Hides the live KPI bar on screens with no live model.\n     2. Replaces emoji glyphs in controls with brand SVG icons.\n     3. Collapses long action rows into one primary + one\n        secondary + a "More" menu.\n     4. Gives currency and percentage inputs a real affix\n        instead of "($)" buried in the label text.\n\n   Every element keeps its id, its inline handlers and its\n   position in the DOM tree, so existing app code is unaffected.\n   ═══════════════════════════════════════════════════════════ */\n(function () {\n  'use strict';\n\n  /* ── 1. Live KPI bar belongs to the modelling context ───── */\n  /* Note: 'exec' is intentionally excluded. The Executive view has its own\n     scenario-aware KPI header that responds to the Conservative/Base/Aggressive\n     toggle; the global (unscaled) livebar would contradict it, so we hide it here. */\n  var LIVE_TABS = ['calc', 'sensitivity', 'compare'];\n  var CONTEXT_TABS = ['calc','disc','exec','proposal','solfit','comp','sensitivity','coach','readiness','map','stake','compare','impact'];\n\n  function syncLivebar(name) {\n    document.body.classList.toggle('livebar-off', LIVE_TABS.indexOf(name) === -1);\n    document.body.classList.toggle('context-off', CONTEXT_TABS.indexOf(name) === -1);\n  }\n\n  function hookSwitchTab() {\n    if (typeof window.switchTab !== 'function' || window.switchTab.__v4) return false;\n    var original = window.switchTab;\n    var wrapped = function (name) {\n      var result = original.apply(this, arguments);\n      try { syncLivebar(name); } catch (e) {}\n      return result;\n    };\n    wrapped.__v4 = true;\n    window.switchTab = wrapped;\n    return true;\n  }\n\n  /* ── 2. Icons ───────────────────────────────────────────── */\n  var S = 'width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"';\n  var ICONS = {\n    '🔗': '<svg ' + S + '><path d="M6.5 9.5l3-3M6 4.5l1-1a2.6 2.6 0 013.7 3.7l-1 1M10 11.5l-1 1a2.6 2.6 0 01-3.7-3.7l1-1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',\n    '✉️': '<svg ' + S + '><rect x="1.5" y="3" width="13" height="10" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M2 4.5l6 4 6-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',\n    '✉': '<svg ' + S + '><rect x="1.5" y="3" width="13" height="10" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M2 4.5l6 4 6-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',\n    '📋': '<svg ' + S + '><rect x="3.5" y="2.5" width="9" height="12" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M6 2.5V2a1 1 0 011-1h2a1 1 0 011 1v.5" stroke="currentColor" stroke-width="1.5"/><path d="M6 7h4M6 10h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',\n    '📄': '<svg ' + S + '><path d="M3.5 1.5h5L12.5 5v9.5h-9v-13z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8.5 1.5V5h4M5.5 8.5h5M5.5 11h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',\n    '📊': '<svg ' + S + '><path d="M2.5 13.5V9M6.5 13.5V4M10.5 13.5V7M14 13.5V2.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',\n    '🖥': '<svg ' + S + '><rect x="1.5" y="2.5" width="13" height="9" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 14h5M8 11.5V14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',\n    '👥': '<svg ' + S + '><circle cx="6" cy="6" r="2.4" stroke="currentColor" stroke-width="1.4"/><path d="M1.8 13.5c0-2.3 1.9-3.7 4.2-3.7s4.2 1.4 4.2 3.7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M11 5.2a2 2 0 010 3.9M12 13.5c0-1.6-.5-2.7-1.3-3.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>',\n    '✨': '<svg ' + S + '><path d="M8 1.5l1.4 3.6L13 6.5l-3.6 1.4L8 11.5 6.6 7.9 3 6.5l3.6-1.4L8 1.5z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M12.5 11l.6 1.5 1.4.5-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.5.6-1.5z" fill="currentColor"/></svg>',\n    '↺': '<svg ' + S + '><path d="M2.5 8a5.5 5.5 0 105.5-5.5c-1.8 0-3.4.9-4.4 2.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M2 2v3h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',\n    '⌂': '<svg ' + S + '><path d="M2 7l6-4.8L14 7v6.5a1 1 0 01-1 1H3a1 1 0 01-1-1V7z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>',\n    '＋': '<svg ' + S + '><path d="M8 2.5v11M2.5 8h11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',\n    '☰': '<svg ' + S + '><path d="M2.5 4h11M2.5 8h11M2.5 12h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'\n  };\n  var EMOJI_RE = /(🔗|✉️|✉|📋|📄|📊|🖥️|🖥|👥|✨|↺|⌂|＋|☰|🏢|💰|⚙️|🎯|💻|⚠️|✅|❗|🚀|📈|💡|🔍|📅|🎓)\\uFE0F?\\s*/g;\n\n  function deEmoji(root) {\n    var controls = (root || document).querySelectorAll('button:not([data-v4-icon]), .btn:not([data-v4-icon])');\n    Array.prototype.forEach.call(controls, function (el) {\n      el.setAttribute('data-v4-icon', '1');\n      Array.prototype.forEach.call(el.childNodes, function (node) {\n        if (node.nodeType !== 3) return;\n        var text = node.nodeValue;\n        if (!EMOJI_RE.test(text)) { EMOJI_RE.lastIndex = 0; return; }\n        EMOJI_RE.lastIndex = 0;\n        var glyph = null;\n        var stripped = text.replace(EMOJI_RE, function (m, g) {\n          if (!glyph && ICONS[g]) glyph = ICONS[g];\n          return '';\n        });\n        node.nodeValue = stripped.replace(/\\s{2,}/g, ' ');\n        if (glyph && !el.querySelector('svg')) {\n          var holder = document.createElement('span');\n          holder.style.display = 'inline-flex';\n          holder.innerHTML = glyph;\n          el.insertBefore(holder, el.firstChild);\n        }\n      });\n    });\n    // Selects: drop decorative glyphs from option labels.\n    var options = (root || document).querySelectorAll('select:not([data-v4-icon]) option');\n    Array.prototype.forEach.call(options, function (opt) {\n      if (EMOJI_RE.test(opt.textContent)) {\n        EMOJI_RE.lastIndex = 0;\n        opt.textContent = opt.textContent.replace(EMOJI_RE, '').trim();\n      }\n      EMOJI_RE.lastIndex = 0;\n      if (opt.parentNode) opt.parentNode.setAttribute('data-v4-icon', '1');\n    });\n  }\n\n  /* ── 3. Action rows: one primary, one secondary, then More ─ */\n  function closeMenus(except) {\n    Array.prototype.forEach.call(document.querySelectorAll('.menu.open'), function (m) {\n      if (m !== except) m.classList.remove('open');\n    });\n  }\n\n  function collapseRow(row) {\n    if (row.getAttribute('data-v4-menu')) return;\n    var buttons = Array.prototype.filter.call(row.children, function (el) {\n      return el.tagName === 'BUTTON' && !el.classList.contains('ownership-filter') &&\n             el.getAttribute('data-v4-keep') !== 'no-collapse' && el.style.display !== 'none';\n    });\n    if (buttons.length < 5) return;\n    row.setAttribute('data-v4-menu', '1');\n\n    var keep = [];\n    var loud = buttons.filter(function (b) {\n      return b.classList.contains('btn-primary') || b.classList.contains('btn-cta');\n    });\n    if (loud[0]) keep.push(loud[0]);\n    var quiet = buttons.filter(function (b) { return keep.indexOf(b) === -1; });\n    if (quiet[0]) keep.push(quiet[0]);\n\n    var overflow = buttons.filter(function (b) { return keep.indexOf(b) === -1; });\n    if (overflow.length < 2) { row.removeAttribute('data-v4-menu'); return; }\n\n    var menu = document.createElement('div');\n    menu.className = 'menu';\n    var trigger = document.createElement('button');\n    trigger.type = 'button';\n    trigger.className = 'btn btn-ghost';\n    trigger.setAttribute('aria-haspopup', 'true');\n    trigger.setAttribute('aria-expanded', 'false');\n    trigger.innerHTML = 'More<svg width="10" height="7" viewBox="0 0 10 7" fill="none" aria-hidden="true" style="width:10px;height:7px;"><path d="M1 1.5L5 5.5l4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';\n    var panel = document.createElement('div');\n    panel.className = 'menu-panel';\n    panel.setAttribute('role', 'menu');\n\n    trigger.addEventListener('click', function (e) {\n      e.stopPropagation();\n      var isOpen = menu.classList.contains('open');\n      closeMenus();\n      menu.classList.toggle('open', !isOpen);\n      trigger.setAttribute('aria-expanded', String(!isOpen));\n      if (!isOpen) {\n        // Flip the panel if right-alignment would push it off the left edge.\n        panel.style.left = ''; panel.style.right = '';\n        var box = panel.getBoundingClientRect();\n        if (box.left < 8) { panel.style.left = '0'; panel.style.right = 'auto'; }\n      }\n    });\n\n    menu.appendChild(trigger);\n    menu.appendChild(panel);\n\n    // Insert the menu where the first overflow button sat, then move them in.\n    row.insertBefore(menu, overflow[0]);\n    overflow.forEach(function (b) {\n      b.classList.remove('btn-ghost', 'btn-cta', 'btn-primary', 'btn-sm');\n      b.setAttribute('role', 'menuitem');\n      b.addEventListener('click', function () { menu.classList.remove('open'); });\n      panel.appendChild(b);\n    });\n\n    // Dividers separate exports from send/other actions.\n    Array.prototype.forEach.call(row.querySelectorAll('.export-divider'), function (d) { d.remove(); });\n  }\n\n  function buildMenus(root) {\n    Array.prototype.forEach.call((root || document).querySelectorAll('.btn-row'), collapseRow);\n  }\n\n  /* ── 4. Currency and percentage affixes ─────────────────── */\n  function affix(root) {\n    var fields = (root || document).querySelectorAll('.field:not([data-v4-affix])');\n    Array.prototype.forE`... 3924 more characters,
+    expected: /window\.calculatorInputCurrencySymbol/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at test/v6957-ui1-calculator-presentation.test.js:55:3
+✖ GBP selection updates all symbols and never converts amounts or overwrites provenance (21.163995ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(hints.every(n=>n.textContent===c.currencySymbol()))
+  
+      at TestContext.<anonymous> (/workspace/scratch/539642732d42/final57_ui_work/test/v6957-ui1-calculator-presentation.test.js:68:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/v6957-ui1-calculator-presentation.test.js:55:3
+✖ EUR selection updates all symbols and never converts amounts or overwrites provenance (3.060847ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(hints.every(n=>n.textContent===c.currencySymbol()))
+  
+      at TestContext.<anonymous> (/workspace/scratch/539642732d42/final57_ui_work/test/v6957-ui1-calculator-presentation.test.js:68:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/v6957-ui1-calculator-presentation.test.js:55:3
+✖ AUD selection updates all symbols and never converts amounts or overwrites provenance (5.083527ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(labels.every(n=>n.textContent==='$'))
+  
+      at TestContext.<anonymous> (/workspace/scratch/539642732d42/final57_ui_work/test/v6957-ui1-calculator-presentation.test.js:71:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/v6957-ui1-calculator-presentation.test.js:55:3
+✖ NZD selection updates all symbols and never converts amounts or overwrites provenance (2.85434ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(labels.every(n=>n.textContent==='$'))
+  
+      at TestContext.<anonymous> (/workspace/scratch/539642732d42/final57_ui_work/test/v6957-ui1-calculator-presentation.test.js:71:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

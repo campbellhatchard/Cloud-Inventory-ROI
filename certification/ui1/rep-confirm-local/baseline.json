@@ -1,0 +1,9 @@
+{
+  "archive": "cloud-inventory-roi-v6.9.57-UI1-certification-candidate.zip",
+  "sha256": "87063409A89657DA7C2C2DFB2EF1D632585EB1F0FB6E32F79A3FAF4DEBB8E31D",
+  "application": "6.9.57",
+  "candidate": "v6.9.57-UI1",
+  "modelVersion": 28,
+  "migrations": 46,
+  "productionScope": "Type the two Rep Confirmed JSON keys as text. The input validation, authorization, provenance semantics, Christie, output registry, Render and storage configuration inherit the verified UI1 archive."
+}

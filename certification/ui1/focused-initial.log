@@ -1,0 +1,63 @@
+node:internal/modules/cjs/loader:1580
+  throw err;
+  ^
+
+Error: Cannot find module 'pg'
+Require stack:
+- /workspace/scratch/539642732d42/final57_ui_work/src/db.js
+- /workspace/scratch/539642732d42/final57_ui_work/src/shared/portfolio-coach-service.js
+- /workspace/scratch/539642732d42/final57_ui_work/test/v6957-portfolio-coach.test.js
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1576:15)
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1118:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1142:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1169:12)
+    at Module._load (node:internal/modules/cjs/loader:1343:5)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.require (node:internal/modules/cjs/loader:1686:12)
+    at require (node:internal/modules/helpers:157:16)
+    at Object.<anonymous> (/workspace/scratch/539642732d42/final57_ui_work/src/db.js:7:25)
+    at Module._compile (node:internal/modules/cjs/loader:1941:14) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    '/workspace/scratch/539642732d42/final57_ui_work/src/db.js',
+    '/workspace/scratch/539642732d42/final57_ui_work/src/shared/portfolio-coach-service.js',
+    '/workspace/scratch/539642732d42/final57_ui_work/test/v6957-portfolio-coach.test.js'
+  ]
+}
+
+Node.js v24.24.0
+✖ test/v6957-portfolio-coach.test.js (626.361516ms)
+✔ revenue independently enables and saves through saveMain (25.569651ms)
+✔ revenue independently enables and saves through saveBanner (14.466683ms)
+✔ inventoryValue independently enables and saves through saveMain (6.152984ms)
+✔ inventoryValue independently enables and saves through saveBanner (10.150822ms)
+✔ userCount independently enables and saves through saveMain (9.294632ms)
+✔ userCount independently enables and saves through saveBanner (10.282183ms)
+✔ missing name disables both save controls and sends no save (2.689412ms)
+✔ placeholder name disables both save controls and sends no save (2.918151ms)
+✔ all blank disables both save controls and sends no save (5.410662ms)
+✔ all zero disables both save controls and sends no save (3.748332ms)
+✔ read-only disables both save controls and sends no save (2.539776ms)
+✔ Save now reports a failed save without adopting a scenario or losing dirty draft (4.118265ms)
+✔ A scenario-level read-only capability disables both saves without customer context (2.857965ms)
+✔ production save wrapper only marks confirmed success (0.442123ms)
+✔ all 17 calculator monetary labels use the scenario currency symbol marker (3.052593ms)
+✔ USD selection updates all symbols and never converts amounts or overwrites provenance (44.943924ms)
+✔ GBP selection updates all symbols and never converts amounts or overwrites provenance (4.11268ms)
+✔ EUR selection updates all symbols and never converts amounts or overwrites provenance (2.604219ms)
+✔ AUD selection updates all symbols and never converts amounts or overwrites provenance (2.5804ms)
+✔ NZD selection updates all symbols and never converts amounts or overwrites provenance (2.044746ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 20
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 658.410532
+
+✖ failing tests:
+
+test at test/v6957-portfolio-coach.test.js:1:1
+✖ test/v6957-portfolio-coach.test.js (626.361516ms)
+  'test failed'

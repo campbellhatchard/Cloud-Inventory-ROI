@@ -1,0 +1,9 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: 'cloud-inventory-roi-builder@6.9.57',
+npm warn EBADENGINE   required: { node: '>=22.0.0 <23.0.0' },
+npm warn EBADENGINE   current: { node: 'v24.24.0', npm: '11.21.3' }
+npm warn EBADENGINE }
+npm error code ENOTCACHED
+npm error request to https://registry.npmjs.org/zip-stream/-/zip-stream-6.0.1.tgz failed: cache mode is 'only-if-cached' but no cached response is available.
+npm error A complete log of this run can be found in: /home/agent/.npm/_logs/2026-12-16T20_05_38_245Z-debug-0.log

@@ -1,0 +1,567 @@
+TAP version 13
+# node:internal/modules/cjs/loader:1580
+#   throw err;
+#   ^
+# Error: Cannot find module 'pg'
+# Require stack:
+# - /workspace/scratch/539642732d42/rc3_work/src/db.js
+# - /workspace/scratch/539642732d42/rc3_work/src/authorization.js
+# - /workspace/scratch/539642732d42/rc3_work/test/authorization-foundation.test.js
+#     at Module._resolveFilename (node:internal/modules/cjs/loader:1576:15)
+#     at wrapResolveFilename (node:internal/modules/cjs/loader:1118:27)
+#     at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1142:10)
+#     at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1169:12)
+#     at Module._load (node:internal/modules/cjs/loader:1343:5)
+#     at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+#     at Module.require (node:internal/modules/cjs/loader:1686:12)
+#     at require (node:internal/modules/helpers:157:16)
+#     at Object.<anonymous> (/workspace/scratch/539642732d42/rc3_work/src/db.js:7:25)
+#     at Module._compile (node:internal/modules/cjs/loader:1941:14) {
+#   code: 'MODULE_NOT_FOUND',
+#   requireStack: [
+#     '/workspace/scratch/539642732d42/rc3_work/src/db.js',
+#     '/workspace/scratch/539642732d42/rc3_work/src/authorization.js',
+#     '/workspace/scratch/539642732d42/rc3_work/test/authorization-foundation.test.js'
+#   ]
+# }
+# Node.js v24.24.0
+# Subtest: test/authorization-foundation.test.js
+not ok 1 - test/authorization-foundation.test.js
+  ---
+  duration_ms: 338.630736
+  type: 'test'
+  location: '/workspace/scratch/539642732d42/rc3_work/test/authorization-foundation.test.js:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: lightweight authorized customer list powers landing and rich metadata loads only for switching or selection
+ok 2 - lightweight authorized customer list powers landing and rich metadata loads only for switching or selection
+  ---
+  duration_ms: 3.065568
+  type: 'test'
+  ...
+# Subtest: authorization happens before customer rows reach the browser
+ok 3 - authorization happens before customer rows reach the browser
+  ---
+  duration_ms: 0.300263
+  type: 'test'
+  ...
+# Subtest: role-aware filters support customer-first, rep-first, SE, team, stage, fit and state
+ok 4 - role-aware filters support customer-first, rep-first, SE, team, stage, fit and state
+  ---
+  duration_ms: 0.532994
+  type: 'test'
+  ...
+# Subtest: normal customer switching stays in context instead of reopening the landing gate
+ok 5 - normal customer switching stays in context instead of reopening the landing gate
+  ---
+  duration_ms: 1.122634
+  type: 'test'
+  ...
+# Subtest: unsaved work is explicitly protected
+ok 6 - unsaved work is explicitly protected
+  ---
+  duration_ms: 0.6031
+  type: 'test'
+  ...
+# Subtest: customer changes isolate scenarios, versions and AI context
+ok 7 - customer changes isolate scenarios, versions and AI context
+  ---
+  duration_ms: 1.322326
+  type: 'test'
+  ...
+# Subtest: server blocks direct unauthorized IDs without returning partial records
+ok 8 - server blocks direct unauthorized IDs without returning partial records
+  ---
+  duration_ms: 0.877174
+  type: 'test'
+  ...
+# Subtest: revoked access is rechecked and broader-role customer views become read-only
+ok 9 - revoked access is rechecked and broader-role customer views become read-only
+  ---
+  duration_ms: 0.31176
+  type: 'test'
+  ...
+# Subtest: team leaders cannot edit rep-owned buyer evidence through alternate stage routes
+ok 10 - team leaders cannot edit rep-owned buyer evidence through alternate stage routes
+  ---
+  duration_ms: 0.259812
+  type: 'test'
+  ...
+# Subtest: recent customers are per user and revalidated against authorized results
+ok 11 - recent customers are per user and revalidated against authorized results
+  ---
+  duration_ms: 6.292638
+  type: 'test'
+  ...
+# Subtest: responsive switcher is full-height mobile with accessible controls
+ok 12 - responsive switcher is full-height mobile with accessible controls
+  ---
+  duration_ms: 0.474837
+  type: 'test'
+  ...
+# Subtest: Help explains combined roles, team scope and the new switch workflow
+ok 13 - Help explains combined roles, team scope and the new switch workflow
+  ---
+  duration_ms: 0.515067
+  type: 'test'
+  ...
+# Subtest: legacy scenario prompt prefers customer ID over a duplicate company name
+ok 14 - legacy scenario prompt prefers customer ID over a duplicate company name
+  ---
+  duration_ms: 0.306653
+  type: 'test'
+  ...
+# Subtest: v28 service revenue uses contribution margin, never full revenue
+ok 15 - v28 service revenue uses contribution margin, never full revenue
+  ---
+  duration_ms: 3.304688
+  type: 'test'
+  ...
+# Subtest: direct lost sales is preferred and alternatives are not additive
+ok 16 - direct lost sales is preferred and alternatives are not additive
+  ---
+  duration_ms: 0.64911
+  type: 'test'
+  ...
+# Subtest: accuracy derives bounded recovery unless explicitly overridden
+ok 17 - accuracy derives bounded recovery unless explicitly overridden
+  ---
+  duration_ms: 0.868011
+  type: 'test'
+  ...
+# Subtest: accuracy alone does not fabricate dollars
+ok 18 - accuracy alone does not fabricate dollars
+  ---
+  duration_ms: 0.345141
+  type: 'test'
+  ...
+# Subtest: productivity methods are alternatives
+ok 19 - productivity methods are alternatives
+  ---
+  duration_ms: 0.925878
+  type: 'test'
+  ...
+# Subtest: service penalty, first-time-fix, and field reconciliation formulas
+ok 20 - service penalty, first-time-fix, and field reconciliation formulas
+  ---
+  duration_ms: 0.464762
+  type: 'test'
+  ...
+# Subtest: v27 remains version gated
+ok 21 - v27 remains version gated
+  ---
+  duration_ms: 0.342767
+  type: 'test'
+  ...
+# Subtest: all inline application scripts parse
+ok 22 - all inline application scripts parse
+  ---
+  duration_ms: 3.496257
+  type: 'test'
+  ...
+# Subtest: buyer evidence governance is persisted, hard-gated, and visible to Christie and managers
+ok 23 - buyer evidence governance is persisted, hard-gated, and visible to Christie and managers
+  ---
+  duration_ms: 0.796322
+  type: 'test'
+  ...
+# Subtest: evidence freshness is visible, actionable, and never offers a one-click current status
+ok 24 - evidence freshness is visible, actionable, and never offers a one-click current status
+  ---
+  duration_ms: 0.678504
+  type: 'test'
+  ...
+# Subtest: Buyer Commitment is explainable without turning the summary into a checklist
+ok 25 - Buyer Commitment is explainable without turning the summary into a checklist
+  ---
+  duration_ms: 0.554457
+  type: 'test'
+  ...
+# Subtest: Customer Workspace displays official stage while Deal Coach edits only Rep Assessment
+ok 26 - Customer Workspace displays official stage while Deal Coach edits only Rep Assessment
+  ---
+  duration_ms: 0.916814
+  type: 'test'
+  ...
+# Subtest: BuyCycle 2-7 workspace captures critical evidence and supports governed outcomes
+ok 27 - BuyCycle 2-7 workspace captures critical evidence and supports governed outcomes
+  ---
+  duration_ms: 0.812667
+  type: 'test'
+  ...
+# Subtest: all inline prospect-link scripts parse
+ok 28 - all inline prospect-link scripts parse
+  ---
+  duration_ms: 1.174563
+  type: 'test'
+  ...
+# Subtest: all inline executive print scripts parse
+ok 29 - all inline executive print scripts parse
+  ---
+  duration_ms: 0.531973
+  type: 'test'
+  ...
+# Subtest: recovered UI components retain their base styles
+ok 30 - recovered UI components retain their base styles
+  ---
+  duration_ms: 1.136987
+  type: 'test'
+  ...
+# Subtest: confidence card is explicitly identified in calculator markup
+ok 31 - confidence card is explicitly identified in calculator markup
+  ---
+  duration_ms: 0.270358
+  type: 'test'
+  ...
+# Subtest: PowerPoint runtime loads JSZip first and normalizes the browser constructor
+ok 32 - PowerPoint runtime loads JSZip first and normalizes the browser constructor
+  ---
+  duration_ms: 0.293934
+  type: 'test'
+  ...
+# Subtest: PowerPoint-only colors use PptxGenJS hex values
+ok 33 - PowerPoint-only colors use PptxGenJS hex values
+  ---
+  duration_ms: 0.223517
+  type: 'test'
+  ...
+# Subtest: narrative action labels contain real icons, not escaped code text
+ok 34 - narrative action labels contain real icons, not escaped code text
+  ---
+  duration_ms: 0.234373
+  type: 'test'
+  ...
+# Subtest: solution selection is presentation-only and cannot change ROI inputs
+ok 35 - solution selection is presentation-only and cannot change ROI inputs
+  ---
+  duration_ms: 0.222847
+  type: 'test'
+  ...
+# Subtest: executive Three Whys autosave to the active scenario and AI output saves immediately
+ok 36 - executive Three Whys autosave to the active scenario and AI output saves immediately
+  ---
+  duration_ms: 0.292811
+  type: 'test'
+  ...
+# Subtest: Champion Pack is safely deactivated until governed conversion
+ok 37 - Champion Pack is safely deactivated until governed conversion
+  ---
+  duration_ms: 0.157899
+  type: 'test'
+  ...
+# Subtest: Solution Fit provides rapid-entry defaults and exception controls
+ok 38 - Solution Fit provides rapid-entry defaults and exception controls
+  ---
+  duration_ms: 0.525123
+  type: 'test'
+  ...
+# Subtest: Solution Fit readiness rejects an empty products array and accepts entered locations
+ok 39 - Solution Fit readiness rejects an empty products array and accepts entered locations
+  ---
+  duration_ms: 0.968742
+  type: 'test'
+  ...
+# Subtest: AI competitive research carries the selected product and competitor from Battlecard
+ok 40 - AI competitive research carries the selected product and competitor from Battlecard
+  ---
+  duration_ms: 0.151218
+  type: 'test'
+  ...
+# Subtest: prospect live ROI excludes unsupported benchmark dollars and labels coverage accurately
+ok 41 - prospect live ROI excludes unsupported benchmark dollars and labels coverage accurately
+  ---
+  duration_ms: 4.318378
+  type: 'test'
+  ...
+# Subtest: Joint Project Plans support ordered custom groupings and customer-ready value messaging
+ok 42 - Joint Project Plans support ordered custom groupings and customer-ready value messaging
+  ---
+  duration_ms: 0.870724
+  type: 'test'
+  ...
+# Subtest: contract term drives simultaneous annual, cumulative, and total-contract presentation
+ok 43 - contract term drives simultaneous annual, cumulative, and total-contract presentation
+  ---
+  duration_ms: 0.462908
+  type: 'test'
+  ...
+# Subtest: Christie challenges governed stage alignment without creating a fourth stage
+ok 44 - Christie challenges governed stage alignment without creating a fourth stage
+  ---
+  duration_ms: 0.329678
+  type: 'test'
+  ...
+# Subtest: AI experiences preserve isolated session state and clear it on logout or expiry
+ok 45 - AI experiences preserve isolated session state and clear it on logout or expiry
+  ---
+  duration_ms: 5.164996
+  type: 'test'
+  ...
+# Subtest: Prospect-Link Help sends minimal field context through a server allow-list
+ok 46 - Prospect-Link Help sends minimal field context through a server allow-list
+  ---
+  duration_ms: 0.527396
+  type: 'test'
+  ...
+# Subtest: task-oriented Help covers current buyer-evidence workflow and AI boundaries
+ok 47 - task-oriented Help covers current buyer-evidence workflow and AI boundaries
+  ---
+  duration_ms: 1.736841
+  type: 'test'
+  ...
+# Subtest: Customer Workspace remains in document flow and cannot cover page actions
+ok 48 - Customer Workspace remains in document flow and cannot cover page actions
+  ---
+  duration_ms: 0.674918
+  type: 'test'
+  ...
+# Subtest: Sales Manager dashboard is integrated, role-gated, and does not recalculate ROI
+ok 49 - Sales Manager dashboard is integrated, role-gated, and does not recalculate ROI
+  ---
+  duration_ms: 31.342901
+  type: 'test'
+  ...
+# customer_setup.failed { userId: 'user-1', message: 'database unavailable' }
+# Subtest: customer contract exposes only actual database-required business fields
+ok 50 - customer contract exposes only actual database-required business fields
+  ---
+  duration_ms: 2.235234
+  type: 'test'
+  ...
+# Subtest: server validation normalizes permitted values and remains authoritative
+ok 51 - server validation normalizes permitted values and remains authoritative
+  ---
+  duration_ms: 0.493775
+  type: 'test'
+  ...
+# Subtest: browser validation is derived from the server schema
+ok 52 - browser validation is derived from the server schema
+  ---
+  duration_ms: 0.314154
+  type: 'test'
+  ...
+# Subtest: server rejects missing required fields without touching PostgreSQL
+ok 53 - server rejects missing required fields without touching PostgreSQL
+  ---
+  duration_ms: 0.45079
+  type: 'test'
+  ...
+# Subtest: valid customer is persisted before authoritative id is returned
+ok 54 - valid customer is persisted before authoritative id is returned
+  ---
+  duration_ms: 0.462989
+  type: 'test'
+  ...
+# Subtest: duplicate follows owner plus case-insensitive name authority and exposes only active owned record
+ok 55 - duplicate follows owner plus case-insensitive name authority and exposes only active owned record
+  ---
+  duration_ms: 0.231449
+  type: 'test'
+  ...
+# Subtest: server failure is explicit and does not claim creation
+ok 56 - server failure is explicit and does not claim creation
+  ---
+  duration_ms: 1.286021
+  type: 'test'
+  ...
+# Subtest: customer setup routes retain authentication and Rep-or-Admin creation authority
+ok 57 - customer setup routes retain authentication and Rep-or-Admin creation authority
+  ---
+  duration_ms: 0.384611
+  type: 'test'
+  ...
+# Subtest: Customer Setup opens instead of browser-only calculator creation
+ok 58 - Customer Setup opens instead of browser-only calculator creation
+  ---
+  duration_ms: 0.363348
+  type: 'test'
+  ...
+# Subtest: client blocks missing fields before POST and keeps dialog open on errors
+ok 59 - client blocks missing fields before POST and keeps dialog open on errors
+  ---
+  duration_ms: 0.920189
+  type: 'test'
+  ...
+# Subtest: returned customer id establishes active context before setup closes
+ok 60 - returned customer id establishes active context before setup closes
+  ---
+  duration_ms: 0.219481
+  type: 'test'
+  ...
+# Subtest: Create New Customer is available in the persistent switcher without logout
+ok 61 - Create New Customer is available in the persistent switcher without logout
+  ---
+  duration_ms: 0.279051
+  type: 'test'
+  ...
+# Subtest: unsaved context guard provides all three governed choices
+ok 62 - unsaved context guard provides all three governed choices
+  ---
+  duration_ms: 0.258339
+  type: 'test'
+  ...
+# Subtest: customer switch save waits for confirmed server save and fails closed
+ok 63 - customer switch save waits for confirmed server save and fails closed
+  ---
+  duration_ms: 0.186562
+  type: 'test'
+  ...
+# Subtest: explicit context states drive action availability
+ok 64 - explicit context states drive action availability
+  ---
+  duration_ms: 0.100522
+  type: 'test'
+  ...
+# Subtest: no-customer state never renders false zero economics
+ok 65 - no-customer state never renders false zero economics
+  ---
+  duration_ms: 6.178175
+  type: 'test'
+  ...
+# Subtest: customer reset clears every material cross-customer context
+ok 66 - customer reset clears every material cross-customer context
+  ---
+  duration_ms: 0.744284
+  type: 'test'
+  ...
+# Subtest: shared alerts define accessible severity and persistence semantics
+ok 67 - shared alerts define accessible severity and persistence semantics
+  ---
+  duration_ms: 0.316398
+  type: 'test'
+  ...
+# Subtest: shared alert service renders success, warning, and error with accessible roles
+ok 68 - shared alert service renders success, warning, and error with accessible roles
+  ---
+  duration_ms: 0.86813
+  type: 'test'
+  ...
+# Subtest: audio-off remains functional and audio never substitutes for visible ARIA output
+ok 69 - audio-off remains functional and audio never substitutes for visible ARIA output
+  ---
+  duration_ms: 0.123516
+  type: 'test'
+  ...
+# Subtest: audio preference is browser-local and never written to governed customer data
+ok 70 - audio preference is browser-local and never written to governed customer data
+  ---
+  duration_ms: 0.588438
+  type: 'test'
+  ...
+# Subtest: validation summary is accessible and focuses the first invalid server-defined field
+ok 71 - validation summary is accessible and focuses the first invalid server-defined field
+  ---
+  duration_ms: 0.248415
+  type: 'test'
+  ...
+# Subtest: customer workflow correction preserves its migration boundary and ROI methodology
+ok 72 - customer workflow correction preserves its migration boundary and ROI methodology
+  ---
+  duration_ms: 0.522228
+  type: 'test'
+  ...
+# Subtest: revenue independently enables and saves through saveMain
+ok 73 - revenue independently enables and saves through saveMain
+  ---
+  duration_ms: 29.834347
+  type: 'test'
+  ...
+# Subtest: revenue independently enables and saves through saveBanner
+ok 74 - revenue independently enables and saves through saveBanner
+  ---
+  duration_ms: 21.552151
+  type: 'test'
+  ...
+# Subtest: inventoryValue independently enables and saves through saveMain
+ok 75 - inventoryValue independently enables and saves through saveMain
+  ---
+  duration_ms: 7.777119
+  type: 'test'
+  ...
+# Subtest: inventoryValue independently enables and saves through saveBanner
+ok 76 - inventoryValue independently enables and saves through saveBanner
+  ---
+  duration_ms: 3.4445
+  type: 'test'
+  ...
+# Subtest: userCount independently enables and saves through saveMain
+ok 77 - userCount independently enables and saves through saveMain
+  ---
+  duration_ms: 4.380402
+  type: 'test'
+  ...
+# Subtest: userCount independently enables and saves through saveBanner
+ok 78 - userCount independently enables and saves through saveBanner
+  ---
+  duration_ms: 3.013008
+  type: 'test'
+  ...
+# Subtest: missing name disables both save controls and sends no save
+ok 79 - missing name disables both save controls and sends no save
+  ---
+  duration_ms: 1.467996
+  type: 'test'
+  ...
+# Subtest: placeholder name disables both save controls and sends no save
+ok 80 - placeholder name disables both save controls and sends no save
+  ---
+  duration_ms: 1.446784
+  type: 'test'
+  ...
+# Subtest: all blank disables both save controls and sends no save
+ok 81 - all blank disables both save controls and sends no save
+  ---
+  duration_ms: 1.447275
+  type: 'test'
+  ...
+# Subtest: all zero disables both save controls and sends no save
+ok 82 - all zero disables both save controls and sends no save
+  ---
+  duration_ms: 1.575628
+  type: 'test'
+  ...
+# Subtest: read-only disables both save controls and sends no save
+ok 83 - read-only disables both save controls and sends no save
+  ---
+  duration_ms: 1.399653
+  type: 'test'
+  ...
+# Subtest: Save now reports a failed save without adopting a scenario or losing dirty draft
+ok 84 - Save now reports a failed save without adopting a scenario or losing dirty draft
+  ---
+  duration_ms: 2.783761
+  type: 'test'
+  ...
+# Subtest: production save wrapper only marks confirmed success
+ok 85 - production save wrapper only marks confirmed success
+  ---
+  duration_ms: 0.275766
+  type: 'test'
+  ...
+# Version sources:
+#   package.json:          6.9.57
+#   APP_VERSION (index):   6.9.57
+#   VERSION_HISTORY[0]:    6.9.57
+#   🟢 all three version sources agree (6.9.57)
+#   🟢 login page loads the deployed package version automatically
+#   🟢 all 216 version-history entries are well-formed
+# 🟢 4 checks passed, 0 failed
+# Subtest: test/version-consistency.test.js
+ok 7 - test/version-consistency.test.js
+  ---
+  duration_ms: 319.734135
+  type: 'test'
+  ...
+1..86
+# tests 86
+# suites 0
+# pass 85
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 518.143577

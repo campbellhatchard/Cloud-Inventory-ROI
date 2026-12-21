@@ -1,0 +1,919 @@
+TAP version 13
+# Subtest: revenue independently enables and saves through saveMain
+not ok 1 - revenue independently enables and saves through saveMain
+  ---
+  duration_ms: 14.913124
+  type: 'test'
+  location: '/workspace/scratch/539642732d42/rc3_work/test/v6957-rc4-calculator-save.test.js:70:5'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/workspace/scratch/539642732d42/rc3_work/test/v6957-rc4-calculator-save.test.js:72:14)
+    Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+    Test.run (node:internal/test_runner/test:1432:25)
+    Test.start (node:internal/test_runner/test:1292:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+  ...
+# Subtest: revenue independently enables and saves through saveBanner
+not ok 2 - revenue independently enables and saves through saveBanner
+  ---
+  duration_ms: 2.325274
+  type: 'test'
+  location: '/workspace/scratch/539642732d42/rc3_work/test/v6957-rc4-calculator-save.test.js:70:5'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/workspace/scratch/539642732d42/rc3_work/test/v6957-rc4-calculator-save.test.js:72:14)
+    Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+    Test.run (node:internal/test_runner/test:1432:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+    Test.postRun (node:internal/test_runner/test:1572:19)
+    Test.run (node:internal/test_runner/test:1497:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)
+  ...
+# Subtest: inventoryValue independently enables and saves through saveMain
+not ok 3 - inventoryValue independently enables and saves through saveMain
+  ---
+  duration_ms: 3.862682
+  type: 'test'
+  location: '/workspace/scratch/539642732d42/rc3_work/test/v6957-rc4-calculator-save.test.js:70:5'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/workspace/scratch/539642732d42/rc3_work/test/v6957-rc4-calculator-save.test.js:72:14)
+    Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+    Test.run (node:internal/test_runner/test:1432:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+    Test.postRun (node:internal/test_runner/test:1572:19)
+    Test.run (node:internal/test_runner/test:1497:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+  ...
+# Subtest: inventoryValue independently enables and saves through saveBanner
+not ok 4 - inventoryValue independently enables and saves through saveBanner
+  ---
+  duration_ms: 2.113394
+  type: 'test'
+  location: '/workspace/scratch/539642732d42/rc3_work/test/v6957-rc4-calculator-save.test.js:70:5'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/workspace/scratch/539642732d42/rc3_work/test/v6957-rc4-calculator-save.test.js:72:14)
+    Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+    Test.run (node:internal/test_runner/test:1432:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+    Test.postRun (node:internal/test_runner/test:1572:19)
+    Test.run (node:internal/test_runner/test:1497:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+  ...
+# Subtest: userCount independently enables and saves through saveMain
+ok 5 - userCount independently enables and saves through saveMain
+  ---
+  duration_ms: 10.142444
+  type: 'test'
+  ...
+# Subtest: userCount independently enables and saves through saveBanner
+not ok 6 - userCount independently enables and saves through saveBanner
+  ---
+  duration_ms: 6.062606
+  type: 'test'
+  location: '/workspace/scratch/539642732d42/rc3_work/test/v6957-rc4-calculator-save.test.js:70:5'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/workspace/scratch/539642732d42/rc3_work/test/v6957-rc4-calculator-save.test.js:75:32)
+    async Test.run (node:internal/test_runner/test:1439:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+  ...
+# Subtest: missing name disables both save controls and sends no save
+not ok 7 - missing name disables both save controls and sends no save
+  ---
+  duration_ms: 7.125668
+  type: 'test'
+  location: '/workspace/scratch/539642732d42/rc3_work/test/v6957-rc4-calculator-save.test.js:92:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/workspace/scratch/539642732d42/rc3_work/test/v6957-rc4-calculator-save.test.js:94:35)
+    async Test.run (node:internal/test_runner/test:1439:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+  ...
+# Subtest: placeholder name disables both save controls and sends no save
+not ok 8 - placeholder name disables both save controls and sends no save
+  ---
+  duration_ms: 4.166279
+  type: 'test'
+  location: '/workspace/scratch/539642732d42/rc3_work/test/v6957-rc4-calculator-save.test.js:92:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/workspace/scratch/539642732d42/rc3_work/test/v6957-rc4-calculator-save.test.js:94:35)
+    async Test.run (node:internal/test_runner/test:1439:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+  ...
+# Subtest: all blank disables both save controls and sends no save
+not ok 9 - all blank disables both save controls and sends no save
+  ---
+  duration_ms: 2.026084
+  type: 'test'
+  location: '/workspace/scratch/539642732d42/rc3_work/test/v6957-rc4-calculator-save.test.js:92:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/workspace/scratch/539642732d42/rc3_work/test/v6957-rc4-calculator-save.test.js:94:35)
+    async Test.run (node:internal/test_runner/test:1439:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+  ...
+# Subtest: all zero disables both save controls and sends no save
+not ok 10 - all zero disables both save controls and sends no save
+  ---
+  duration_ms: 5.627496
+  type: 'test'
+  location: '/workspace/scratch/539642732d42/rc3_work/test/v6957-rc4-calculator-save.test.js:92:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/workspace/scratch/539642732d42/rc3_work/test/v6957-rc4-calculator-save.test.js:94:35)
+    async Test.run (node:internal/test_runner/test:1439:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+  ...
+# Subtest: read-only disables both save controls and sends no save
+not ok 11 - read-only disables both save controls and sends no save
+  ---
+  duration_ms: 1.549285
+  type: 'test'
+  location: '/workspace/scratch/539642732d42/rc3_work/test/v6957-rc4-calculator-save.test.js:92:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/workspace/scratch/539642732d42/rc3_work/test/v6957-rc4-calculator-save.test.js:94:35)
+    async Test.run (node:internal/test_runner/test:1439:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+  ...
+# Subtest: Save now reports a failed save without adopting a scenario or losing dirty draft
+not ok 12 - Save now reports a failed save without adopting a scenario or losing dirty draft
+  ---
+  duration_ms: 14.096273
+  type: 'test'
+  location: '/workspace/scratch/539642732d42/rc3_work/test/v6957-rc4-calculator-save.test.js:98:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(f.messages.some(x=>/Save failed/.test(x)))
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/workspace/scratch/539642732d42/rc3_work/test/v6957-rc4-calculator-save.test.js:102:10)
+    async Test.run (node:internal/test_runner/test:1439:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+  ...
+# Subtest: production save wrapper only marks confirmed success
+not ok 13 - production save wrapper only marks confirmed success
+  ---
+  duration_ms: 1.377917
+  type: 'test'
+  location: '/workspace/scratch/539642732d42/rc3_work/test/v6957-rc4-calculator-save.test.js:104:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /const r = await origSave\.apply\(this, args\);\s*if \(r\) markSaved\(\);/. Input:
+    
+    '/* ═══════════════════════════════════════════════════════════════════\n' +
+      '   ux-enhancements.js  (v3.2 — Batch 1)\n' +
+      '   - Live count-up animation for the ROI live-bar as inputs change\n' +
+      '   - Out-of-range input warnings (benchmark-aware, non-blocking)\n' +
+      '   - Optimistic "Saved ✓ · Ns ago" status\n' +
+      '   - Persistent customer/scenario context header across all tabs\n' +
+      '   Pure enhancement layer — no calc logic, no schema, degrades gracefully.\n' +
+      '   ═══════════════════════════════════════════════════════════════════ */\n' +
+      '\n' +
+      '/* ── 1. Live count-up animation ─────────────────────────────────────\n' +
+      '   Animates numeric text in the live-bar from its previous value to the\n' +
+      '   new one so a rep *sees* the case strengthen as they type. Respects\n' +
+      '   prefers-reduced-motion. Parses/reformats currency + percent strings. */\n' +
+      'const _lbPrev = {};   // last numeric value per element id\n' +
+      'function animateValue(el, id, formatted) {\n' +
+      '  if (!el) return;\n' +
+      "  const num = parseFloat(String(formatted).replace(/[^0-9.-]/g, ''));\n" +
+      '  const prev = _lbPrev[id];\n' +
+      '  /* Non-numeric (—) or reduced-motion: set directly. */\n' +
+      "  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;\n" +
+      '  if (isNaN(num) || reduce || prev === undefined || prev === num) {\n' +
+      '    el.textContent = formatted; _lbPrev[id] = isNaN(num) ? undefined : num; return;\n' +
+      '  }\n' +
+      "  const prefix = (String(formatted).match(/^[^0-9.-]*/) || [''])[0];\n" +
+      "  const suffix = (String(formatted).match(/[^0-9.]*$/) || [''])[0];\n" +
+      "  const isPct  = suffix.includes('%');\n" +
+      '  const dur = 420, t0 = performance.now();\n' +
+      '  const ease = x => 1 - Math.pow(1 - x, 3);           // easeOutCubic\n' +
+      '  function step(now) {\n' +
+      '    const p = Math.min((now - t0) / dur, 1);\n' +
+      '    const cur = prev + (num - prev) * ease(p);\n' +
+      '    el.textContent = isPct\n' +
+      '      ? prefix + Math.round(cur) + suffix\n' +
+      '      : prefix + Math.round(cur).toLocaleString() + suffix;\n' +
+      '    if (p < 1) requestAnimationFrame(step);\n' +
+      '    else { el.textContent = formatted; _lbPrev[id] = num; }\n' +
+      '  }\n' +
+      '  requestAnimationFrame(step);\n' +
+      '}\n' +
+      '\n' +
+      '/* ── 2. Out-of-range input warnings ─────────────────────────────────\n' +
+      '   Flags values well outside plausible bounds so a fat-finger error never\n' +
+      '   reaches a CFO. Non-blocking: a subtle inline note, never stops the rep.\n' +
+      '   Bounds are deliberately wide — we only warn on the clearly-wrong. */\n' +
+      'const RANGE_RULES = {\n' +
+      "  shrinkRate:      { min: 0,  max: 15,  label: 'Shrink rate', unit: '%', hint: 'Typical is 0.5–5%.' },\n" +
+      "  currentAccuracy: { min: 50, max: 100, label: 'Inventory accuracy', unit: '%', hint: 'Usually 70–99%.' },\n" +
+      "  otifBaseline:    { min: 40, max: 100, label: 'OTIF baseline', unit: '%', hint: 'Usually 80–98%.' },\n" +
+      "  otifTarget:      { min: 40, max: 100, label: 'OTIF target', unit: '%', hint: 'Usually 90–99.5%.' },\n" +
+      "  invTurnsCurrent: { min: 0,  max: 60,  label: 'Inventory turns', unit: '', hint: 'Most operations are 2–20.' },\n" +
+      "  laborWastePct:   { min: 0,  max: 80,  label: 'Productivity loss', unit: '%', hint: 'Usually 5–40%.' },\n" +
+      "  pickRateGainPct: { min: 0,  max: 80,  label: 'Pick-rate gain', unit: '%', hint: 'Usually 5–40%.' },\n" +
+      "  orderErrorPct:   { min: 0,  max: 30,  label: 'Order error rate', unit: '%', hint: 'Usually 0.5–8%.' },\n" +
+      "  fieldLeakageRate: { min: 0,  max: 40,  label: 'Field parts leakage', unit: '%', hint: 'Enter the field-only annual loss rate.' }\n" +
+      '};\n' +
+      'function checkFieldRange(id) {\n' +
+      '  const el = document.getElementById(id);\n' +
+      '  const rule = RANGE_RULES[id];\n' +
+      '  if (!el || !rule) return;\n' +
+      "  let note = document.getElementById(id + '_range');\n" +
+      '  const val = parseFloat(el.value);\n' +
+      "  const bad = el.value !== '' && !isNaN(val) && (val < rule.min || val > rule.max);\n" +
+      '  if (bad) {\n' +
+      '    if (!note) {\n' +
+      "      note = document.createElement('div');\n" +
+      "      note.id = id + '_range';\n" +
+      "      note.className = 'range-warn';\n" +
+      "      el.insertAdjacentElement('afterend', note);\n" +
+      '    }\n' +
+      '    note.innerHTML = `⚠ ${rule.label} of ${val}${rule.unit} looks unusual. ${rule.hint} Double-check before sharing.`;\n' +
+      "    el.classList.add('input-range-warn');\n" +
+      '  } else {\n' +
+      '    if (note) note.remove();\n' +
+      "    el.classList.remove('input-range-warn');\n" +
+      '  }\n' +
+      '}\n' +
+      'function bindRangeChecks() {\n' +
+      '  Object.keys(RANGE_RULES).forEach(id => {\n' +
+      '    const el = document.getElementById(id);\n' +
+      '    if (el && !el._rangeBound) {\n' +
+      "      el.addEventListener('input', () => checkFieldRange(id));\n" +
+      "      el.addEventListener('blur',  () => checkFieldRange(id));\n" +
+      '      el._rangeBound = true;\n' +
+      '    }\n' +
+      '  });\n' +
+      '}\n' +
+      '\n' +
+      '/* ── 3. Optimistic save status ──────────────────────────────────────\n' +
+      '   After a save, show "Saved ✓ · just now" and keep the relative time\n' +
+      '   fresh, so a rep always knows their work is safe. */\n' +
+      'let _lastSaveAt = null, _saveTicker = null;\n' +
+      'function markSaved() {\n' +
+      '  _lastSaveAt = Date.now();\n' +
+      '  renderSaveStatus();\n' +
+      '  if (_saveTicker) clearInterval(_saveTicker);\n' +
+      '  _saveTicker = setInterval(renderSaveStatus, 15000);\n' +
+      '}\n' +
+      'function renderSaveStatus() {\n' +
+      "  const el = document.getElementById('saveStatus');\n" +
+      '  if (!el || !_lastSaveAt) return;\n' +
+      '  const secs = Math.round((Date.now() - _lastSaveAt) / 1000);\n' +
+      "  const rel = secs < 5 ? 'just now'\n" +
+      "            : secs < 60 ? secs + 's ago'\n" +
+      "            : secs < 3600 ? Math.round(secs / 60) + 'm ago'\n" +
+      "            : Math.round(secs / 3600) + 'h ago';\n" +
+      '  el.innerHTML = `<span class="save-ok">✓ Saved</span> <span class="save-rel">· ${rel}</span>`;\n' +
+      "  el.style.display = 'inline-flex';\n" +
+      '}\n' +
+      '\n' +
+      '/* ── 4. Persistent context header ───────────────────────────────────\n' +
+      '   Shows "Acme Corp · FY26 Scenario" on every tab so the rep never loses\n' +
+      "   track of which customer they're working in. Updates on tab switch and\n" +
+      '   when the identity fields change. */\n' +
+      'let _contextStageReadiness = null;\n' +
+      'let _contextStageScenarioId = null;\n' +
+      'let _contextStageLoading = false;\n' +
+      'async function loadContextStageReadiness(scenarioId) {\n' +
+      '  if (!scenarioId || _contextStageLoading || (_contextStageScenarioId === scenarioId && _contextStageReadiness)) return;\n' +
+      '  _contextStageLoading = true;\n' +
+      '  try {\n' +
+      "    const response = await apiFetch('/api/stage-readiness/' + encodeURIComponent(scenarioId));\n" +
+      '    _contextStageReadiness = response && response.ok ? await response.json() : null;\n' +
+      '    _contextStageScenarioId = scenarioId;\n' +
+      '  } catch (_) { _contextStageReadiness = null; }\n' +
+      '  finally { _contextStageLoading = false; updateContextHeader(); }\n' +
+      '}\n' +
+      'function updateContextHeader() {\n' +
+      "  const bar = document.getElementById('contextHeader');\n" +
+      '  if (!bar) return;\n' +
+      "  const company  = (document.getElementById('companyName')?.value || '').trim();\n" +
+      "  const scenario = (document.getElementById('scenarioName')?.value || '').trim();\n" +
+      "  if (!company) { bar.style.display = 'none'; return; }\n" +
+      "  bar.style.display = 'flex';\n" +
+      '  const customerId=window.currentScenarioCustomerId||window._currentCustomerId||null;\n' +
+      "  const scenarios = (typeof savedScenarios !== 'undefined' && Array.isArray(savedScenarios))\n" +
+      '    ? savedScenarios.filter(s => s && s.isCurrent !== false && (customerId?s.customerId===customerId:s.company===company)) : [];\n' +
+      "  const activeId = window._calcScenarioId || '';\n" +
+      '  if (activeId && _contextStageScenarioId !== activeId) loadContextStageReadiness(activeId);\n' +
+      '  const scenarioControl = scenarios.length ? `<label class="ctx-scenario-picker"><span>Scenario</span><select onchange="onCalcScenarioPick(this.value)" title="Switch scenario for this customer">${scenarios.map(s => `<option value="${escapeHtmlUX(s.id)}"${s.id===activeId?\' selected\':\'\'}>${escapeHtmlUX(s.name || \'Untitled\')}${s.version?\' (v\'+s.version+\')\':\'\'}</option>`).join(\'\')}</select></label>${activeId?`<button class="ctx-versions" onclick="openCurrentVersionHistory()" title="View previous versions of this scenario">🕘 Versions</button>`:\'\'}` : (scenario ? `<span class="ctx-scenario"><span>Scenario</span>${escapeHtmlUX(scenario)}</span>` : \'\');\n' +
+      '  const g = _contextStageScenarioId === activeId ? _contextStageReadiness : null;\n' +
+      '  const stageControl = activeId ? `<span class="ctx-sep">/</span><div class="ctx-stage-picker"><span>Current BuyCycle stage</span><strong>${g?`Stage ${g.currentStageNumber} — ${escapeHtmlUX(g.currentStage?.name||\'\')}`:\'Loading…\'}</strong><small id="contextStageStatus" class="${g&&g.stageGap>0?\'has-gap\':\'\'}">${g ? (g.stageGap>0?`Evidence supports Stage ${g.evidenceStage}`:`${g.readiness}% ready`) : \'Loading evidence\'}</small><button onclick="switchTab(\'readiness\')">Review</button></div>` : \'\';\n' +
+      '  const meta=window._activeCustomerMeta||null;\n' +
+      "  const ownedByCurrentUser=meta&&(meta.isOwnedByCurrentUser===true||meta.access==='owner');\n" +
+      '  const attribution=meta&&!ownedByCurrentUser?`<span class="ctx-attribution"><span>Viewing ${escapeHtmlUX(meta.owner||\'another rep\')}\'s opportunity</span>${meta.solutionFit?.primarySe?`<b>Primary SE: ${escapeHtmlUX(meta.solutionFit.primarySe)}</b>`:\'\'}${meta.teams?.length?`<b>${escapeHtmlUX(meta.teams.join(\', \'))}</b>`:\'\'}</span>`:\'\';\n' +
+      '  bar.innerHTML = `<span class="ctx-icon" aria-hidden="true">${ctxInitialsUX(company)}</span>\n' +
+      '    <span class="ctx-details"><span class="ctx-label">Customer workspace</span><span class="ctx-company">${escapeHtmlUX(company)}</span></span>` +\n' +
+      '    attribution+(scenarioControl ? `<span class="ctx-sep">/</span>${scenarioControl}` : \'\') + stageControl +\n' +
+      '    `<button class="ctx-switch" onclick="openCustomerSwitcher()" title="Search and switch customer"><span aria-hidden="true">⇄</span> Switch customer</button>`;\n' +
+      '}\n' +
+      'window.resetContextStageReadiness=()=>{_contextStageReadiness=null;_contextStageScenarioId=null;_contextStageLoading=false;};\n' +
+      '\n' +
+      'function ctxInitialsUX(name) {\n' +
+      "  return String(name || '').trim().split(/\\s+/).slice(0, 2)\n" +
+      "    .map(w => w.charAt(0).toUpperCase()).join('') || '—';\n" +
+      '}\n' +
+      'function escapeHtmlUX(s) {\n' +
+      `  return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');\n` +
+      '}\n' +
+      '\n' +
+      '/* ── Wiring ─────────────────────────────────────────────────────────\n' +
+      "   Wrap existing globals non-destructively so we don't duplicate their\n" +
+      '   logic — we just add the enhancement after they run. */\n' +
+      'function initUxEnhancements() {\n' +
+      '  /* Live-bar animation: wrap recalc so after it runs we animate the bar. */\n' +
+      "  if (typeof window.recalc === 'function' && !wi"... 13636 more characters
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    /* ═══════════════════════════════════════════════════════════════════
+       ux-enhancements.js  (v3.2 — Batch 1)
+       - Live count-up animation for the ROI live-bar as inputs change
+       - Out-of-range input warnings (benchmark-aware, non-blocking)
+       - Optimistic "Saved ✓ · Ns ago" status
+       - Persistent customer/scenario context header across all tabs
+       Pure enhancement layer — no calc logic, no schema, degrades gracefully.
+       ═══════════════════════════════════════════════════════════════════ */
+    
+    /* ── 1. Live count-up animation ─────────────────────────────────────
+       Animates numeric text in the live-bar from its previous value to the
+       new one so a rep *sees* the case strengthen as they type. Respects
+       prefers-reduced-motion. Parses/reformats currency + percent strings. */
+    const _lbPrev = {};   // last numeric value per element id
+    function animateValue(el, id, formatted) {
+      if (!el) return;
+      const num = parseFloat(String(formatted).replace(/[^0-9.-]/g, ''));
+      const prev = _lbPrev[id];
+      /* Non-numeric (—) or reduced-motion: set directly. */
+      const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (isNaN(num) || reduce || prev === undefined || prev === num) {
+        el.textContent = formatted; _lbPrev[id] = isNaN(num) ? undefined : num; return;
+      }
+      const prefix = (String(formatted).match(/^[^0-9.-]*/) || [''])[0];
+      const suffix = (String(formatted).match(/[^0-9.]*$/) || [''])[0];
+      const isPct  = suffix.includes('%');
+      const dur = 420, t0 = performance.now();
+      const ease = x => 1 - Math.pow(1 - x, 3);           // easeOutCubic
+      function step(now) {
+        const p = Math.min((now - t0) / dur, 1);
+        const cur = prev + (num - prev) * ease(p);
+        el.textContent = isPct
+          ? prefix + Math.round(cur) + suffix
+          : prefix + Math.round(cur).toLocaleString() + suffix;
+        if (p < 1) requestAnimationFrame(step);
+        else { el.textContent = formatted; _lbPrev[id] = num; }
+      }
+      requestAnimationFrame(step);
+    }
+    
+    /* ── 2. Out-of-range input warnings ─────────────────────────────────
+       Flags values well outside plausible bounds so a fat-finger error never
+       reaches a CFO. Non-blocking: a subtle inline note, never stops the rep.
+       Bounds are deliberately wide — we only warn on the clearly-wrong. */
+    const RANGE_RULES = {
+      shrinkRate:      { min: 0,  max: 15,  label: 'Shrink rate', unit: '%', hint: 'Typical is 0.5–5%.' },
+      currentAccuracy: { min: 50, max: 100, label: 'Inventory accuracy', unit: '%', hint: 'Usually 70–99%.' },
+      otifBaseline:    { min: 40, max: 100, label: 'OTIF baseline', unit: '%', hint: 'Usually 80–98%.' },
+      otifTarget:      { min: 40, max: 100, label: 'OTIF target', unit: '%', hint: 'Usually 90–99.5%.' },
+      invTurnsCurrent: { min: 0,  max: 60,  label: 'Inventory turns', unit: '', hint: 'Most operations are 2–20.' },
+      laborWastePct:   { min: 0,  max: 80,  label: 'Productivity loss', unit: '%', hint: 'Usually 5–40%.' },
+      pickRateGainPct: { min: 0,  max: 80,  label: 'Pick-rate gain', unit: '%', hint: 'Usually 5–40%.' },
+      orderErrorPct:   { min: 0,  max: 30,  label: 'Order error rate', unit: '%', hint: 'Usually 0.5–8%.' },
+      fieldLeakageRate: { min: 0,  max: 40,  label: 'Field parts leakage', unit: '%', hint: 'Enter the field-only annual loss rate.' }
+    };
+    function checkFieldRange(id) {
+      const el = document.getElementById(id);
+      const rule = RANGE_RULES[id];
+      if (!el || !rule) return;
+      let note = document.getElementById(id + '_range');
+      const val = parseFloat(el.value);
+      const bad = el.value !== '' && !isNaN(val) && (val < rule.min || val > rule.max);
+      if (bad) {
+        if (!note) {
+          note = document.createElement('div');
+          note.id = id + '_range';
+          note.className = 'range-warn';
+          el.insertAdjacentElement('afterend', note);
+        }
+        note.innerHTML = `⚠ ${rule.label} of ${val}${rule.unit} looks unusual. ${rule.hint} Double-check before sharing.`;
+        el.classList.add('input-range-warn');
+      } else {
+        if (note) note.remove();
+        el.classList.remove('input-range-warn');
+      }
+    }
+    function bindRangeChecks() {
+      Object.keys(RANGE_RULES).forEach(id => {
+        const el = document.getElementById(id);
+        if (el && !el._rangeBound) {
+          el.addEventListener('input', () => checkFieldRange(id));
+          el.addEventListener('blur',  () => checkFieldRange(id));
+          el._rangeBound = true;
+        }
+      });
+    }
+    
+    /* ── 3. Optimistic save status ──────────────────────────────────────
+       After a save, show "Saved ✓ · just now" and keep the relative time
+       fresh, so a rep always knows their work is safe. */
+    let _lastSaveAt = null, _saveTicker = null;
+    function markSaved() {
+      _lastSaveAt = Date.now();
+      renderSaveStatus();
+      if (_saveTicker) clearInterval(_saveTicker);
+      _saveTicker = setInterval(renderSaveStatus, 15000);
+    }
+    function renderSaveStatus() {
+      const el = document.getElementById('saveStatus');
+      if (!el || !_lastSaveAt) return;
+      const secs = Math.round((Date.now() - _lastSaveAt) / 1000);
+      const rel = secs < 5 ? 'just now'
+                : secs < 60 ? secs + 's ago'
+                : secs < 3600 ? Math.round(secs / 60) + 'm ago'
+                : Math.round(secs / 3600) + 'h ago';
+      el.innerHTML = `<span class="save-ok">✓ Saved</span> <span class="save-rel">· ${rel}</span>`;
+      el.style.display = 'inline-flex';
+    }
+    
+    /* ── 4. Persistent context header ───────────────────────────────────
+       Shows "Acme Corp · FY26 Scenario" on every tab so the rep never loses
+       track of which customer they're working in. Updates on tab switch and
+       when the identity fields change. */
+    let _contextStageReadiness = null;
+    let _contextStageScenarioId = null;
+    let _contextStageLoading = false;
+    async function loadContextStageReadiness(scenarioId) {
+      if (!scenarioId || _contextStageLoading || (_contextStageScenarioId === scenarioId && _contextStageReadiness)) return;
+      _contextStageLoading = true;
+      try {
+        const response = await apiFetch('/api/stage-readiness/' + encodeURIComponent(scenarioId));
+        _contextStageReadiness = response && response.ok ? await response.json() : null;
+        _contextStageScenarioId = scenarioId;
+      } catch (_) { _contextStageReadiness = null; }
+      finally { _contextStageLoading = false; updateContextHeader(); }
+    }
+    function updateContextHeader() {
+      const bar = document.getElementById('contextHeader');
+      if (!bar) return;
+      const company  = (document.getElementById('companyName')?.value || '').trim();
+      const scenario = (document.getElementById('scenarioName')?.value || '').trim();
+      if (!company) { bar.style.display = 'none'; return; }
+      bar.style.display = 'flex';
+      const customerId=window.currentScenarioCustomerId||window._currentCustomerId||null;
+      const scenarios = (typeof savedScenarios !== 'undefined' && Array.isArray(savedScenarios))
+        ? savedScenarios.filter(s => s && s.isCurrent !== false && (customerId?s.customerId===customerId:s.company===company)) : [];
+      const activeId = window._calcScenarioId || '';
+      if (activeId && _contextStageScenarioId !== activeId) loadContextStageReadiness(activeId);
+      const scenarioControl = scenarios.length ? `<label class="ctx-scenario-picker"><span>Scenario</span><select onchange="onCalcScenarioPick(this.value)" title="Switch scenario for this customer">${scenarios.map(s => `<option value="${escapeHtmlUX(s.id)}"${s.id===activeId?' selected':''}>${escapeHtmlUX(s.name || 'Untitled')}${s.version?' (v'+s.version+')':''}</option>`).join('')}</select></label>${activeId?`<button class="ctx-versions" onclick="openCurrentVersionHistory()" title="View previous versions of this scenario">🕘 Versions</button>`:''}` : (scenario ? `<span class="ctx-scenario"><span>Scenario</span>${escapeHtmlUX(scenario)}</span>` : '');
+      const g = _contextStageScenarioId === activeId ? _contextStageReadiness : null;
+      const stageControl = activeId ? `<span class="ctx-sep">/</span><div class="ctx-stage-picker"><span>Current BuyCycle stage</span><strong>${g?`Stage ${g.currentStageNumber} — ${escapeHtmlUX(g.currentStage?.name||'')}`:'Loading…'}</strong><small id="contextStageStatus" class="${g&&g.stageGap>0?'has-gap':''}">${g ? (g.stageGap>0?`Evidence supports Stage ${g.evidenceStage}`:`${g.readiness}% ready`) : 'Loading evidence'}</small><button onclick="switchTab('readiness')">Review</button></div>` : '';
+      const meta=window._activeCustomerMeta||null;
+      const ownedByCurrentUser=meta&&(meta.isOwnedByCurrentUser===true||meta.access==='owner');
+      const attribution=meta&&!ownedByCurrentUser?`<span class="ctx-attribution"><span>Viewing ${escapeHtmlUX(meta.owner||'another rep')}'s opportunity</span>${meta.solutionFit?.primarySe?`<b>Primary SE: ${escapeHtmlUX(meta.solutionFit.primarySe)}</b>`:''}${meta.teams?.length?`<b>${escapeHtmlUX(meta.teams.join(', '))}</b>`:''}</span>`:'';
+      bar.innerHTML = `<span class="ctx-icon" aria-hidden="true">${ctxInitialsUX(company)}</span>
+        <span class="ctx-details"><span class="ctx-label">Customer workspace</span><span class="ctx-company">${escapeHtmlUX(company)}</span></span>` +
+        attribution+(scenarioControl ? `<span class="ctx-sep">/</span>${scenarioControl}` : '') + stageControl +
+        `<button class="ctx-switch" onclick="openCustomerSwitcher()" title="Search and switch customer"><span aria-hidden="true">⇄</span> Switch customer</button>`;
+    }
+    window.resetContextStageReadiness=()=>{_contextStageReadiness=null;_contextStageScenarioId=null;_contextStageLoading=false;};
+    
+    function ctxInitialsUX(name) {
+      return String(name || '').trim().split(/\s+/).slice(0, 2)
+        .map(w => w.charAt(0).toUpperCase()).join('') || '—';
+    }
+    function escapeHtmlUX(s) {
+      return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+    
+    /* ── Wiring ─────────────────────────────────────────────────────────
+       Wrap existing globals non-destructively so we don't duplicate their
+       logic — we just add the enhancement after they run. */
+    function initUxEnhancements() {
+      /* Live-bar animation: wrap recalc so after it runs we animate the bar. */
+      if (typeof window.recalc === 'function' && !window.recalc._uxWrapped) {
+        const origRecalc = window.recalc;
+        window.recalc = function(...args) {
+          const r = origRecalc.apply(this, args);
+          ['lb-benefit','lb-roi','lb-npv3','lb-npv5'].forEach(id => {
+            const e = document.getElementById(id);
+            if (e) animateValue(e, id, e.textContent);
+          });
+          updateContextHeader();
+          return r;
+        };
+        window.recalc._uxWrapped = true;
+      }
+      /* Save status: wrap saveScenario to stamp the save time on success. */
+      if (typeof window.saveScenario === 'function' && !window.saveScenario._uxSaveWrapped) {
+        const origSave = window.saveScenario;
+        window.saveScenario = async function(...args) {
+          const r = await origSave.apply(this, args);
+          markSaved();
+          return r;
+        };
+        window.saveScenario._uxSaveWrapped = true;
+      }
+      bindRangeChecks();
+      updateContextHeader();
+      if (typeof initKeyboardShortcuts === 'function') initKeyboardShortcuts();
+      if (typeof maybeShowOnboarding === 'function') maybeShowOnboarding();
+      ['companyName','scenarioName'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el && !el._ctxBound) { el.addEventListener('input', updateContextHeader); el._ctxBound = true; }
+      });
+    }
+    
+    if (typeof window !== 'undefined') {
+      window.updateContextHeader = updateContextHeader;
+      window.initUxEnhancements = initUxEnhancements;
+      window.checkFieldRange = checkFieldRange;
+    }
+    
+    /* ═══════════════════════════════════════════════════════════════════
+       Batch 2 — Undo toasts + loading/empty states
+       ═══════════════════════════════════════════════════════════════════ */
+    
+    /* ── Undo toast ─────────────────────────────────────────────────────
+       Replaces jarring confirm() dialogs for destructive actions. The action
+       is DEFERRED for the undo window; if the user clicks Undo it never runs.
+       Usage: undoableAction('Deleted "Acme"', () => actuallyDelete(), () => refreshUI());
+         - message: what happened (past tense)
+         - commit:  the real (destructive) action, run only if not undone
+         - onUndo:  optional UI restore if the user cancels
+         - delay:   ms window (default 6000) */
+    function undoableAction(message, commit, onUndo, delay) {
+      delay = delay || 6000;
+      let undone = false;
+      const host = ensureToastHost();
+      const toast = document.createElement('div');
+      toast.className = 'undo-toast';
+      toast.innerHTML = `<span class="undo-msg"></span>
+        <button class="undo-btn">Undo</button>
+        <button class="undo-x" aria-label="Dismiss"><span aria-hidden="true">×</span></button>`;
+      toast.querySelector('.undo-msg').textContent = message;
+      host.appendChild(toast);
+      requestAnimationFrame(() => toast.classList.add('show'));
+    
+      let timer = setTimeout(finish, delay);
+      function finish() {
+        if (undone) return;
+        clearTimeout(timer);
+        toast.classList.remove('show');
+        setTimeout(() => toast.remove(), 250);
+        try { commit(); } catch (e) { console.error('undoable commit error:', e.message); }
+      }
+      function cancel() {
+        undone = true;
+        clearTimeout(timer);
+        toast.classList.remove('show');
+        setTimeout(() => toast.remove(), 250);
+        if (typeof onUndo === 'function') { try { onUndo(); } catch (e) {} }
+      }
+      toast.querySelector('.undo-btn').addEventListener('click', cancel);
+      toast.querySelector('.undo-x').addEventListener('click', finish);
+    }
+    function ensureToastHost() {
+      let host = document.getElementById('undoToastHost');
+      if (!host) {
+        host = document.createElement('div');
+        host.id = 'undoToastHost';
+        host.className = 'undo-toast-host';
+        document.body.appendChild(host);
+      }
+      return host;
+    }
+    
+    /* ── Loading + empty states ─────────────────────────────────────────
+       Small helpers so async lists show a spinner while loading and a
+       friendly guide when empty, instead of a blank gap. */
+    function renderLoadingState(el, label) {
+      if (!el) return;
+      el.innerHTML = `<div class="ux-loading"><span class="ux-spinner"></span>${escapeHtmlUX(label || 'Loading…')}</div>`;
+    }
+    function renderEmptyState(el, opts) {
+      if (!el) return;
+      opts = opts || {};
+      const icon = opts.icon || '📄';
+      const title = escapeHtmlUX(opts.title || 'Nothing here yet');
+      const sub = escapeHtmlUX(opts.sub || '');
+      const action = opts.actionLabel && opts.onAction
+        ? `<button class="btn btn-primary btn-sm ux-empty-action">${escapeHtmlUX(opts.actionLabel)}</button>` : '';
+      el.innerHTML = `<div class="ux-empty">
+          <div class="ux-empty-icon">${icon}</div>
+          <div class="ux-empty-title">${title}</div>
+          ${sub ? `<div class="ux-empty-sub">${sub}</div>` : ''}
+          ${action}
+        </div>`;
+      if (opts.onAction) {
+        const btn = el.querySelector('.ux-empty-action');
+        if (btn) btn.addEventListener('click', opts.onAction);
+      }
+    }
+    
+    if (typeof window !== 'undefined') {
+      window.undoableAction = undoableAction;
+      window.renderLoadingState = renderLoadingState;
+      window.renderEmptyState = renderEmptyState;
+    }
+    
+    /* ═══════════════════════════════════════════════════════════════════
+       Batch 3 — keyboard shortcuts, guided onboarding, presentation mode
+       ═══════════════════════════════════════════════════════════════════ */
+    
+    /* ── Keyboard shortcuts ─────────────────────────────────────────────
+       Power-user navigation. "g then <key>" jumps tabs; Cmd/Ctrl+S saves;
+       "?" shows the shortcut sheet. Ignored while typing in a field. */
+    const KB_TAB_MAP = { c:'calc', d:'disc', e:'exec', s:'saved', m:'map', k:'stake', a:'analytics', h:'help' };
+    let _gPending = false, _gTimer = null;
+    function initKeyboardShortcuts() {
+      if (window._kbBound) return; window._kbBound = true;
+      document.addEventListener('keydown', (e) => {
+        const t = e.target;
+        const typing = t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable);
+        /* Cmd/Ctrl+S → save (works even while typing) */
+        if ((e.metaKey || e.ctrlKey) && (e.key === 's' || e.key === 'S')) {
+          e.preventDefault();
+          if (typeof saveScenario === 'function') saveScenario();
+          return;
+        }
+        /* Cmd/Ctrl+N → new scenario */
+        if ((e.metaKey || e.ctrlKey) && (e.key === 'n' || e.key === 'N')) {
+          e.preventDefault();
+          if (typeof clearForm === 'function') { switchTab('calc'); clearForm(); }
+          return;
+        }
+        /* Cmd/Ctrl+T → template picker */
+        if ((e.metaKey || e.ctrlKey) && (e.key === 't' || e.key === 'T')) {
+          e.preventDefault();
+          if (typeof showTemplatePicker === 'function') showTemplatePicker();
+          return;
+        }
+        /* Cmd/Ctrl+P → download PDF (override browser print) */
+        if ((e.metaKey || e.ctrlKey) && (e.key === 'p' || e.key === 'P')) {
+          e.preventDefault();
+          if (typeof downloadPDF === 'function') downloadPDF();
+          return;
+        }
+        if (typing) return;
+        /* "?" → show shortcuts */
+        if (e.key === '?') { e.preventDefault(); showShortcutSheet(); return; }
+        /* Escape closes the shortcut sheet */
+        if (e.key === 'Escape') { const s=document.getElementById('kbSheet'); if(s) s.remove(); }
+        /* "g" then tab-letter → jump */
+        if (e.key === 'g' && !_gPending) {
+          _gPending = true;
+          clearTimeout(_gTimer);
+          _gTimer = setTimeout(() => { _gPending = false; }, 1200);
+          return;
+        }
+        if (_gPending) {
+          _gPending = false; clearTimeout(_gTimer);
+          const tab = KB_TAB_MAP[e.key.toLowerCase()];
+          if (tab && typeof switchTab === 'function') { e.preventDefault(); switchTab(tab); }
+        }
+      });
+    }
+    function showShortcutSheet() {
+      if (document.getElementById('kbSheet')) return;
+      const rows = [
+        ['g → c', 'Calculator'], ['g → d', 'Discovery guide'],
+        ['g → e', 'Executive view'], ['g → s', 'Saved scenarios'],
+        ['g → m', 'Stakeholder map'], ['g → a', 'Analytics'],
+        ['⌘/Ctrl+S', 'Save scenario'],
+        ['⌘/Ctrl+N', 'New scenario'],
+        ['⌘/Ctrl+T', 'Start from template'],
+        ['⌘/Ctrl+P', 'Download PDF'],
+        ['?', 'Show this help'],
+        ['Esc', 'Close any modal']
+      ];
+      const modal = document.createElement('div');
+      modal.className = 'modal-overlay'; modal.id = 'kbSheet';
+      modal.setAttribute('role','dialog'); modal.setAttribute('aria-modal','true'); modal.setAttribute('aria-label','Keyboard shortcuts');
+      modal.innerHTML = `<div class="modal" style="max-width:420px;">
+        <div class="modal-title">Keyboard shortcuts</div>
+        <table class="kb-table">${rows.map(([k,d]) => `<tr><td><kbd>${k}</kbd></td><td>${d}</td></tr>`).join('')}</table>
+        <div class="modal-actions"><button class="btn btn-ghost" onclick="document.getElementById('kbSheet').remove()">Close</button></div>
+      </div>`;
+      modal.addEventListener('click', (e) => { if (e.target === modal) modal.remove(); });
+      document.body.appendChild(modal);
+    }
+    
+    /* ── Guided first-business-case onboarding ──────────────────────────
+       A dismissible, step-by-step highlight shown to a rep who has no saved
+       scenarios yet. Uses a simple in-page coach panel (not intrusive modals).
+       Dismissal is remembered in sessionStorage for the session only. */
+    function maybeShowOnboarding() {
+      const user=window.ciAuth?.getUser?.();
+      if(!user||!window._scenarioLoadResolved)return;
+      const preferenceKey=`ci_onboarding_done:${user.id||user.username||'user'}`;
+      try { if (localStorage.getItem(preferenceKey) === '1') return; } catch (e) {}
+      if(document.querySelector('.pane.active')?.id!=='tab-calc')return;
+      /* Only for genuinely new users: no saved scenarios. */
+      const noScenarios = Array.isArray(savedScenarios) && savedScenarios.length === 0;
+      if (!noScenarios) return;
+      if (document.getElementById('onboardCoach')) return;
+      const roleKeys=[user.role,...(user.roles||[]),...(user.roleKeys||[])]
+        .map(x=>String(typeof x==='object'?(x.key||x.name||''):x||'').trim().toLowerCase().replace(/\s+/g,'_'))
+        .map(x=>x==='solution_engineer'?'se':x);
+      const solutionFitOnly=roleKeys.includes('se')&&!roleKeys.some(x=>['rep','admin','sales_manager','sales_leader'].includes(x));
+      const coach = document.createElement('div');
+      coach.id = 'onboardCoach';
+      coach.className = 'onboard-coach';
+      coach.innerHTML = solutionFitOnly ? `
+        <button class="onboard-close" aria-label="Dismiss"><span aria-hidden="true">×</span></button>
+        <div class="onboard-title">👋 Welcome — start with Solution Fit</div>
+        <ol class="onboard-steps">
+          <li><strong>Find an existing customer</strong> — open Solution Fit and search any active customer or sales rep.</li>
+          <li><strong>Create or continue the assessment</strong> — select the customer and review its product, ERP, applications, and gaps.</li>
+          <li><strong>Save the governed Solution Fit</strong> — the customer owner remains unchanged and your work stays scoped to Solution Fit.</li>
+        </ol>
+        <div class="onboard-actions">
+          <button class="btn btn-primary btn-sm" id="onboardStart">Create or Continue Solution Fit</button>
+          <button class="btn btn-ghost btn-sm" id="onboardSkip">Skip for now</button>
+        </div>` : `
+        <button class="onboard-close" aria-label="Dismiss"><span aria-hidden="true">×</span></button>
+        <div class="onboard-title">👋 Welcome — let's build your first business case</div>
+        <ol class="onboard-steps">
+          <li><strong>Pick a customer</strong> — start on the Calculator; choose or create the company you're building for.</li>
+          <li><strong>Enter what you know</strong> — the ROI updates live as you type. Send a discovery link to have the prospect fill in the rest.</li>
+          <li><strong>Review the Executive View</strong> — the CFO-ready narrative and numbers.</li>
+          <li><strong>Share &amp; track</strong> — send a trackable business-case link and see when they open it.</li>
+        </ol>
+        <div class="onboard-actions">
+          <button class="btn btn-primary btn-sm" id="onboardStart">Start with a customer</button>
+          <button class="btn btn-ghost btn-sm" id="onboardSkip">Skip for now</button>
+        </div>`;
+      document.body.appendChild(coach);
+      const onEscape=e=>{if(e.key==='Escape')done();};
+      const done = () => { try { localStorage.setItem(preferenceKey,'1'); } catch(e){} document.removeEventListener('keydown',onEscape);coach.remove(); };
+      coach.querySelector('.onboard-close').addEventListener('click', done);
+      coach.querySelector('#onboardSkip').addEventListener('click', done);
+      coach.querySelector('#onboardStart').addEventListener('click', () => {
+        done();
+        if (typeof switchTab === 'function') switchTab(solutionFitOnly?'solfit':'calc');
+        if (!solutionFitOnly&&typeof showCustomerGate === 'function') showCustomerGate();
+        if (solutionFitOnly)setTimeout(()=>document.getElementById('sfCustomerSearch')?.focus(),0);
+      });
+      document.addEventListener('keydown',onEscape);
+    }
+    
+    /* ── Presentation mode (tablet demo) for Executive View ─────────────
+       Toggles a larger-type, cleaner layout for live demos. Adds a body
+       class the CSS keys off, and a floating exit control. */
+    function togglePresentationMode() {
+      const on = document.body.classList.toggle('presentation-mode');
+      let exit = document.getElementById('presExit');
+      if (on) {
+        if (typeof switchTab === 'function') switchTab('exec');
+        if (!exit) {
+          exit = document.createElement('button');
+          exit.id = 'presExit'; exit.className = 'pres-exit';
+          exit.innerHTML = 'Exit presentation';
+          exit.addEventListener('click', togglePresentationMode);
+          document.body.appendChild(exit);
+        }
+        exit.style.display = 'block';
+      } else if (exit) { exit.style.display = 'none'; }
+    }
+    
+    if (typeof window !== 'undefined') {
+      window.initKeyboardShortcuts = initKeyboardShortcuts;
+      window.showShortcutSheet = showShortcutSheet;
+      window.maybeShowOnboarding = maybeShowOnboarding;
+      window.togglePresentationMode = togglePresentationMode;
+    }
+    
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (/workspace/scratch/539642732d42/rc3_work/test/v6957-rc4-calculator-save.test.js:106:10)
+    Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+    Test.run (node:internal/test_runner/test:1432:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+    Test.postRun (node:internal/test_runner/test:1572:19)
+    Test.run (node:internal/test_runner/test:1497:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 1
+# fail 12
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 272.649068

@@ -1,3 +1,14 @@
+# v6.9.57-UI2 local certification
+
+Review the current local gate results and `certification/ui2/QA_RESULTS_v6.9.57-UI2.md` for the corrected ROI Assumptions & Results report. The Product Owner deploys and verifies the exact build on Render. Earlier release records follow.
+
+---
+
+# v6.9.57-UI1 local certification
+
+The supplied UI1 candidate and the approved Rep Confirmed key casts passed mandatory local checks. See [local certification](certification/ui1/rep-confirm-local/UI1_REP_CONFIRMED_LOCAL_CERTIFICATION.md) and the current machine evidence in the archive root. The earlier candidate status below is historical. Deployment and live Render validation remain with the Product Owner.
+
+---
 # v6.9.57 release readiness
 
 Review the exact local results in `QA_RESULTS_v6.9.57.md` and `RELEASE_GATE_RESULTS_v6.9.57.json` before deploying. Live Render certification remains pending. Complete `POST_DEPLOYMENT_RENDER_CHECKLIST_v6.9.57.md` on the deployed Git commit, including Anthropic logs for both Christie modes, upload/download and PS Turnover on R2, and the exact historically reported presentation and Solution Fit sequences. The separate genuine Sales Leader-only authorization initiative remains deferred. The Product Owner assigns production readiness.

@@ -1,0 +1,416 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> cloud-inventory-roi-builder@6.9.57 pretest
+> node --test test/v6957-portfolio-coach.test.js test/v6956-my-deals.test.js test/v6955-buyer-evidence-requirements.test.js test/v6954-buyer-evidence-proposal-alignment.test.js test/v6953-jpp-date-boundary.test.js test/v6952-jpp-date-only.test.js test/v6951-jpp-capability.test.js test/v6950-production-integrity.test.js test/v6949-solution-fit-header-sync.test.js test/v6948-executive-narrative-authority.test.js test/v6947-corrective-release.test.js test/v6946-release-stabilization.test.js test/v6945-ps-turnover-evidence-integration.test.js
+
+node:internal/modules/cjs/loader:1580
+  throw err;
+  ^
+
+Error: Cannot find module 'archiver'
+Require stack:
+- /workspace/scratch/539642732d42/rc3_baseline/src/exports/solution-fit-turnover-package.js
+- /workspace/scratch/539642732d42/rc3_baseline/test/v6945-ps-turnover-evidence-integration.test.js
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1576:15)
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1118:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1142:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1169:12)
+    at Module._load (node:internal/modules/cjs/loader:1343:5)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.require (node:internal/modules/cjs/loader:1686:12)
+    at require (node:internal/modules/helpers:157:16)
+    at Object.<anonymous> (/workspace/scratch/539642732d42/rc3_baseline/src/exports/solution-fit-turnover-package.js:9:18)
+    at Module._compile (node:internal/modules/cjs/loader:1941:14) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    '/workspace/scratch/539642732d42/rc3_baseline/src/exports/solution-fit-turnover-package.js',
+    '/workspace/scratch/539642732d42/rc3_baseline/test/v6945-ps-turnover-evidence-integration.test.js'
+  ]
+}
+
+Node.js v24.24.0
+✖ test/v6945-ps-turnover-evidence-integration.test.js (254.499326ms)
+✔ REG-6945-01 canonical saved narrative is identical across editor, Executive and Proposal formats (503.563687ms)
+✔ REG-6945-02 package catalog identity excludes governed package rows but preserves true custom rows (4.596605ms)
+✔ REG-6945-03 governed question IDs reconcile for Field Inventory on and off (19.405418ms)
+✔ REG-6945-04 completed evidence leaves the local queue and cannot be uploaded again (0.679214ms)
+✔ REG-6945-05 legacy scenario financial summary preserves authoritative values and null semantics (2.197605ms)
+✔ REG-6945-06 structured application labels remove only duplicate semantic tokens (0.31831ms)
+✔ REG-6945-D1 Deal Coach timeout keeps deterministic fallback and always exits loading (3.470637ms)
+✔ REG-6947-01 absent, populated, cleared and restored narrative states remain independent (9.294974ms)
+✔ REG-6947-02 real narrative route preserves omitted siblings and returns authoritative canonical state (1.177617ms)
+✔ REG-6947-02A cleared narrative has identical semantics in every Executive and Proposal format (491.495619ms)
+✔ REG-6947-03 custom application modal replaces prompt and preserves stable non-standard identity (6.751977ms)
+✔ REG-6947-04 assigned Primary SE remains visible when absent from viewer-selectable options (2.02837ms)
+✔ REG-6947-05 corrective scope preserves ROI, evidence and authorization authorities (4.274508ms)
+executive_model.requested {
+  scenarioId: 'A',
+  requestGeneration: 1,
+  outputType: 'executive_view',
+  requestId: 'exec-mxp7xxp5-1'
+}
+executive_model.requested {
+  scenarioId: 'A',
+  requestGeneration: 2,
+  outputType: 'executive_view',
+  requestId: 'exec-mxp7xxp6-2'
+}
+executive_model.accepted {
+  scenarioId: 'A',
+  scenarioVersion: 8,
+  narrativeRevision: 'n-2',
+  modelRevision: 'm-2',
+  requestId: 'exec-mxp7xxp6-2'
+}
+executive_model.discarded {
+  scenarioId: 'A',
+  requestGeneration: 1,
+  activeGeneration: 2,
+  requestId: 'exec-mxp7xxp5-1',
+  reason: 'stale_identity_or_revision'
+}
+executive_model.requested {
+  scenarioId: 'A',
+  requestGeneration: 1,
+  outputType: 'executive_view',
+  requestId: 'exec-mxp7xxpa-1'
+}
+executive_model.discarded {
+  scenarioId: 'A',
+  requestGeneration: 1,
+  activeGeneration: 1,
+  requestId: 'exec-mxp7xxpa-1',
+  reason: 'stale_identity_or_revision'
+}
+executive_model.requested {
+  scenarioId: 'A',
+  requestGeneration: 1,
+  outputType: 'executive_view',
+  requestId: 'exec-mxp7xxpc-1'
+}
+executive_model.client_failed {
+  scenarioId: 'A',
+  requestGeneration: 1,
+  requestId: 'exec-mxp7xxpc-1',
+  message: 'offline'
+}
+✔ REG-6948-01 server model distinguishes omitted, set, explicit clear, restore and stale legacy in twelve authority cases (19.679992ms)
+✔ REG-6948-02 Executive Web has one server-model request and no browser narrative authority (2.721816ms)
+✔ REG-6948-03 same-scenario out-of-order response is discarded and cannot overwrite the accepted model (5.523894ms)
+✔ REG-6948-04 scenario switch, network failure, BFCache and multi-tab invalidation fail closed (7.487647ms)
+✔ REG-6948-05 cleared canonical narrative is identical in Web, PDF, DOCX, PPTX and Proposal outputs (523.184729ms)
+✔ REG-6948-05B restored canonical narrative is identical in Web, PDF, DOCX, PPTX and Proposal outputs (196.937782ms)
+✔ REG-6948-06 endpoint, save reconciliation and compatibility contracts are permanent (2.536166ms)
+✔ SOLFIT-6949-01 one scope selector drives ERP and application-count semantics (8.7753ms)
+✔ SOLFIT-6949-02 save response returns normalized authoritative Solution Fit data (0.646275ms)
+✔ SOLFIT-6949-03 production UI reconciles one model after server success and rolls back on failure (2.503057ms)
+✖ SOLFIT-6949-04 actual browser renders immediate header/body/progress parity and failure rollback (317.081304ms)
+✔ one active attachment definition excludes pending, failed and removed evidence (2.36643ms)
+✔ ROI integration fixture declares the authoritative v2.8 model (0.381306ms)
+✔ JPP edit capability is server-owned and direct mutations check it (0.491853ms)
+✔ Sensitivity fails closed without an authorized saved scenario (0.627426ms)
+✔ Solution Fit selector and opened record use the same readiness projection (1.764152ms)
+✔ Buyer Evidence separates percentage meaning from mandatory stage gates (1.92233ms)
+✔ Executive Word uses the shared deadline and restores the button in finally (2.123864ms)
+✔ Executive Word production adapter succeeds once under rapid repeat and restores its control (13.188468ms)
+✔ Executive Word production adapter handles server failure and permits a clean retry (2.169664ms)
+✔ Executive Word hung request times out, restores its control and remains retryable (3.012154ms)
+✔ opportunity ownership label consumes explicit server ownership and supports multi-role users (0.41076ms)
+✔ blocked Stakeholder export raises a warning rather than success feedback (0.893328ms)
+✔ non-owner DOM capability survives render, refresh, readiness transitions and reload (9.010884ms)
+✔ non-owner active-link Rotate and Revoke remain disabled while review actions remain available (3.470165ms)
+✔ owner prospect-link controls follow saved readiness without changing owner edit capability (5.407709ms)
+✔ owner can Rotate and Revoke an eligible saved link (3.072416ms)
+✖ real JPP mutation routes deny non-owner share, revoke, update and delete with zero mutation (2.291197ms)
+✖ real JPP routes preserve owner share and revoke behavior (0.799747ms)
+✔ canonical date-only formatter validates calendar components without rollover (24.012127ms)
+✔ formatter and actual All Plans/editor behavior remain stable across timezone matrix (747.543286ms)
+✔ All Plans and editor preserve one calendar day for owner, read-only and multi-role viewers (46.893533ms)
+✔ editor capture preserves the governed date-only value without storage compensation (2.115211ms)
+✔ empty and invalid target dates keep the approved no-target-date presentation (5.958961ms)
+✔ JPP browser surfaces load one canonical helper before their production consumers (4.75848ms)
+✖ actual pg default fixture is Date-shaped before the application boundary correction (172.491625ms)
+✖ application pg DATE parser returns the exact calendar string and never a Date instance (175.196936ms)
+✔ shared server and browser date-only contracts are calendar-safe across edge cases (29.115883ms)
+✔ date-only display is identical in the required timezone matrix (568.786649ms)
+✔ actual internal and customer PDFs contain the governed date and no timestamp leak (129.054206ms)
+✔ actual internal and customer PPTX OOXML contain the governed date with year (81.12531ms)
+✔ JPP production consumers use canonical date-only contracts without masking or truncation (1.088031ms)
+node:internal/modules/cjs/loader:1580
+  throw err;
+  ^
+
+Error: Cannot find module 'pg'
+Require stack:
+- /workspace/scratch/539642732d42/rc3_baseline/src/db.js
+- /workspace/scratch/539642732d42/rc3_baseline/src/shared/stage-readiness-service.js
+- /workspace/scratch/539642732d42/rc3_baseline/test/v6954-buyer-evidence-proposal-alignment.test.js
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1576:15)
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1118:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1142:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1169:12)
+    at Module._load (node:internal/modules/cjs/loader:1343:5)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.require (node:internal/modules/cjs/loader:1686:12)
+    at require (node:internal/modules/helpers:157:16)
+    at Object.<anonymous> (/workspace/scratch/539642732d42/rc3_baseline/src/db.js:7:25)
+    at Module._compile (node:internal/modules/cjs/loader:1941:14) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    '/workspace/scratch/539642732d42/rc3_baseline/src/db.js',
+    '/workspace/scratch/539642732d42/rc3_baseline/src/shared/stage-readiness-service.js',
+    '/workspace/scratch/539642732d42/rc3_baseline/test/v6954-buyer-evidence-proposal-alignment.test.js'
+  ]
+}
+
+Node.js v24.24.0
+✖ test/v6954-buyer-evidence-proposal-alignment.test.js (154.907626ms)
+✔ all 28 active requirements have exactly one authoritative proof type and the configured stage (4.488211ms)
+✔ commercial customer evidence completes without proposalDraft and an artifact alone cannot complete it (12.836376ms)
+✔ proposal alignment still completes from qualifying evidence without a Proposal artifact (1.059218ms)
+✔ adaptive field matrix renders only governed criterion fields (0.412973ms)
+✔ derived requirement drawer has no evidence form and routes to its authoritative source (5.638687ms)
+✔ Solution Fit derived requirement exposes source state without a redundant evidence form (3.086707ms)
+✔ hybrid implementation separates complete customer evidence from the exact incomplete prerequisite (7.183678ms)
+✔ hybrid implementation completes only when both evidence and Solution Fit are complete (1.083956ms)
+✔ stakeholder hybrid exposes the mapped and engaged prerequisite (1.110865ms)
+✔ new and existing evidence use Save and Update terminology while confirmation remains an independent attribute (3.312798ms)
+✔ completed evidence opens in compact summary mode and offers deliberate edit and next-incomplete actions (1.999186ms)
+✔ recent evidence is opportunity-scoped input, excludes the current criterion and only provides prefill choices (0.597822ms)
+✔ historical saved evidence remains readable and is surfaced for repair when current transparent fields are missing (0.426614ms)
+✔ production browser consumes server projection and preserves independent stage gates (0.487075ms)
+node:internal/modules/cjs/loader:1580
+  throw err;
+  ^
+
+Error: Cannot find module 'pg'
+Require stack:
+- /workspace/scratch/539642732d42/rc3_baseline/src/db.js
+- /workspace/scratch/539642732d42/rc3_baseline/src/shared/stage-readiness-service.js
+- /workspace/scratch/539642732d42/rc3_baseline/src/shared/deal-health.js
+- /workspace/scratch/539642732d42/rc3_baseline/test/v6956-my-deals.test.js
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1576:15)
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1118:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1142:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1169:12)
+    at Module._load (node:internal/modules/cjs/loader:1343:5)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.require (node:internal/modules/cjs/loader:1686:12)
+    at require (node:internal/modules/helpers:157:16)
+    at Object.<anonymous> (/workspace/scratch/539642732d42/rc3_baseline/src/db.js:7:25)
+    at Module._compile (node:internal/modules/cjs/loader:1941:14) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    '/workspace/scratch/539642732d42/rc3_baseline/src/db.js',
+    '/workspace/scratch/539642732d42/rc3_baseline/src/shared/stage-readiness-service.js',
+    '/workspace/scratch/539642732d42/rc3_baseline/src/shared/deal-health.js',
+    '/workspace/scratch/539642732d42/rc3_baseline/test/v6956-my-deals.test.js'
+  ]
+}
+
+Node.js v24.24.0
+✖ test/v6956-my-deals.test.js (177.226263ms)
+node:internal/modules/cjs/loader:1580
+  throw err;
+  ^
+
+Error: Cannot find module 'pg'
+Require stack:
+- /workspace/scratch/539642732d42/rc3_baseline/src/db.js
+- /workspace/scratch/539642732d42/rc3_baseline/src/shared/portfolio-coach-service.js
+- /workspace/scratch/539642732d42/rc3_baseline/test/v6957-portfolio-coach.test.js
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1576:15)
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1118:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1142:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1169:12)
+    at Module._load (node:internal/modules/cjs/loader:1343:5)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.require (node:internal/modules/cjs/loader:1686:12)
+    at require (node:internal/modules/helpers:157:16)
+    at Object.<anonymous> (/workspace/scratch/539642732d42/rc3_baseline/src/db.js:7:25)
+    at Module._compile (node:internal/modules/cjs/loader:1941:14) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    '/workspace/scratch/539642732d42/rc3_baseline/src/db.js',
+    '/workspace/scratch/539642732d42/rc3_baseline/src/shared/portfolio-coach-service.js',
+    '/workspace/scratch/539642732d42/rc3_baseline/test/v6957-portfolio-coach.test.js'
+  ]
+}
+
+Node.js v24.24.0
+✖ test/v6957-portfolio-coach.test.js (232.715695ms)
+ℹ tests 73
+ℹ suites 0
+ℹ pass 64
+ℹ fail 9
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1724.372054
+
+✖ failing tests:
+
+test at test/v6945-ps-turnover-evidence-integration.test.js:1:1
+✖ test/v6945-ps-turnover-evidence-integration.test.js (254.499326ms)
+  'test failed'
+
+test at test/v6949-solution-fit-header-sync.test.js:58:1
+✖ SOLFIT-6949-04 actual browser renders immediate header/body/progress parity and failure rollback (317.081304ms)
+  AssertionError [ERR_ASSERTION]: /usr/bin/chromium: 9: [: 5225701376: unexpected operator
+  /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found
+  
+  
+  127 !== 0
+  
+      at TestContext.<anonymous> (/workspace/scratch/539642732d42/rc3_baseline/test/v6949-solution-fit-header-sync.test.js:64:12)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 127,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/v6951-jpp-capability.test.js:228:1
+✖ real JPP mutation routes deny non-owner share, revoke, update and delete with zero mutation (2.291197ms)
+  Error: Cannot find module 'express'
+  Require stack:
+  - /workspace/scratch/539642732d42/rc3_baseline/src/routes/maps.js
+  - /workspace/scratch/539642732d42/rc3_baseline/test/v6951-jpp-capability.test.js
+      at Module._resolveFilename (node:internal/modules/cjs/loader:1576:15)
+      at wrapResolveFilename (node:internal/modules/cjs/loader:1118:27)
+      at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1142:10)
+      at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1169:12)
+      at Module._load (node:internal/modules/cjs/loader:1343:5)
+      at Module._load (/workspace/scratch/539642732d42/rc3_baseline/test/v6951-jpp-capability.test.js:210:25)
+      at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+      at Module.require (node:internal/modules/cjs/loader:1686:12)
+      at require (node:internal/modules/helpers:157:16)
+      at Object.<anonymous> (/workspace/scratch/539642732d42/rc3_baseline/src/routes/maps.js:5:19) {
+    code: 'MODULE_NOT_FOUND',
+    requireStack: [ '/workspace/scratch/539642732d42/rc3_baseline/src/routes/maps.js', '/workspace/scratch/539642732d42/rc3_baseline/test/v6951-jpp-capability.test.js' ]
+  }
+
+test at test/v6951-jpp-capability.test.js:245:1
+✖ real JPP routes preserve owner share and revoke behavior (0.799747ms)
+  Error: Cannot find module 'express'
+  Require stack:
+  - /workspace/scratch/539642732d42/rc3_baseline/src/routes/maps.js
+  - /workspace/scratch/539642732d42/rc3_baseline/test/v6951-jpp-capability.test.js
+      at Module._resolveFilename (node:internal/modules/cjs/loader:1576:15)
+      at wrapResolveFilename (node:internal/modules/cjs/loader:1118:27)
+      at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1142:10)
+      at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1169:12)
+      at Module._load (node:internal/modules/cjs/loader:1343:5)
+      at Module._load (/workspace/scratch/539642732d42/rc3_baseline/test/v6951-jpp-capability.test.js:210:25)
+      at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+      at Module.require (node:internal/modules/cjs/loader:1686:12)
+      at require (node:internal/modules/helpers:157:16)
+      at Object.<anonymous> (/workspace/scratch/539642732d42/rc3_baseline/src/routes/maps.js:5:19) {
+    code: 'MODULE_NOT_FOUND',
+    requireStack: [ '/workspace/scratch/539642732d42/rc3_baseline/src/routes/maps.js', '/workspace/scratch/539642732d42/rc3_baseline/test/v6951-jpp-capability.test.js' ]
+  }
+
+test at test/v6953-jpp-date-boundary.test.js:34:1
+✖ actual pg default fixture is Date-shaped before the application boundary correction (172.491625ms)
+  AssertionError [ERR_ASSERTION]: node:internal/modules/cjs/loader:1580
+    throw err;
+    ^
+  
+  Error: Cannot find module 'pg'
+  Require stack:
+  - /workspace/scratch/539642732d42/rc3_baseline/[eval]
+      at Module._resolveFilename (node:internal/modules/cjs/loader:1576:15)
+      at wrapResolveFilename (node:internal/modules/cjs/loader:1118:27)
+      at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1142:10)
+      at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1169:12)
+      at Module._load (node:internal/modules/cjs/loader:1343:5)
+      at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+      at Module.require (node:internal/modules/cjs/loader:1686:12)
+      at require (node:internal/modules/helpers:157:16)
+      at [eval]:1:14
+      at runScriptInThisContext (node:internal/vm:219:10) {
+    code: 'MODULE_NOT_FOUND',
+    requireStack: [ '/workspace/scratch/539642732d42/rc3_baseline/[eval]' ]
+  }
+  
+  Node.js v24.24.0
+  
+  
+  1 !== 0
+  
+      at nodeProbe (/workspace/scratch/539642732d42/rc3_baseline/test/v6953-jpp-date-boundary.test.js:30:10)
+      at TestContext.<anonymous> (/workspace/scratch/539642732d42/rc3_baseline/test/v6953-jpp-date-boundary.test.js:35:20)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/v6953-jpp-date-boundary.test.js:41:1
+✖ application pg DATE parser returns the exact calendar string and never a Date instance (175.196936ms)
+  AssertionError [ERR_ASSERTION]: node:internal/modules/cjs/loader:1580
+    throw err;
+    ^
+  
+  Error: Cannot find module 'pg'
+  Require stack:
+  - /workspace/scratch/539642732d42/rc3_baseline/src/db.js
+  - /workspace/scratch/539642732d42/rc3_baseline/[eval]
+      at Module._resolveFilename (node:internal/modules/cjs/loader:1576:15)
+      at wrapResolveFilename (node:internal/modules/cjs/loader:1118:27)
+      at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1142:10)
+      at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1169:12)
+      at Module._load (node:internal/modules/cjs/loader:1343:5)
+      at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+      at Module.require (node:internal/modules/cjs/loader:1686:12)
+      at require (node:internal/modules/helpers:157:16)
+      at Object.<anonymous> (/workspace/scratch/539642732d42/rc3_baseline/src/db.js:7:25)
+      at Module._compile (node:internal/modules/cjs/loader:1941:14) {
+    code: 'MODULE_NOT_FOUND',
+    requireStack: [
+      '/workspace/scratch/539642732d42/rc3_baseline/src/db.js',
+      '/workspace/scratch/539642732d42/rc3_baseline/[eval]'
+    ]
+  }
+  
+  Node.js v24.24.0
+  
+  
+  1 !== 0
+  
+      at nodeProbe (/workspace/scratch/539642732d42/rc3_baseline/test/v6953-jpp-date-boundary.test.js:30:10)
+      at TestContext.<anonymous> (/workspace/scratch/539642732d42/rc3_baseline/test/v6953-jpp-date-boundary.test.js:42:20)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/v6954-buyer-evidence-proposal-alignment.test.js:1:1
+✖ test/v6954-buyer-evidence-proposal-alignment.test.js (154.907626ms)
+  'test failed'
+
+test at test/v6956-my-deals.test.js:1:1
+✖ test/v6956-my-deals.test.js (177.226263ms)
+  'test failed'
+
+test at test/v6957-portfolio-coach.test.js:1:1
+✖ test/v6957-portfolio-coach.test.js (232.715695ms)
+  'test failed'

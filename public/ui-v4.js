@@ -206,6 +206,7 @@
 
   var SYMBOLS = { USD: '$', GBP: '£', EUR: '€', AUD: 'A$', NZD: 'NZ$' };
   function currencySymbol() {
+    if (typeof window.calculatorInputCurrencySymbol === 'function') return window.calculatorInputCurrencySymbol();
     var sel = document.getElementById('currencySelect');
     return (sel && SYMBOLS[sel.value]) || '$';
   }

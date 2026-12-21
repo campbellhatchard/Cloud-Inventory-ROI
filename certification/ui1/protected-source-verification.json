@@ -1,0 +1,47 @@
+[
+  {
+    "path": "src",
+    "files": 116,
+    "identical": true
+  },
+  {
+    "path": "migrations",
+    "files": 46,
+    "identical": true
+  },
+  {
+    "path": "render.yaml",
+    "files": 1,
+    "identical": true
+  },
+  {
+    "path": "package-lock.json",
+    "files": 1,
+    "identical": true
+  },
+  {
+    "path": "public/portfolio-coach.js",
+    "files": 1,
+    "identical": true
+  },
+  {
+    "path": "public/portfolio-coach.css",
+    "files": 1,
+    "identical": true
+  },
+  {
+    "path": "public/app-context.js",
+    "files": 1,
+    "identical": true
+  },
+  {
+    "path": "public/versioning.js",
+    "files": 1,
+    "identical": true
+  },
+  {
+    "path": "public/solution-fit-evidence.js",
+    "files": 1,
+    "identical": true
+  }
+]

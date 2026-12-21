@@ -1,0 +1,19 @@
+{
+  "parentFiles": 1029,
+  "changed": [
+    "OUTPUT_RUNTIME_RESULTS_v6.9.57.json",
+    "POSTGRES_INTEGRATION_RESULTS_v6.9.57.json",
+    "R2_INTEGRATION_RESULTS_v6.9.57.json",
+    "RELEASE_GATE_RESULTS_v6.9.57.json",
+    "RELEASE_MANIFEST_v6.9.57.md",
+    "RELEASE_READINESS_v6.9.57.md",
+    "config/product-owner-baseline.json",
+    "release-lineage.json",
+    "src/shared/roi-assumptions-report.js",
+    "test/v6937-roi-assumptions-report.test.js"
+  ],
+  "production": [
+    "src/shared/roi-assumptions-report.js"
+  ],
+  "sourceSha": "41ba209ac61a2047f69d7dc5f50455b65bd38a8cf409e0008eafc45f603c1a80"
+}

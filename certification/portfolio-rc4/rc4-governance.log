@@ -1,0 +1,83 @@
+TAP version 13
+# Subtest: release runner includes every mandatory executable command
+ok 1 - release runner includes every mandatory executable command
+  ---
+  duration_ms: 1.04098
+  type: 'test'
+  ...
+# Subtest: release runner parses machine test evidence without turning unexecuted work into pass
+ok 2 - release runner parses machine test evidence without turning unexecuted work into pass
+  ---
+  duration_ms: 1.509867
+  type: 'test'
+  ...
+# Subtest: release runner consumes emitted per-output evidence instead of synthesizing pass results
+ok 3 - release runner consumes emitted per-output evidence instead of synthesizing pass results
+  ---
+  duration_ms: 0.516128
+  type: 'test'
+  ...
+# Subtest: verified release lineage is machine-readable and version-neutral governance is retained
+ok 4 - verified release lineage is machine-readable and version-neutral governance is retained
+  ---
+  duration_ms: 3.751687
+  type: 'test'
+  ...
+# Subtest: v6.9.4 Solution Fit cross-account scope and behavioral governance survive recovery
+ok 5 - v6.9.4 Solution Fit cross-account scope and behavioral governance survive recovery
+  ---
+  duration_ms: 0.636259
+  type: 'test'
+  ...
+# Subtest: Executive output and narrative governance survive recovery
+ok 6 - Executive output and narrative governance survive recovery
+  ---
+  duration_ms: 1.238607
+  type: 'test'
+  ...
+# Subtest: permanent test registry is present and includes Rep Confirmed
+ok 7 - permanent test registry is present and includes Rep Confirmed
+  ---
+  duration_ms: 1.192898
+  type: 'test'
+  ...
+# Subtest: browser narrative claims are server-normalized and immutable Prospect submission is authoritative
+ok 8 - browser narrative claims are server-normalized and immutable Prospect submission is authoritative
+  ---
+  duration_ms: 0.848229
+  type: 'test'
+  ...
+# Subtest: narrative normalization behavior rejects forged customer validation and recognizes an exact submitted answer
+not ok 9 - narrative normalization behavior rejects forged customer validation and recognizes an exact submitted answer
+  ---
+  duration_ms: 6.621075
+  type: 'test'
+  location: '/workspace/scratch/539642732d42/rc3_work/test/v696-lineage-recovery.test.js:9:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Cannot find module 'express'
+    Require stack:
+    - /workspace/scratch/539642732d42/rc3_work/src/routes/scenarios.js
+    - /workspace/scratch/539642732d42/rc3_work/test/v696-lineage-recovery.test.js
+  code: 'MODULE_NOT_FOUND'
+  stack: |-
+    Module._resolveFilename (node:internal/modules/cjs/loader:1576:15)
+    wrapResolveFilename (node:internal/modules/cjs/loader:1118:27)
+    defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1142:10)
+    resolveForCJSWithHooks (node:internal/modules/cjs/loader:1169:12)
+    Module._load (node:internal/modules/cjs/loader:1343:5)
+    wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    Module.require (node:internal/modules/cjs/loader:1686:12)
+    require (node:internal/modules/helpers:157:16)
+    Object.<anonymous> (/workspace/scratch/539642732d42/rc3_work/src/routes/scenarios.js:16:19)
+    Module._compile (node:internal/modules/cjs/loader:1941:14)
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 8
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 149.517352

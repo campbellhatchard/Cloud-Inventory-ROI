@@ -1,0 +1,21 @@
+{
+  "certification": "6.9.57-UI1",
+  "baseline": "cloud-inventory-roi-v6.9.57-UI1-certification-candidate.zip",
+  "fileCount": 1018,
+  "productionDiff": [
+    {
+      "file": "src/routes/scenarios.js",
+      "state": "changed",
+      "baseline": "BC64202ABAFA22C1CAB7F406DB1D162C6FECBCF8FE3ED297DC17CD7226A5E275",
+      "corrected": "3B8F7FCF6B6053096AEAB06FDD25775ADA597DF99CFB60BB720FC5BE5D3F1042"
+    }
+  ],
+  "otherDifferences": [
+    {
+      "file": "OUTPUT_RUNTIME_RESULTS_v6.9.57.json",
+      "state": "changed",
+      "baseline": "557B963EF930461FB807C0DDF278E01F7A89F0A76C3F96659193C08FEA5C7529",
+      "corrected": "50B51B37E0C5F39BF67F507844D4B0994113BEE3854427AE8104E4C46AF2A486"
+    }
+  ]
+}

@@ -47,6 +47,41 @@ test('overlap treatment is model-owned, explained and reconciled exactly',()=>{
  assert.equal(report.authority.reconciledAnnualBenefit,true);
 });
 
+test('Contract Economics and carrying-cost explanations use the saved model in Web and PDF',()=>{
+ const models=[[27,'ROI Model v2.7 (legacy saved scenario)',/ROI Model v2\.8/],[28,'ROI Model v2.8',/ROI Model v2\.7/]];
+ for(const [modelVersion,expectedLabel,otherModel] of models){
+  for(const invTurnsCurrent of [0,2.2]){
+   const source=fixture('GBP',{modelVersion,invTurnsCurrent});
+   const before=structuredClone(source);
+   const {report,story}=buildRoiAssumptionsReportBundle(source);
+   const adjustment=story.authoritativeRoi.overlapAdjustments.find(row=>row.pool==='inventory_carrying');
+   assert.equal(adjustment.removedValue>0,invTurnsCurrent>0);
+   assert.equal(report.identity.modelVersion,modelVersion);
+   assert.equal(report.authority.roiModel,expectedLabel);
+   const contractInputs=report.inputs.filter(row=>row.usedIn.includes('Contract Economics'));
+   assert.equal(contractInputs.length,8);
+   for(const row of contractInputs){
+    assert.ok(row.calculationBasis.includes(expectedLabel),row.calculationBasis);
+    assert.doesNotMatch(row.calculationBasis,otherModel);
+   }
+   const carrying=report.drivers.find(row=>row.label==='Inventory carrying benefit');
+   assert.ok(carrying.overlapNote.includes(expectedLabel),carrying.overlapNote);
+   assert.doesNotMatch(carrying.overlapNote,otherModel);
+   assert.equal(carrying.annualBenefit,adjustment.countedValue);
+   assert.equal(report.summary.annualCustomerBenefit,story.authoritativeRoi.annualBenefit);
+   assert.deepEqual(source,before,'Rendering must preserve the saved scenario and provenance');
+   const html=renderer.buildRoiAssumptionsHtml(report,{audience:'customer',brand});
+   assert.ok(html.includes(contractInputs[0].calculationBasis));
+   assert.ok(html.includes(carrying.overlapNote));
+   const pdf=buildRoiAssumptionsPdf(report,{audience:'customer'});
+   const pdfText=Array.from(pdf.toString('latin1').matchAll(/ Td \(((?:\\.|[^\\)])*)\) Tj ET/g),match=>match[1].replace(/\\([()])/g,'$1')).join(' ');
+   assert.equal(pdf.subarray(0,4).toString(),'%PDF');
+   assert.ok(pdfText.includes(`ROI authority: ${expectedLabel}`));
+   assert.ok(pdfText.includes(`Overlap treatment: ${carrying.overlapNote}`));
+  }
+ }
+});
+
 test('legacy saved scenarios retain their original economics and expose every active driver input',()=>{
  const source=fixture('USD',{modelVersion:27,revenue:200000000,otifBaseline:96,otifTarget:98,mOtif:.10,lostSalesYr:0,contributionMarginPct:.25}),report=buildRoiAssumptionsReportModel(source),story=buildExecutiveValueStory(source,{includeAuthoritativeCalculation:true}),roi=story.authoritativeRoi;
  assert.equal(report.authority.roiModel,'ROI Model v2.7 (legacy saved scenario)');

@@ -1,0 +1,27 @@
+{
+  "passed": 2,
+  "failed": 0,
+  "skipped": 0,
+  "results": [
+    {
+      "modelVersion": 27,
+      "result": "PASS",
+      "modelLabel": "ROI Model v2.7 (legacy saved scenario)",
+      "contractInputs": 2,
+      "overlapNote": "Included once in total modeled benefit under ROI Model v2.7 (legacy saved scenario) overlap controls.",
+      "annualBenefit": 6000,
+      "pdfBytes": 27275,
+      "scenarioPreserved": true
+    },
+    {
+      "modelVersion": 28,
+      "result": "PASS",
+      "modelLabel": "ROI Model v2.8",
+      "contractInputs": 2,
+      "overlapNote": "Included once in total modeled benefit under ROI Model v2.8 overlap controls.",
+      "annualBenefit": 6000,
+      "pdfBytes": 27003,
+      "scenarioPreserved": true
+    }
+  ]
+}

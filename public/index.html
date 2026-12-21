@@ -401,7 +401,7 @@
           <div class="field"><label title="Scanners, mobile devices, printers">Hardware — scanners &amp; devices ($)</label><input type="text" inputmode="numeric" id="hwCost" placeholder="e.g. 30,000" oninput="recalc()" min="0"/></div>
         </div>
         <div class="field"><label title="End-user training and change management">Training &amp; change management ($)</label><input type="text" inputmode="numeric" id="trainCost" placeholder="e.g. 10,000" oninput="recalc()" min="0"/></div>
-        <div class="otc-total"><span class="label">Total one-time cost</span><span class="value" id="totalOTC">$0</span></div>
+        <div class="otc-total"><span class="label">Total one-time cost</span><span class="value" id="totalOTC"><span data-scenario-currency-symbol>$</span>0</span></div>
       </div>
 
       <div class="card">
@@ -426,7 +426,7 @@
             <span class="field-badge field-badge-primary">ROI starts at go-live</span>
           </label>
           <input type="number" id="implMonths" value="3" oninput="recalc()" min="0" max="18" step="1"/>
-          <div class="field-hint" id="implHint">ROI begins when the project is delivered. Benefits during implementation = $0.</div>
+          <div class="field-hint" id="implHint">ROI begins when the project is delivered. Benefits during implementation = <span data-scenario-currency-symbol>$</span>0.</div>
         </div>
         <div class="card-title" style="margin-top:10px;margin-bottom:8px;">Post go-live efficiency ramp</div>
         <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
@@ -461,7 +461,7 @@
             <div class="baseline-section-head">Write-off / shrinkage baseline</div>
             <div class="two-col">
               <div class="field">
-                <label title="Enter the dollar amount of inventory written off annually. If left blank, the model uses inventory value × shrinkage rate %.">
+                <label title="Enter the currency amount of inventory written off annually. If left blank, the model uses inventory value × shrinkage rate %.">
                   Annual write-off / shrinkage ($)
                   <span class="field-badge field-badge-primary">Preferred</span>
                 </label>
@@ -469,7 +469,7 @@
                 <div class="field-hint" id="writeOffHint"></div>
               </div>
               <div class="field">
-                <label title="Annual inventory losses as % of total inventory value. Used only if dollar amount above is blank.">
+                <label title="Annual inventory losses as % of total inventory value. Used only if currency amount above is blank.">
                   Shrinkage rate (% of inventory)
                   <span class="field-badge">Fallback</span>
                 </label>
@@ -1540,15 +1540,15 @@
 <script src="/questionnaire-roi-registry.js"></script>
 <script src="brand-system.js"></script>
 <script src="brand-palette.js"></script>
-<script src="currency.js"></script>
+<script src="currency.js?v=6.9.57-ui1"></script>
 <script src="format-utils.js"></script>
 <script src="industry-data.js"></script>
 <script src="scenario-templates.js"></script>
 <script src="competitive-context.js"></script>
 <script src="app-alerts.js"></script>
 <script src="workspace-context.js"></script>
-<script src="app.js?v=6.9.57-final"></script>
-<script src="features.js"></script>
+<script src="app.js?v=6.9.57-ui1"></script>
+<script src="features.js?v=6.9.57-ui1"></script>
 <script src="narrative.js"></script>
 <script src="transient-overlays.js"></script>
 <script src="internal-field-context.js"></script>
@@ -1579,7 +1579,7 @@
 <script src="customer-setup.js"></script>
 <script src="application-knowledge.js"></script>
 <script src="assistant.js"></script>
-<script src="input-format.js"></script>
+<script src="input-format.js?v=6.9.57-ui1"></script>
 <script src="exec-infographics.js"></script>
 <script src="benchmark-provenance.js"></script>
 <script src="/handoff-readiness.js"></script>
@@ -3087,7 +3087,7 @@ function _showUnsavedBanner() {
   if (document.getElementById('unsavedBanner')) return;
   const bar = document.createElement('div');
   bar.id = 'unsavedBanner';
-  bar.style.cssText = 'position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:9999;background:var(--navy);border:1.5px solid #F59E0B;border-radius:10px;padding:10px 18px;display:flex;align-items:center;gap:14px;box-shadow:0 4px 24px rgba(0,0,0,.25);font-size:13px;color:rgba(255,255,255,.9);white-space:nowrap;';
+  bar.style.cssText = 'position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:9999;background:var(--navy);border:1.5px solid #F59E0B;border-radius:10px;padding:10px 18px;display:flex;align-items:center;gap:14px;box-shadow:0 4px 24px rgba(0,0,0,.25);font-size:13px;color:rgba(255,255,255,.9);white-space:normal;max-width:calc(100vw - 32px);width:max-content;box-sizing:border-box;flex-wrap:wrap;';
   bar.innerHTML = '<span style="color:#F59E0B;">⚠</span> You have unsaved changes.'
     + ' <button data-context-action="save" onclick="saveUnsavedScenario()" style="background:#F59E0B;color:#1E2931;border:none;border-radius:6px;padding:4px 12px;font-size:12px;font-weight:700;cursor:pointer;">Save now</button>'
     + ' <button onclick="this.closest(\'#unsavedBanner\').remove();" style="background:none;border:none;color:rgba(255,255,255,.5);font-size:16px;cursor:pointer;padding:0 2px;">✕</button>';
@@ -3176,14 +3176,14 @@ const _fabEl = document.getElementById('fabRow'); if (_fabEl) _fabEl.style.displ
   </button>
 </div>
 
-<link rel="stylesheet" href="help-v6.css">
-<script src="help-v6.js"></script>
+<link rel="stylesheet" href="help-v6.css?v=6.9.57-ui1">
+<script src="help-v6.js?v=6.9.57-ui1"></script>
 <script src="admin-cleanup-v661.js"></script>
 <link rel="stylesheet" href="competitive-intelligence-v662.css">
 <script src="competitive-intelligence-v662.js"></script>
 <link rel="stylesheet" href="teams-admin.css">
 <script src="teams-admin.js"></script>
-<script src="ui-v4.js"></script>
+<script src="ui-v4.js?v=6.9.57-ui1"></script>
 <script src="roi-assumptions-report.js"></script>
 <script src="executive-output-adapters.js"></script>
 </body>

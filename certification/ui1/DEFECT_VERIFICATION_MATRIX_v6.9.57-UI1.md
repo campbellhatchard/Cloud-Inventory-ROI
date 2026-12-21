@@ -1,0 +1,13 @@
+# Corrective defect matrix
+Source: exact supplied v6.9.57 final archive. Production observations below are Product Owner supplied, not independently replayed.
+
+| ID | Reported symptom | Correction in candidate | Evidence and disposition |
+| --- | --- | --- | --- |
+| UI1-01 | Help tour bottom-right Close/Next intersects Save now at production viewport. Keyboard and mouse after closing tour work. | When Save now reminder exists, move the tour to the top-right with bounded scrollable height, keep both controls in the DOM and allow narrow banner wrapping. Maintain keyboard focus on Next across repaint. No save flow/authorization change. | Source corrected; inherited 14 isolated Calculator save checks PASS. Real pointer center hit test, screenshots, keyboard, saved DB revision and failure retry are NOT TESTED. Do not close the defect as production verified. |
+| UI1-02 | Reopened GBP revenue/inventory prefixes show dollars; stored GBP and amount are correct. | Keep existing ui-v4 input affix creation, use the existing scenario currency authority when constructing/reloading labels; refresh affixes on setCurrency (saved load and direct selection). USD $, GBP £, EUR €, AUD A$, NZD NZ$ for input affixes. Existing output formatter remains $ AUD / $ NZD. Adjacent money hints are currency-aware or neutral. | Six focused tests PASS, including actual JS affix-builder fixture; parent replay 1 PASS, 5 expected FAIL. Real Chrome save/reload in each currency and server Value History are NOT TESTED. No conversion or ROI logic changed. |
+
+## Scope locks
+Source-only comparison retains all server code, 46 migrations, ROI Model 28, package lock, Render config, Christie provider/role/fallback logic, Solution Fit/R2 attachments/PS Turnover services. SE-only cross-account Solution Fit remains an independent permission; no general ROI/scenario/opportunity access granted. Separate Sales Leader-only authorization design remains deferred rather than expanding this build.
+
+## Before-and-after browser evidence
+Before: user supplied production smoke describes pointer hit-target as Close/Next and monetary prefixes as dollar on a GBP scenario. Exact reported viewport dimensions and screenshots were not supplied. No independent parent Chrome capture available. After: browser regression code added but executable environment failed before Chrome startup; **NOT TESTED**. The planned 1440x1000, 1280x800, 390x844 and optional exact reported viewport use real mouse center click (no force), keyboard, Next/Close hit-tests and server round-trip. Screenshots cannot be fabricated. See LOCAL_CERTIFICATION_AND_RENDER_RETEST.md for reproduction.

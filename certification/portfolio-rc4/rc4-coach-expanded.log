@@ -1,0 +1,262 @@
+TAP version 13
+# Subtest: personal capability follows effective Rep role
+ok 1 - personal capability follows effective Rep role
+  ---
+  duration_ms: 1.634894
+  type: 'test'
+  ...
+# Subtest: exclusive closing buckets preserve date-only boundaries and the viewer calendar
+ok 2 - exclusive closing buckets preserve date-only boundaries and the viewer calendar
+  ---
+  duration_ms: 28.136493
+  type: 'test'
+  ...
+# Subtest: a plan linked to an older version follows its opportunity, while unlinked records and colliding maps remain unresolved
+ok 3 - a plan linked to an older version follows its opportunity, while unlinked records and colliding maps remain unresolved
+  ---
+  duration_ms: 1.693486
+  type: 'test'
+  ...
+# Subtest: missing plans and Solution Fit are stage-aware, with distinct stakeholder engagement risks
+ok 4 - missing plans and Solution Fit are stage-aware, with distinct stakeholder engagement risks
+  ---
+  duration_ms: 12.776717
+  type: 'test'
+  ...
+# Subtest: saved Hybrid evidence exposes its exact system prerequisite as an action
+ok 5 - saved Hybrid evidence exposes its exact system prerequisite as an action
+  ---
+  duration_ms: 5.767997
+  type: 'test'
+  ...
+# Subtest: complete criterion coverage preserves independent advancement gates
+ok 6 - complete criterion coverage preserves independent advancement gates
+  ---
+  duration_ms: 4.565952
+  type: 'test'
+  ...
+# Subtest: commitments distinguish dates, ownership and customer activity
+ok 7 - commitments distinguish dates, ownership and customer activity
+  ---
+  duration_ms: 2.769801
+  type: 'test'
+  ...
+# Subtest: aggregates count authorized active records once, preserve zero and split currencies
+ok 8 - aggregates count authorized active records once, preserve zero and split currencies
+  ---
+  duration_ms: 2.803051
+  type: 'test'
+  ...
+# Subtest: filters, sorting, queue order and empty/partial snapshots use the returned facts
+ok 9 - filters, sorting, queue order and empty/partial snapshots use the returned facts
+  ---
+  duration_ms: 2.700977
+  type: 'test'
+  ...
+# Subtest: the production portfolio coach browser script parses and registers its entry points
+ok 10 - the production portfolio coach browser script parses and registers its entry points
+  ---
+  duration_ms: 4.82211
+  type: 'test'
+  ...
+# Subtest: PC-T067a: an explicit 31–60 day question returns the 45-day deal only
+ok 11 - PC-T067a: an explicit 31–60 day question returns the 45-day deal only
+  ---
+  duration_ms: 39.940719
+  type: 'test'
+  ...
+# Subtest: PC-T068a: an explicit unavailable name never falls through to personal priorities
+ok 12 - PC-T068a: an explicit unavailable name never falls through to personal priorities
+  ---
+  duration_ms: 4.05461
+  type: 'test'
+  ...
+# Subtest: PC-T067b: each supported closing phrase uses distinct governed calendar buckets
+ok 13 - PC-T067b: each supported closing phrase uses distinct governed calendar buckets
+  ---
+  duration_ms: 40.415014
+  type: 'test'
+  ...
+# Subtest: PC-T067c–f: full date match count, canonical order, focused constraints and exact signed sources
+ok 14 - PC-T067c–f: full date match count, canonical order, focused constraints and exact signed sources
+  ---
+  duration_ms: 10.850528
+  type: 'test'
+  ...
+# Subtest: PC-T068c–d: exact authorized names, same-customer siblings, explicit focus and broad questions
+ok 15 - PC-T068c–d: exact authorized names, same-customer siblings, explicit focus and broad questions
+  ---
+  duration_ms: 9.777954
+  type: 'test'
+  ...
+# Subtest: PC-T002/T003/T004/T005/T006/T007/T011/T012/T016: adaptive detail, full authoritative counts and stable rank
+ok 16 - PC-T002/T003/T004/T005/T006/T007/T011/T012/T016: adaptive detail, full authoritative counts and stable rank
+  ---
+  duration_ms: 30.848343
+  type: 'test'
+  ...
+# Subtest: PC-T010/T042/T043/T044/T045/T050: chat resolves stable references and refuses unavailable scope
+ok 17 - PC-T010/T042/T043/T044/T045/T050: chat resolves stable references and refuses unavailable scope
+  ---
+  duration_ms: 5.235883
+  type: 'test'
+  ...
+# Subtest: accepted provider selections can tailor actions but cannot supply facts or alter opportunity rank
+ok 18 - accepted provider selections can tailor actions but cannot supply facts or alter opportunity rank
+  ---
+  duration_ms: 0.856332
+  type: 'test'
+  ...
+# Subtest: PC-T013/T014/T015/T018/T019/T020/T028: dates, plans, and existing commitments stay distinct
+ok 19 - PC-T013/T014/T015/T018/T019/T020/T028: dates, plans, and existing commitments stay distinct
+  ---
+  duration_ms: 1.986198
+  type: 'test'
+  ...
+# Subtest: PC-T017/T023/T024/T025/T026/T030/T032/T033/T035/T037–041: governed facts, assumptions and role-specific guidance
+ok 20 - PC-T017/T023/T024/T025/T026/T030/T032/T033/T035/T037–041: governed facts, assumptions and role-specific guidance
+  ---
+  duration_ms: 8.640693
+  type: 'test'
+  ...
+# Subtest: PC-T051/T052/T053/T054/T055/T056/T057: untrusted records and prompts cannot control provider or factual output
+ok 21 - PC-T051/T052/T053/T054/T055/T056/T057: untrusted records and prompts cannot control provider or factual output
+  ---
+  duration_ms: 6.683669
+  type: 'test'
+  ...
+# Subtest: PC-T034/T049/T058/T059: late data, revocation, duplicate, timeout and canceled work fail safely
+ok 22 - PC-T034/T049/T058/T059: late data, revocation, duplicate, timeout and canceled work fail safely
+  ---
+  duration_ms: 18.756246
+  type: 'test'
+  ...
+# Subtest: RC4 analysis role projection: Rep
+ok 23 - RC4 analysis role projection: Rep
+  ---
+  duration_ms: 1.270919
+  type: 'test'
+  ...
+# Subtest: RC4 analysis role projection: Rep + Sales Leader
+ok 24 - RC4 analysis role projection: Rep + Sales Leader
+  ---
+  duration_ms: 2.097977
+  type: 'test'
+  ...
+# Subtest: RC4 analysis role projection: Rep + SE
+ok 25 - RC4 analysis role projection: Rep + SE
+  ---
+  duration_ms: 0.913278
+  type: 'test'
+  ...
+# Subtest: RC4 analysis role projection: SE only
+ok 26 - RC4 analysis role projection: SE only
+  ---
+  duration_ms: 0.175074
+  type: 'test'
+  ...
+# Subtest: RC4 analysis role projection: Admin only
+ok 27 - RC4 analysis role projection: Admin only
+  ---
+  duration_ms: 0.563831
+  type: 'test'
+  ...
+# Subtest: RC4 analysis role projection: legacy rep primary plus leader key
+ok 28 - RC4 analysis role projection: legacy rep primary plus leader key
+  ---
+  duration_ms: 0.924546
+  type: 'test'
+  ...
+# Subtest: RC4 analysis empty scoped projection does not request a provider
+ok 29 - RC4 analysis empty scoped projection does not request a provider
+  ---
+  duration_ms: 0.643932
+  type: 'test'
+  ...
+# Subtest: RC4 analysis controlled empty selection retains governed suggestions and diagnostics
+ok 30 - RC4 analysis controlled empty selection retains governed suggestions and diagnostics
+  ---
+  duration_ms: 1.253822
+  type: 'test'
+  ...
+# Subtest: RC4 analysis controlled unknown action retains governed suggestions and diagnostics
+ok 31 - RC4 analysis controlled unknown action retains governed suggestions and diagnostics
+  ---
+  duration_ms: 1.144307
+  type: 'test'
+  ...
+# Subtest: RC4 analysis controlled timeout retains governed suggestions and diagnostics
+ok 32 - RC4 analysis controlled timeout retains governed suggestions and diagnostics
+  ---
+  duration_ms: 16.934727
+  type: 'test'
+  ...
+# Subtest: RC4 weekly role projection: Rep
+ok 33 - RC4 weekly role projection: Rep
+  ---
+  duration_ms: 1.049695
+  type: 'test'
+  ...
+# Subtest: RC4 weekly role projection: Rep + Sales Leader
+ok 34 - RC4 weekly role projection: Rep + Sales Leader
+  ---
+  duration_ms: 0.730523
+  type: 'test'
+  ...
+# Subtest: RC4 weekly role projection: Rep + SE
+ok 35 - RC4 weekly role projection: Rep + SE
+  ---
+  duration_ms: 0.62279
+  type: 'test'
+  ...
+# Subtest: RC4 weekly role projection: SE only
+ok 36 - RC4 weekly role projection: SE only
+  ---
+  duration_ms: 0.128885
+  type: 'test'
+  ...
+# Subtest: RC4 weekly role projection: Admin only
+ok 37 - RC4 weekly role projection: Admin only
+  ---
+  duration_ms: 0.073662
+  type: 'test'
+  ...
+# Subtest: RC4 weekly role projection: legacy rep primary plus leader key
+ok 38 - RC4 weekly role projection: legacy rep primary plus leader key
+  ---
+  duration_ms: 0.593045
+  type: 'test'
+  ...
+# Subtest: RC4 weekly empty scoped projection does not request a provider
+ok 39 - RC4 weekly empty scoped projection does not request a provider
+  ---
+  duration_ms: 0.384871
+  type: 'test'
+  ...
+# Subtest: RC4 weekly controlled empty selection retains governed suggestions and diagnostics
+ok 40 - RC4 weekly controlled empty selection retains governed suggestions and diagnostics
+  ---
+  duration_ms: 0.705836
+  type: 'test'
+  ...
+# Subtest: RC4 weekly controlled unknown action retains governed suggestions and diagnostics
+ok 41 - RC4 weekly controlled unknown action retains governed suggestions and diagnostics
+  ---
+  duration_ms: 0.583931
+  type: 'test'
+  ...
+# Subtest: RC4 weekly controlled timeout retains governed suggestions and diagnostics
+ok 42 - RC4 weekly controlled timeout retains governed suggestions and diagnostics
+  ---
+  duration_ms: 16.4074
+  type: 'test'
+  ...
+1..42
+# tests 42
+# suites 0
+# pass 42
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 458.908721
