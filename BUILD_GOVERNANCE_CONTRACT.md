@@ -420,6 +420,8 @@ Solution Fit evidence is a server-authoritative record associated with the saved
 
 Solution Fit remains the sole owner of Professional Services turnover evidence. Every PS Turnover document, manifest, and evidence ZIP must be generated server-side from one canonical saved Solution Fit model and the exact ACTIVE attachment snapshot for that Solution Fit and customer. Stable process, gap, integration, and attachment identities—not display names—govern grouping and isolation. Removed, pending, failed, abandoned, cross-customer, and cross-fit evidence must never enter an output. The ZIP must contain the authoritative private object bytes, use sanitized collision-safe paths, and fail closed if any active object cannot be retrieved; a partial archive may never be presented as complete. The Word document and CSV manifest must describe the same attachment set. Authorization must use the current Solution Fit capability, generated artifacts must remain Internal Use Only, and storage credentials, private keys, and presigned URLs may not appear in any output or client log.
 
+The download filename must be safe for the HTTP response header even when the saved customer name contains Unicode. Archive entry names, attachment bytes and the customer name inside the document retain their existing rules.
+
 ---
 ## SE SOLUTION FIT DISCOVERABILITY INVARIANT
 
@@ -615,6 +617,8 @@ Solution Fit upload completion means the server returned an ACTIVE attachment. T
 ## CANONICAL SCENARIO FINANCIAL SUMMARY INVARIANT
 
 Saved Scenarios and Compare must consume one null-preserving read-time financial summary over each saved scenario version. Compatibility aliases may interpret an existing authoritative legacy value but may not recompute ROI, upgrade the saved model, or turn an absent value into zero. ROI Model v2.8 remains the only calculation authority for current scenarios.
+
+Saved Scenarios cards and their version history display monetary values in each saved record's currency, independently of the open Calculator. The summary endpoint supplies the currency on first load and after refresh.
 
 ## SOLUTION FIT CATALOG CLASSIFICATION AND LABEL INVARIANT
 

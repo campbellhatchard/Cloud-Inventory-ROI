@@ -93,5 +93,8 @@
     ,{"invariant":"Portfolio Analysis and Weekly Plan request structured provider output and record sanitized rejection diagnostics","path":"test/v6957-postgres-portfolio-coach.test.js"}
     ,{"invariant":"v6.9.57-RC4 calculator formatted-input save eligibility, canonical Save now, read-only and failed-save state","path":"test/v6957-rc4-calculator-save.test.js"}
     ,{"invariant":"Calculator input currency labels use scenario symbol without conversion and preserve provenance and missing-value semantics","path":"test/v6957-ui1-calculator-presentation.test.js"}
+    ,{"invariant":"Saved Scenarios renders each row's currency after a fresh fetch, preserving zero and unknown values","path":"test/v6957-ui1-calculator-presentation.test.js"}
+    ,{"invariant":"Scenario list and version HTTP projections carry the saved native currency with the same monetary amounts","path":"test/routes.test.js"}
+    ,{"invariant":"A Unicode customer name downloads a PS Turnover ZIP with a header-safe filename and intact saved attachments","path":"test/v6944-postgres-solution-fit-evidence.test.js"}
   ]
 }

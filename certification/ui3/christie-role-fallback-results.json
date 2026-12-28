@@ -1,0 +1,498 @@
+{
+  "passed": 25,
+  "failed": 0,
+  "skipped": 0,
+  "providerCalls": [
+    {
+      "case": "Rep analysis",
+      "mode": "analysis",
+      "deals": 2
+    },
+    {
+      "case": "Rep weekly",
+      "mode": "weekly",
+      "deals": 2
+    },
+    {
+      "case": "empty analysis",
+      "mode": "analysis",
+      "deals": 2
+    },
+    {
+      "case": "empty weekly",
+      "mode": "weekly",
+      "deals": 2
+    },
+    {
+      "case": "invalid analysis",
+      "mode": "analysis",
+      "deals": 2
+    },
+    {
+      "case": "invalid weekly",
+      "mode": "weekly",
+      "deals": 2
+    },
+    {
+      "case": "timeout analysis",
+      "mode": "analysis",
+      "deals": 2
+    },
+    {
+      "case": "timeout weekly",
+      "mode": "weekly",
+      "deals": 2
+    },
+    {
+      "case": "malformed analysis",
+      "mode": "analysis",
+      "deals": 2
+    },
+    {
+      "case": "malformed weekly",
+      "mode": "weekly",
+      "deals": 2
+    },
+    {
+      "case": "Rep + Sales Leader analysis",
+      "mode": "analysis",
+      "deals": 2
+    },
+    {
+      "case": "Rep + Sales Leader weekly",
+      "mode": "weekly",
+      "deals": 2
+    },
+    {
+      "case": "Rep + SE analysis",
+      "mode": "analysis",
+      "deals": 2
+    },
+    {
+      "case": "Rep + SE weekly",
+      "mode": "weekly",
+      "deals": 2
+    }
+  ],
+  "results": [
+    {
+      "name": "Rep analysis",
+      "result": "PASS",
+      "providerStatus": "complete",
+      "providerCalls": 1,
+      "ownDeals": 2
+    },
+    {
+      "name": "Rep weekly",
+      "result": "PASS",
+      "providerStatus": "complete",
+      "providerCalls": 1,
+      "ownDeals": 2
+    },
+    {
+      "name": "empty analysis",
+      "result": "PASS",
+      "providerStatus": "no_selection",
+      "failureCode": null,
+      "accepted": 0
+    },
+    {
+      "name": "empty weekly",
+      "result": "PASS",
+      "providerStatus": "no_selection",
+      "failureCode": null,
+      "accepted": 0
+    },
+    {
+      "name": "invalid analysis",
+      "result": "PASS",
+      "providerStatus": "invalid_response",
+      "failureCode": "UNKNOWN_ACTION_ID",
+      "accepted": 0
+    },
+    {
+      "name": "invalid weekly",
+      "result": "PASS",
+      "providerStatus": "invalid_response",
+      "failureCode": "UNKNOWN_ACTION_ID",
+      "accepted": 0
+    },
+    {
+      "name": "timeout analysis",
+      "result": "PASS",
+      "providerStatus": "timeout",
+      "failureCode": "PROVIDER_TIMEOUT",
+      "accepted": 0
+    },
+    {
+      "name": "timeout weekly",
+      "result": "PASS",
+      "providerStatus": "timeout",
+      "failureCode": "PROVIDER_TIMEOUT",
+      "accepted": 0
+    },
+    {
+      "name": "malformed analysis",
+      "result": "PASS",
+      "providerStatus": "invalid_response",
+      "failureCode": "OUTPUT_JSON",
+      "accepted": 0
+    },
+    {
+      "name": "malformed weekly",
+      "result": "PASS",
+      "providerStatus": "invalid_response",
+      "failureCode": "OUTPUT_JSON",
+      "accepted": 0
+    },
+    {
+      "name": "Rep + Sales Leader analysis",
+      "result": "PASS",
+      "providerStatus": "complete",
+      "providerCalls": 1,
+      "ownDeals": 2
+    },
+    {
+      "name": "Rep + Sales Leader weekly",
+      "result": "PASS",
+      "providerStatus": "complete",
+      "providerCalls": 1,
+      "ownDeals": 2
+    },
+    {
+      "name": "Rep + SE analysis",
+      "result": "PASS",
+      "providerStatus": "complete",
+      "providerCalls": 1,
+      "ownDeals": 2
+    },
+    {
+      "name": "Rep + SE weekly",
+      "result": "PASS",
+      "providerStatus": "complete",
+      "providerCalls": 1,
+      "ownDeals": 2
+    },
+    {
+      "name": "SE only browser and server deny",
+      "result": "PASS",
+      "httpStatus": 403
+    },
+    {
+      "name": "Admin only browser and server deny",
+      "result": "PASS",
+      "httpStatus": 403
+    },
+    {
+      "name": "Empty analysis",
+      "result": "PASS",
+      "providerStatus": "not_requested",
+      "providerCalls": 0,
+      "ownDeals": 0
+    },
+    {
+      "name": "Empty weekly",
+      "result": "PASS",
+      "providerStatus": "not_requested",
+      "providerCalls": 0,
+      "ownDeals": 0
+    },
+    {
+      "name": "Closed Won analysis",
+      "result": "PASS",
+      "providerStatus": "not_requested",
+      "providerCalls": 0,
+      "ownDeals": 0
+    },
+    {
+      "name": "Closed Won weekly",
+      "result": "PASS",
+      "providerStatus": "not_requested",
+      "providerCalls": 0,
+      "ownDeals": 0
+    },
+    {
+      "name": "Closed Lost analysis",
+      "result": "PASS",
+      "providerStatus": "not_requested",
+      "providerCalls": 0,
+      "ownDeals": 0
+    },
+    {
+      "name": "Closed Lost weekly",
+      "result": "PASS",
+      "providerStatus": "not_requested",
+      "providerCalls": 0,
+      "ownDeals": 0
+    },
+    {
+      "name": "Won and Lost analysis",
+      "result": "PASS",
+      "providerStatus": "not_requested",
+      "providerCalls": 0,
+      "ownDeals": 0
+    },
+    {
+      "name": "Won and Lost weekly",
+      "result": "PASS",
+      "providerStatus": "not_requested",
+      "providerCalls": 0,
+      "ownDeals": 0
+    },
+    {
+      "name": "coach, fallback and copy do not write saved opportunity data",
+      "result": "PASS",
+      "savedWrites": 0
+    }
+  ],
+  "events": [
+    {
+      "status": "complete",
+      "mode": "analysis",
+      "ms": 2,
+      "bytes": 953,
+      "requestId": "req_local_rc4_1",
+      "model": "claude-sonnet-4-6",
+      "httpStatus": 200,
+      "responseBytes": 201,
+      "stopReason": "end_turn",
+      "contentBlockTypes": [
+        "text"
+      ],
+      "failureCode": null,
+      "selectionCount": 2,
+      "inputTokens": 90,
+      "outputTokens": 20
+    },
+    {
+      "status": "complete",
+      "mode": "weekly",
+      "ms": 1,
+      "bytes": 946,
+      "requestId": "req_local_rc4_2",
+      "model": "claude-sonnet-4-6",
+      "httpStatus": 200,
+      "responseBytes": 201,
+      "stopReason": "end_turn",
+      "contentBlockTypes": [
+        "text"
+      ],
+      "failureCode": null,
+      "selectionCount": 2,
+      "inputTokens": 90,
+      "outputTokens": 20
+    },
+    {
+      "status": "no_selection",
+      "mode": "analysis",
+      "ms": 1,
+      "bytes": 953,
+      "requestId": "req_local_rc4_3",
+      "model": "claude-sonnet-4-6",
+      "httpStatus": 200,
+      "responseBytes": 184,
+      "stopReason": "end_turn",
+      "contentBlockTypes": [
+        "text"
+      ],
+      "failureCode": null,
+      "selectionCount": 0,
+      "inputTokens": 90,
+      "outputTokens": 20
+    },
+    {
+      "status": "no_selection",
+      "mode": "weekly",
+      "ms": 1,
+      "bytes": 946,
+      "requestId": "req_local_rc4_4",
+      "model": "claude-sonnet-4-6",
+      "httpStatus": 200,
+      "responseBytes": 184,
+      "stopReason": "end_turn",
+      "contentBlockTypes": [
+        "text"
+      ],
+      "failureCode": null,
+      "selectionCount": 0,
+      "inputTokens": 90,
+      "outputTokens": 20
+    },
+    {
+      "status": "invalid_response",
+      "mode": "analysis",
+      "ms": 0,
+      "bytes": 953,
+      "requestId": "req_local_rc4_5",
+      "model": "claude-sonnet-4-6",
+      "httpStatus": 200,
+      "responseBytes": 192,
+      "stopReason": "end_turn",
+      "contentBlockTypes": [
+        "text"
+      ],
+      "failureCode": "UNKNOWN_ACTION_ID",
+      "selectionCount": 0,
+      "inputTokens": 90,
+      "outputTokens": 20
+    },
+    {
+      "status": "invalid_response",
+      "mode": "weekly",
+      "ms": 1,
+      "bytes": 946,
+      "requestId": "req_local_rc4_6",
+      "model": "claude-sonnet-4-6",
+      "httpStatus": 200,
+      "responseBytes": 192,
+      "stopReason": "end_turn",
+      "contentBlockTypes": [
+        "text"
+      ],
+      "failureCode": "UNKNOWN_ACTION_ID",
+      "selectionCount": 0,
+      "inputTokens": 90,
+      "outputTokens": 20
+    },
+    {
+      "status": "timeout",
+      "mode": "analysis",
+      "ms": 12008,
+      "bytes": 953,
+      "requestId": null,
+      "model": "claude-sonnet-4-6",
+      "httpStatus": null,
+      "responseBytes": null,
+      "stopReason": null,
+      "contentBlockTypes": [],
+      "failureCode": "PROVIDER_TIMEOUT",
+      "selectionCount": 0,
+      "inputTokens": null,
+      "outputTokens": null
+    },
+    {
+      "status": "timeout",
+      "mode": "weekly",
+      "ms": 12012,
+      "bytes": 946,
+      "requestId": null,
+      "model": "claude-sonnet-4-6",
+      "httpStatus": null,
+      "responseBytes": null,
+      "stopReason": null,
+      "contentBlockTypes": [],
+      "failureCode": "PROVIDER_TIMEOUT",
+      "selectionCount": 0,
+      "inputTokens": null,
+      "outputTokens": null
+    },
+    {
+      "status": "invalid_response",
+      "mode": "analysis",
+      "ms": 2,
+      "bytes": 953,
+      "requestId": "req_local_rc4_9",
+      "model": "claude-sonnet-4-6",
+      "httpStatus": 200,
+      "responseBytes": 150,
+      "stopReason": "end_turn",
+      "contentBlockTypes": [
+        "text"
+      ],
+      "failureCode": "OUTPUT_JSON",
+      "selectionCount": 0,
+      "inputTokens": 90,
+      "outputTokens": 20
+    },
+    {
+      "status": "invalid_response",
+      "mode": "weekly",
+      "ms": 1,
+      "bytes": 946,
+      "requestId": "req_local_rc4_10",
+      "model": "claude-sonnet-4-6",
+      "httpStatus": 200,
+      "responseBytes": 150,
+      "stopReason": "end_turn",
+      "contentBlockTypes": [
+        "text"
+      ],
+      "failureCode": "OUTPUT_JSON",
+      "selectionCount": 0,
+      "inputTokens": 90,
+      "outputTokens": 20
+    },
+    {
+      "status": "complete",
+      "mode": "analysis",
+      "ms": 2,
+      "bytes": 953,
+      "requestId": "req_local_rc4_11",
+      "model": "claude-sonnet-4-6",
+      "httpStatus": 200,
+      "responseBytes": 201,
+      "stopReason": "end_turn",
+      "contentBlockTypes": [
+        "text"
+      ],
+      "failureCode": null,
+      "selectionCount": 2,
+      "inputTokens": 90,
+      "outputTokens": 20
+    },
+    {
+      "status": "complete",
+      "mode": "weekly",
+      "ms": 1,
+      "bytes": 946,
+      "requestId": "req_local_rc4_12",
+      "model": "claude-sonnet-4-6",
+      "httpStatus": 200,
+      "responseBytes": 201,
+      "stopReason": "end_turn",
+      "contentBlockTypes": [
+        "text"
+      ],
+      "failureCode": null,
+      "selectionCount": 2,
+      "inputTokens": 90,
+      "outputTokens": 20
+    },
+    {
+      "status": "complete",
+      "mode": "analysis",
+      "ms": 1,
+      "bytes": 953,
+      "requestId": "req_local_rc4_13",
+      "model": "claude-sonnet-4-6",
+      "httpStatus": 200,
+      "responseBytes": 201,
+      "stopReason": "end_turn",
+      "contentBlockTypes": [
+        "text"
+      ],
+      "failureCode": null,
+      "selectionCount": 2,
+      "inputTokens": 90,
+      "outputTokens": 20
+    },
+    {
+      "status": "complete",
+      "mode": "weekly",
+      "ms": 1,
+      "bytes": 946,
+      "requestId": "req_local_rc4_14",
+      "model": "claude-sonnet-4-6",
+      "httpStatus": 200,
+      "responseBytes": 201,
+      "stopReason": "end_turn",
+      "contentBlockTypes": [
+        "text"
+      ],
+      "failureCode": null,
+      "selectionCount": 2,
+      "inputTokens": 90,
+      "outputTokens": 20
+    }
+  ]
+}

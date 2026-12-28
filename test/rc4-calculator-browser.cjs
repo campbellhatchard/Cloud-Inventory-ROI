@@ -395,6 +395,30 @@ for(const currency of Object.keys(symbolFor)){
   });
 }
 
+test('UI3-saved-scenarios-mixed-currency-refresh', async name => {
+  const scenarios = [];
+  for (const currency of ['GBP', 'EUR']) {
+    await discardBeforeNext();
+    const { scenario } = await setup(`${name}-${currency}`);
+    await page.locator('#currencySelect').selectOption(currency);
+    await fill('revenue', date.revenue);
+    const saved = await saveWith(page, () => page.locator('#calcSaveBtn').click());
+    scenarios.push({ currency, scenario, id: saved.id, amount: saved.data.totalContractNpv });
+  }
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await page.getByRole('button', { name: /Saved Scenarios/ }).click();
+  for (const { currency, scenario, amount } of scenarios) {
+    const card = page.locator('.scenario-item').filter({ hasText: scenario });
+    await card.waitFor();
+    const symbol = currency === 'GBP' ? '£' : '€';
+    assert.equal(await card.locator('.sk-main').innerText(), `${symbol}0 ${currency}/yr`);
+    const npv = `${amount < 0 ? '-' : ''}${symbol}${Math.abs(Math.round(amount)).toLocaleString('en-US')} ${currency}`;
+    assert.ok((await card.locator('.sk-sub').first().innerText()).endsWith(`Contract NPV: ${npv}`));
+  }
+  await page.screenshot({ path: join(output, `${name}.png`) });
+  return { currencies: scenarios.map(({ currency }) => currency), hardReload: true };
+});
+
 async function runTests() {
   await mkdir(output,{recursive:true});
   pool.options.connectionTimeoutMillis=30000;

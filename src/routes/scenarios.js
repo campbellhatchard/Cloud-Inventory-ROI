@@ -223,11 +223,12 @@ function presentScenario(row) {
   const narrative=resolveExecutiveNarrative(scenario.data||{});
   scenario.data={...(scenario.data||{}),threeWhysAct:narrative.whyChange.value||null,threeWhysNow:narrative.whyNow.value||null,threeWhysCi:narrative.whyCloudInventory.value||null,threeWhysMeta:{whyChange:narrative.whyChange.meta,whyNow:narrative.whyNow.meta,whyCloudInventory:narrative.whyCloudInventory.meta}};
   const narrativeRevision=executiveNarrativeRevision(scenario.data);
-  const financial=scenarioFinancialSummary(financialSource||{},{scenarioVersion:row.version});
+  const financial=scenarioFinancialSummary(financialSource||{},{scenarioVersion:row.version,currency:scenario.data.currency});
   const stage = parseBuyCycleStage(row.current_buy_cycle_stage, BUYCYCLE_MIN_STAGE);
   return {
     ...scenario,
     narrativeRevision,
+    currency:financial.currency,
     annual_benefit:financial.annualCustomerBenefit,
     roi:financial.contractROI,
     npv3:financial.NPV,

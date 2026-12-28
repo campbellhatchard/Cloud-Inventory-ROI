@@ -1,3 +1,11 @@
+# v6.9.57-UI3 release readiness
+
+The two UI2 production findings, the local HTTP and Chrome results, and the release checks are documented in [UI3 certification](certification/ui3/QA_RESULTS_v6.9.57-UI3.md). The Product Owner controls deployment and production approval.
+
+For the live retest, refresh Saved Scenarios while the Calculator is on a different currency and verify the GBP card against the saved data. On the Northstar QA Solution Fit, extract the PS Turnover download and verify the document, CSV manifest and both original attachments. Run Christie Portfolio Analysis and Weekly Plan and correlate each request with Render's `christie_portfolio.request` record and an accepted live Anthropic response.
+
+---
+
 # v6.9.57-UI2 local certification
 
 Review the current local gate results and `certification/ui2/QA_RESULTS_v6.9.57-UI2.md` for the corrected ROI Assumptions & Results report. The Product Owner deploys and verifies the exact build on Render. Earlier release records follow.

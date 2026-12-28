@@ -138,7 +138,7 @@ describe('HTTP API integration', { skip: HAS_DB ? false : 'DATABASE_URL not set 
 
     // A current v2.8 payload with an explicit measured labor-waste driver does
     // produce counted benefit through the governed formula.
-    const inputs = { ...legacyInputs, name:'Integration Test Co', company:'Integration Test Co', modelVersion:28, laborWastePct:0.20 };
+    const inputs = { ...legacyInputs, name:'Integration Test Co', company:'Integration Test Co', modelVersion:28, laborWastePct:0.20, currency:'GBP' };
     const created = await api('/api/scenarios', {
       method: 'POST', token: adminToken,
       body: { data: inputs, name: inputs.name, company: inputs.company }
@@ -164,6 +164,15 @@ describe('HTTP API integration', { skip: HAS_DB ? false : 'DATABASE_URL not set 
     const db = require('../src/db');
     const { rows: [persisted] } = await db.query('SELECT data FROM scenarios WHERE id=$1', [id]);
     assert.deepStrictEqual(data, persisted.data);
+    assert.strictEqual(persisted.data.currency, 'GBP');
+    for (const route of ['/api/scenarios', `/api/scenarios/${id}/versions`]) {
+      const { status, json } = await api(route, { token: adminToken });
+      assert.strictEqual(status, 200);
+      const projected = json.find(row => row.id === id);
+      assert.strictEqual(projected.currency, 'GBP', route);
+      assert.strictEqual(projected.annual_benefit, persisted.data.annualBenefit);
+      assert.strictEqual(projected.total_contract_npv, persisted.data.totalContractNpv);
+    }
     const { randomUUID } = require('node:crypto');
     const suffix = randomUUID().slice(0, 12);
     const viewerName = 'qa-view-' + suffix;

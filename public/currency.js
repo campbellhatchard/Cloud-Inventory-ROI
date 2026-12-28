@@ -60,11 +60,11 @@ function currencyCode()   { return (CURRENCIES[_activeCurrency] || CURRENCIES.US
 
 /* Core money formatters — currency-aware. These MIRROR the app's fmt/fmtFull
    contracts so they can back them. Format = symbol + number + " " + code.  */
-function moneyFull(n) {
+function moneyFull(n, currency = _activeCurrency) {
   if (n === null || n === undefined || isNaN(n)) return '\u2014';
-  const sym = currencySymbol(), code = currencyCode();
+  const { symbol, code } = Object.hasOwn(CURRENCIES, currency) ? CURRENCIES[currency] : CURRENCIES.USD;
   const sign = n < 0 ? '-' : '';
-  return `${sign}${sym}${Math.abs(Math.round(n)).toLocaleString()} ${code}`;
+  return `${sign}${symbol}${Math.abs(Math.round(n)).toLocaleString()} ${code}`;
 }
 function moneyAbbrev(n) {
   if (n === null || n === undefined || isNaN(n)) return '\u2014';

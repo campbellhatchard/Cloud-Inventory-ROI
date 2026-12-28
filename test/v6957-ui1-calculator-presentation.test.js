@@ -73,3 +73,40 @@ for(const [currency,symbol] of Object.entries({USD:'$',GBP:'£',EUR:'€',AUD:'A
     assert.ok(labels.every(n=>n.textContent===symbol));
   });
 }
+
+test('both Saved Scenarios renderers use each row currency on a fresh page', async () => {
+  const list = {};
+  const document = {
+    getElementById: id => id === 'scenarioList' ? list : null,
+    querySelectorAll: () => []
+  };
+  const rows = [
+    { id: 'gbp', name: 'GBP row', currency: 'GBP', annual_benefit: 0, total_contract_npv: -207910 },
+    { id: 'eur', name: 'EUR row', currency: 'EUR', annual_benefit: 1250, total_contract_npv: null },
+    { id: 'legacy', name: 'Legacy row', annual_benefit: 2500, total_contract_npv: 50 }
+  ].map(row => ({ ...row, payback: null }));
+  const context = vm.createContext({ document, location: { hash: '#my-deals' }, compareIds: new Set(),
+    stageFilter: '', ownershipFilter: 'all', renderStageFilters() {},
+    apiFetch: async () => ({ ok: true, json: async () => rows }) });
+  context.window = context;
+  for (const script of ['currency.js', 'format-utils.js', 'app.js', 'versioning.js']) {
+    vm.runInContext(read(`public/${script}`), context, { filename: script });
+  }
+  await context.fetchScenarios();
+  const checkRows = () => {
+    const rendered = list.innerHTML.split('<li ').slice(1);
+    assert.equal(rendered.length, 3);
+    assert.match(rendered[0], /£0 GBP\/yr/);
+    assert.match(rendered[0], /Contract NPV: -£207,910 GBP/);
+    assert.match(rendered[1], /€1,250 EUR\/yr/);
+    assert.match(rendered[1], /Contract NPV: —/);
+    assert.match(rendered[2], /\$2,500 USD\/yr/);
+  };
+  assert.equal(context.getCurrency(), 'USD');
+  checkRows();
+  context.recalc = () => {};
+  context.setCurrency('GBP');
+  context.renderList();
+  checkRows();
+  assert.equal(context.getCurrency(), 'GBP');
+});

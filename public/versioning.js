@@ -203,9 +203,9 @@ function renderVersionHistoryModal(rows) {
       + chkCell
       + '<td>' + verBadge + '</td>'
       + '<td style="font-size:12px;">' + s.date + '</td>'
-      + '<td class="pos">' + fmtFull(s.annualBenefit) + '</td>'
+      + '<td class="pos">' + moneyFull(s.annualBenefit, s.currency) + '</td>'
       + '<td style="color:var(--blue);font-weight:600;">' + fmtPct(s.totalContractRoi ?? s.roi) + '</td>'
-      + '<td class="' + ((s.totalContractNpv ?? s.npv3 ?? s.npv5) >= 0 ? 'pos' : 'neg') + '">' + fmtFull(s.totalContractNpv ?? s.npv3 ?? s.npv5) + '</td>'
+      + '<td class="' + ((s.totalContractNpv ?? s.npv3 ?? s.npv5) >= 0 ? 'pos' : 'neg') + '">' + moneyFull(s.totalContractNpv ?? s.npv3 ?? s.npv5, s.currency) + '</td>'
       + '<td style="color:var(--gray-500);font-size:11px;">' + (s.versionNote || '\u2014') + '</td>'
       + '<td>' + actions + '</td>'
       + '</tr>';
@@ -492,13 +492,13 @@ function renderListVersioned() {
         </div>
         <div class="scenario-pills-row">
           <span class="stage-pill">${typeof scenarioStageDisplay==='function'?scenarioStageDisplay(s):(s.dealStage||'Stage 2')}</span>
-          ${s.outcome?`<span class="outcome-pill outcome-${s.outcome}">${outcomeLabel(s.outcome)}${s.outcome==='won'&&s.realizedValue!=null?' · '+fmtFull(s.realizedValue)+'/yr actual':''}</span>`:''}
+          ${s.outcome?`<span class="outcome-pill outcome-${s.outcome}">${outcomeLabel(s.outcome)}${s.outcome==='won'&&s.realizedValue!=null?' · '+moneyFull(s.realizedValue, s.currency)+'/yr actual':''}</span>`:''}
           ${s.versionNote?`<span class="version-note-inline">${s.versionNote}</span>`:''}
         </div>
       </div>
       <div class="scenario-kpis">
-        <div class="sk-main" style="color:${kpiColor}">${fmtFull(s.annualBenefit)}/yr</div>
-        <div class="sk-sub">${fmtPct(s.totalContractRoi ?? s.roi)} contract ROI · Contract NPV: ${fmtFull(s.totalContractNpv ?? s.npv3 ?? s.npv5)}</div>
+        <div class="sk-main" style="color:${kpiColor}">${moneyFull(s.annualBenefit, s.currency)}/yr</div>
+        <div class="sk-sub">${fmtPct(s.totalContractRoi ?? s.roi)} contract ROI · Contract NPV: ${moneyFull(s.totalContractNpv ?? s.npv3 ?? s.npv5, s.currency)}</div>
         <div class="sk-sub">Payback: ${payStr(s.payback)}</div>
       </div>
       <div class="scenario-actions">

@@ -74,6 +74,7 @@ function normaliseRow(r) {
     currentBuyCycleStageLabel: r.current_buy_cycle_stage_label || r.deal_stage || 'Stage 2 — Define Economic Consequences',
     repAssessedStage: Number(r.rep_assessed_stage||r.current_buy_cycle_stage||2),
     dealStage:     r.deal_stage,
+    currency:      r.currency || 'USD',
     execAudience:  r.exec_audience || 'mixed',
     solution:      r.solution || 'cip',
     ownerUsername: r.owner_username,
@@ -1174,8 +1175,8 @@ function renderList() {
         <span class="stage-pill">${scenarioStageDisplay(s)}</span>
       </div>
       <div class="scenario-kpis">
-        <div class="sk-main">${fmtFull(s.annualBenefit)}/yr</div>
-        <div class="sk-sub">${fmtPct(s.totalContractRoi ?? s.roi)} contract ROI · Contract NPV: ${fmtFull(s.totalContractNpv ?? s.npv3 ?? s.npv5)}</div>
+        <div class="sk-main">${moneyFull(s.annualBenefit, s.currency)}/yr</div>
+        <div class="sk-sub">${fmtPct(s.totalContractRoi ?? s.roi)} contract ROI · Contract NPV: ${moneyFull(s.totalContractNpv ?? s.npv3 ?? s.npv5, s.currency)}</div>
       </div>
       <div class="scenario-actions">
         <button class="btn btn-ghost btn-sm" onclick="loadScenario('${s.id}')">Load</button>

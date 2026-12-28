@@ -9,7 +9,8 @@ const { once } = require('events');
 const archiver = require('archiver');
 const sharp = require('sharp');
 const { buildSolutionFitTurnoverDocx } = require('./solution-fit-turnover-docx');
-const { buildAttachmentManifestCsv, sanitizeZipSegment } = require('../shared/ps-turnover-model');
+const { buildAttachmentManifestCsv } = require('../shared/ps-turnover-model');
+const { safeFile } = require('../shared/output-brand');
 
 const PREVIEWS_PER_CONTEXT = 2;
 const PREVIEW_SOURCE_LIMIT_BYTES = 5 * 1024 * 1024;
@@ -137,8 +138,7 @@ async function buildPSTurnoverPackage({
   const manifest = buildAttachmentManifestCsv(model);
   phase('document-generation');
 
-  const safeCustomer = sanitizeZipSegment(model.customerName, 'Customer');
-  const filename = `Cloud-Inventory-PS-Turnover-${safeCustomer}.zip`;
+  const filename = `Cloud-Inventory-PS-Turnover-${safeFile(model.customerName)}.zip`;
   const filePath = path.join(tempDirectory, `cloud-inventory-turnover-${crypto.randomUUID()}.zip`);
   const output = fs.createWriteStream(filePath, { flags: 'wx' });
   const archive = archiver('zip', { zlib: { level: 6 }, forceZip64: model.summary.totalEvidenceSizeBytes >= 0xffffffff });

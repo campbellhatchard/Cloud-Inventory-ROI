@@ -3,6 +3,7 @@
 const { describe, test, before, after } = require('node:test');
 const assert = require('node:assert/strict');
 const http = require('http');
+const JSZip = require('jszip');
 const HAS_DB = Boolean(process.env.DATABASE_URL);
 const blocked = HAS_DB ? false : 'DATABASE_URL unavailable — v6.9.44 Solution Fit evidence PostgreSQL integration is NOT TESTED';
 let db, appServer, objectServer, base, objectBase, adminToken, seToken, ownerToken, outsiderToken, ids = {}, objects = new Map();
@@ -38,11 +39,16 @@ else describe('v6.9.44 governed Solution Fit evidence against disposable Postgre
     const bcrypt = require('bcrypt'), hash = await bcrypt.hash(password, 8);
     async function user(label, role, roles) { return (await db.query(`INSERT INTO users(email,username,password_hash,role,roles,first_login,is_active) VALUES($1,$2,$3,$4,$5,FALSE,TRUE) RETURNING id,username`, [`${label}_${suffix}@example.invalid`, `${label}_${suffix}`, hash, role, roles])).rows[0]; }
     ids.admin = await user('evidence_admin', 'admin', ['admin']); ids.se = await user('evidence_se', 'se', ['se']); ids.owner = await user('evidence_owner', 'rep', ['rep']); ids.outsider = await user('evidence_outsider', 'rep', ['rep']);
-    ids.customer = (await db.query(`INSERT INTO customers(name,owner_id,created_by,status) VALUES($1,$2,$2,'active') RETURNING id,name`, [`Evidence Customer ${suffix}`, ids.owner.id])).rows[0];
+    ids.customer = (await db.query(`INSERT INTO customers(name,owner_id,created_by,status) VALUES($1,$2,$2,'active') RETURNING id,name`, [`Evidence Customer — QA ${suffix}`, ids.owner.id])).rows[0];
     const { app } = require('../server'); appServer = await listen(http.createServer(app)); base = `http://127.0.0.1:${appServer.address().port}`;
     async function login(user) { const result = await api('/api/auth/login', { method: 'POST', token: null, body: { username: user.username, password } }); assert.equal(result.status, 200); return result.json.token; }
     adminToken = await login(ids.admin); seToken = await login(ids.se); ownerToken = await login(ids.owner); outsiderToken = await login(ids.outsider);
-    const data = { opportunity: { customer: ids.customer.name, products: ['CIP'] }, solutionScope: { primaryProduct: 'CIP', additionalProducts: [] }, processes: [{ id: 'APP-EVIDENCE-1', name: 'Receiving', product: 'CIP', selected: true }], gaps: [{ id: 'GAP-EVIDENCE-1', processId: 'APP-EVIDENCE-1', need: 'Label evidence' }], interfaces: [{ id: 'INT-EVIDENCE-1', source: 'ERP', target: 'Cloud Inventory' }] };
+    const data = { opportunity: { customer: ids.customer.name, products: ['CIP'] }, solutionScope: { primaryProduct: 'CIP', additionalProducts: [] }, processes: [{ id: 'APP-EVIDENCE-1', name: 'Receiving', product: 'CIP', selected: true }], gaps: [{ id: 'GAP-EVIDENCE-1', processId: 'APP-EVIDENCE-1', need: 'Label evidence' }], interfaces: [{ id: 'INT-EVIDENCE-1', source: 'ERP', target: 'Cloud Inventory' }], turnover: {
+      contractStatus: 'Signed and available', projectManager: 'QA PM', systemAdminEmail: 'admin@example.invalid',
+      deliveryModel: 'Cloud Inventory Professional Services', internalDeliveryContact: 'QA Delivery',
+      projectStart: '2027-01-15', eapEdition: 'Enterprise', environments: '2', authorizedDefinitions: 'CIP',
+      authorizedLanguages: 'English', customerDomain: 'example.invalid', sowLink: 'repository://qa-sow'
+    } };
     const created = await api(`/api/handoffs/${ids.customer.id}`, { method: 'POST', body: { data } }); assert.equal(created.status, 201); ids.handoff = created.json.id;
   });
 
@@ -58,6 +64,38 @@ else describe('v6.9.44 governed Solution Fit evidence against disposable Postgre
     const completed = await api(`/api/handoffs/${ids.customer.id}/attachments/${initiated.json.attachmentId}/complete`, { method: 'POST', token: seToken, body: {} }); assert.equal(completed.status, 200, JSON.stringify(completed.json));
     return completed.json.attachment;
   }
+
+  test('Unicode customer name downloads a valid PS Turnover ZIP with original evidence', async () => {
+    // Run on the clean saved fit before the other tests upload deliberately invalid image bytes.
+    const files = [
+      { filename: 'warehouse.png', contentType: 'image/png', bytes: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+j9xoAAAAASUVORK5CYII=', 'base64') },
+      { filename: 'scope.pdf', contentType: 'application/pdf', bytes: Buffer.from('%PDF-1.4\n% QA evidence fixture\n') }
+    ];
+    const attachments = [];
+    try {
+      for (const file of files) attachments.push(await upload({ contextType: 'GENERAL_SOLUTION_FIT', ...file }));
+      const response = await fetch(`${base}/api/handoffs/${ids.customer.id}/turnover-package`, { headers: { Authorization: `Bearer ${ownerToken}` } });
+      const body = Buffer.from(await response.arrayBuffer());
+      assert.equal(response.status, 200, body.toString('utf8'));
+      assert.equal(response.headers.get('content-type'), 'application/zip');
+      assert.match(response.headers.get('content-disposition'), /^attachment; filename="Cloud-Inventory-PS-Turnover-Evidence-Customer-QA-[a-zA-Z0-9-]+\.zip"$/);
+      const zip = await JSZip.loadAsync(body);
+      const word = await JSZip.loadAsync(await zip.file('PS-Turnover.docx').async('nodebuffer'));
+      const document = await word.file('word/document.xml').async('string');
+      const manifest = await zip.file('Attachment-Manifest.csv').async('string');
+      assert.ok(document.includes(ids.customer.name), 'exported Word retains the customer display name');
+      for (const { filename, bytes } of files) {
+        assert.ok(document.includes(filename));
+        assert.ok(manifest.includes(filename));
+        assert.deepEqual(await zip.file(`Evidence/General/${filename}`).async('nodebuffer'), bytes);
+      }
+    } finally {
+      for (const attachment of attachments) {
+        const removed = await api(`/api/handoffs/${ids.customer.id}/attachments/${attachment.id}`, { method: 'DELETE', token: seToken });
+        assert.equal(removed.status, 200);
+      }
+    }
+  });
 
   test('authorization and context validation fail closed before object upload', async () => {
     const body = { contextType: 'APPLICATION_PROCESS', contextId: 'APP-EVIDENCE-1', originalFilename: 'photo.jpg', contentType: 'image/jpeg', sizeBytes: 3 };

@@ -1,8 +1,8 @@
 {
   "release": "6.9.57",
-  "generatedAt": "2026-12-17T18:38:21.377Z",
+  "generatedAt": "2026-12-28T03:38:32.324Z",
   "databaseUrlPresent": true,
-  "databaseName": "ui2_report_release_test",
+  "databaseName": "ui3_gate_certified_test",
   "postgresqlVersion": "PostgreSQL 16.15, compiled by Visual C++ build 1944, 64-bit",
   "node": "v22.22.0",
   "migration": {
@@ -33,11 +33,11 @@
     "test/v6956-postgres-my-deals.test.js",
     "test/v6957-postgres-portfolio-coach.test.js"
   ],
-  "passed": 83,
+  "passed": 84,
   "failed": 0,
   "cancelled": 0,
   "skipped": 0,
   "notTested": 0,
-  "durationMs": 343884,
+  "durationMs": 282991,
   "result": "PASS"
 }

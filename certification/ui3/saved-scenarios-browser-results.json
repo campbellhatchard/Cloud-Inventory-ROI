@@ -1,0 +1,18 @@
+{
+  "postgres": "16.15",
+  "migrations": 46,
+  "passed": 1,
+  "failed": 0,
+  "skipped": 0,
+  "results": [
+    {
+      "name": "UI3-saved-scenarios-mixed-currency-refresh",
+      "result": "PASS",
+      "currencies": [
+        "GBP",
+        "EUR"
+      ],
+      "hardReload": true
+    }
+  ]
+}
