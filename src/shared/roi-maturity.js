@@ -83,10 +83,11 @@ function approvalEvidence(evidence,stakeholders,now){
   return {complete,evidenceId:ROI_EXECUTIVE_APPROVAL,item,freshness,stakeholder:stakeholder?{id:stakeholder.id,name:stakeholder.name,title:stakeholder.title||'',role:stakeholder.role}:null,
     reason:complete?'':item&&freshness.status==='Stale'?'Economic Buyer approval is stale and should be reconfirmed.':item&&freshness.status==='Needs Review'?'Economic Buyer approval needs an Evidence Date.':!item?'Executive approval has not been captured':!stakeholder||stakeholder.role!=='economic_buyer'?'Executive approval must be associated with the mapped Economic Buyer':'Approval evidence, source, stakeholder, and date are required'};
 }
-function evaluateRoiMaturity({scenarioData={},evidence={},stakeholders=[],now=new Date()}={}){
-  const metrics=calcROI(scenarioData||{}),annualBenefit=Number(metrics.annualBenefit)||0;
+function evaluateRoiMaturity({scenarioData={},evidence={},stakeholders=[],now=new Date(),financialMetrics}={}){
+  const metrics=financialMetrics??calcROI(scenarioData||{}),annualBenefit=Number(metrics.annualBenefit)||0;
   const activeDrivers=[];
   for(const [key,definition] of Object.entries(VALUE_DRIVER_PROVENANCE_MAP)){
+    if(financialMetrics&&!metrics.activeValueDrivers.length)break;
     if(Number(scenarioData.modelVersion)>=28&&key==='throughputSav')continue;
     const annualValue=Number(Number(scenarioData.modelVersion)>=28&&key==='laborSav'?metrics.countedProductivitySav:metrics[key])||0;if(annualValue<=0)continue;
     const baselineFields=definition.baselineFields(scenarioData);

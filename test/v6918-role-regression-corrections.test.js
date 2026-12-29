@@ -6,6 +6,7 @@ const path=require('path');
 const root=path.join(__dirname,'..');
 const read=file=>fs.readFileSync(path.join(root,file),'utf8');
 const {evaluateRoiMaturity}=require('../src/shared/roi-maturity');
+const {scenarioFinancialSummary}=require('../src/shared/scenario-financial-summary');
 
 test('Prospect Link sends the same active scenario accepted by its gate',()=>{
   const source=read('public/discovery.js');
@@ -34,9 +35,11 @@ test('SE-only access cannot create ROI customers or save ROI scenarios',()=>{
 test('governed contract payback is used consistently',()=>{
   const manager=read('src/shared/deal-health.js'),scenarios=read('src/routes/scenarios.js'),app=read('public/app.js');
   assert.match(manager,/data\.contractPayback \?\? data\.paybackFromSigning \?\? data\.payback/);
-  assert.match(scenarios,/data->>'totalContractRoi'/);
-  assert.match(scenarios,/data->>'totalContractNpv'/);
-  assert.match(scenarios,/data->>'contractPayback'/);
+  assert.match(scenarios,/total_contract_roi:financial\.contractROI/);
+  assert.match(scenarios,/total_contract_npv:financial\.NPV/);
+  assert.match(scenarios,/contract_payback:financial\.paybackMonths/);
+  const summary=scenarioFinancialSummary({totalContractRoi:0,totalContractNpv:0,contractPayback:18,payback:3,npv5:40});
+  assert.deepEqual([summary.contractROI,summary.NPV,summary.paybackMonths],[0,0,18]);
   assert.match(app,/const governedPayback = r\.contractPayback/);
 });
 

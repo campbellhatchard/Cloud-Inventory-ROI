@@ -1,4 +1,5 @@
 'use strict';
+const {isLegacyFinancialSnapshot,scenarioFinancialSummary}=require('./scenario-financial-summary');
 
 const { parseDateOnly, normalizeDateOnly } = require('./date-only');
 const { projectSolutionFitReadiness } = require('./solution-fit-readiness');
@@ -190,6 +191,7 @@ function priority(deal) {
 function projectDeal(context, { now = new Date(), today = portfolioDate(now), executiveSource, actions = [], includeCoaching = false } = {}) {
   const { sc, gov, plan, people, handoff, associations = {} } = context;
   const data = sc.data || {};
+  const saved = isLegacyFinancialSnapshot(data)?scenarioFinancialSummary(data):null;
   const live = deriveStageReadiness(context, { now });
   const governance = liveReadinessSummary(live);
   const stage = governance.currentStage;
@@ -213,7 +215,11 @@ function projectDeal(context, { now = new Date(), today = portfolioDate(now), ex
     active: stage < 7 && !governance.outcome, solution: sc.solution || data.solution || 'Not set', updatedAt: sc.updated_at,
     closeDate, closeWindow: closingWindow(closeDate, today),
     commercial: commercialValue(gov.opportunity_profile || {}, data.currency),
-    roi: { annualBenefit: num(data.annualBenefit), totalContractBenefit: num(data.totalContractBenefit),
+    roi: saved ? {annualBenefit:saved.annualCustomerBenefit,totalContractBenefit:saved.totalContractBenefit,
+      totalContractInvestment:saved.modeledCustomerInvestment,contractNetBenefit:saved.netEconomicBenefit,
+      contractRoi:saved.contractROI,contractNpv:saved.NPV,threeYearNpv:saved.threeYearNpv,fiveYearNpv:saved.fiveYearNpv,
+      payback:saved.paybackMonths,contractMonths:saved.contractTermMonths,investment:saved.modeledCustomerInvestment,
+      nextRequirement:live.roiMaturityDetails?.nextRequirement} : { annualBenefit: num(data.annualBenefit), totalContractBenefit: num(data.totalContractBenefit),
       totalContractInvestment: num(data.totalContractInvestment), contractNetBenefit: num(data.totalContractNetBenefit),
       contractRoi: num(data.totalContractRoi), contractNpv: num(data.totalContractNpv),
       payback: num(data.contractPayback ?? data.paybackFromSigning ?? data.payback), contractMonths: num(data.contractMonths),

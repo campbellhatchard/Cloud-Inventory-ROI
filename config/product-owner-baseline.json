@@ -1,7 +1,7 @@
 {
   "release": "6.9.57",
-  "parentVersion": "6.9.57-UI2",
-  "parentArchive": "cloud-inventory-roi-v6.9.57-UI2-render-ready.zip",
-  "parentSha256": "D60366B6C5EF248BDE9C737921A7E66FE7845B44987EB39B3D1A3C1DA69A77D4",
-  "parentCommit": "34b4cb009c3d689ed6a8889d2657bfc1a02053a4"
+  "parentVersion": "6.9.57-UI3",
+  "parentArchive": "cloud-inventory-roi-v6.9.57-UI3-render-ready.zip",
+  "parentSha256": "9B5476E047407B89046FAD6A39170D942E3E05F009628AC518A8E166946D0F8E",
+  "parentCommit": "84279924bed9062c4b60cef6bfc9269cde15dca5"
 }

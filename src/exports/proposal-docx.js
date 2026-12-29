@@ -20,7 +20,7 @@ async function buildProposalDocx({story,proposal,audience='customer',draft=false
   new TableCell({children:[para(row[right])],width:{size:4700,type:WidthType.DXA},borders:{bottom:{style:BorderStyle.SINGLE,size:1,color:theme.border}}})
  ]})),width:{size:9000,type:WidthType.DXA},layout:TableLayoutType.FIXED,columnWidths:[4300,4700]});
  const money=value=>economic.hasEconomicValue(value)?`${Number(value).toLocaleString()} ${story.meta.currency}`:'Not yet established';
- const meta=[{label:'Prepared for',value:company},{label:'Prepared by',value:clean(proposal.preparedBy,160)||'Cloud Inventory'},{label:'Solution',value:clean(story.meta.solution,180)},{label:'Contract term',value:`${story.economics.contractMonths} months`},{label:'Proposal date',value:clean(proposal.proposalDate,40)},{label:'Valid through',value:clean(proposal.validThrough,40)}];
+ const meta=[{label:'Prepared for',value:company},{label:'Prepared by',value:clean(proposal.preparedBy,160)||'Cloud Inventory'},{label:'Solution',value:clean(story.meta.solution,180)},{label:'Contract term',value:story.economics.contractMonths==null?'Unavailable':`${story.economics.contractMonths} months`},{label:'Proposal date',value:clean(proposal.proposalDate,40)},{label:'Valid through',value:clean(proposal.validThrough,40)}];
  const children=[];
  if(logoData)children.push(new Paragraph({children:[new ImageRun({data:logoData,transformation:{width:180,height:Math.round(180*theme.logoAspect)}})],spacing:{after:90}}));
  children.push(

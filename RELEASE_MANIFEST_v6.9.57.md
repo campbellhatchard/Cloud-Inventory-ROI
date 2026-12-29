@@ -1,3 +1,13 @@
+# v6.9.57-UI4 corrective package
+
+- Parent archive `cloud-inventory-roi-v6.9.57-UI3-render-ready.zip`
+- Parent SHA-256 `9B5476E047407B89046FAD6A39170D942E3E05F009628AC518A8E166946D0F8E`
+- Parent Render commit `84279924bed9062c4b60cef6bfc9269cde15dca5`
+
+UI4 preserves saved legacy financial results and distinguishes fixed-horizon NPV from contract NPV. Application version 6.9.57 and ROI model 28 continue.
+
+---
+
 # v6.9.57-UI3 corrective package
 
 - Parent archive `cloud-inventory-roi-v6.9.57-UI2-render-ready.zip`

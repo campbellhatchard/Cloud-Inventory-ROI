@@ -1,7 +1,7 @@
 'use strict';
 
 /* One normalized, customer-safe report model for every Executive output.
-   Financial values come only from calcROI; adapters may format but never
+   Financial values come from the Executive Value Story; adapters may format but never
    recalculate them. */
 const { buildExecutiveValueStory } = require('./executive-value-story');
 const brand = require('./brand-system');
@@ -59,7 +59,8 @@ function buildCustomerROIReportData(source = {}, options = {}) {
       netValue: roi.totalContractNetBenefit,
       contractRoi: roi.totalContractRoi,
       npv: roi.totalContractNpv,
-      paybackMonths: roi.contractPayback
+      paybackMonths: roi.contractPayback,
+      ...(story.economics.savedSnapshot?{savedSnapshot:story.economics.savedSnapshot,paybackState:story.economics.paybackState}:{})
     },
     assumptions: {
       discountRate: number(roi.discountRate),

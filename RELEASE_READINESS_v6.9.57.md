@@ -1,3 +1,9 @@
+# v6.9.57-UI4 release readiness
+
+Review local evidence before deployment. The live acceptance check uses Ramp UP Test → Round One v1 and an authorized current Model v2.8 control. Verify saved annual benefit of $1,335,600, five-year NPV of −$336,837,748, and unavailable contract NPV on the legacy record. Review its Executive view and internal ROI report/PDF without saving or upgrading. Confirm Model v2.8 results and mixed-currency saved cards remain correct. The Product Owner controls deployment and final approval.
+
+---
+
 # v6.9.57-UI3 release readiness
 
 The two UI2 production findings, the local HTTP and Chrome results, and the release checks are documented in [UI3 certification](certification/ui3/QA_RESULTS_v6.9.57-UI3.md). The Product Owner controls deployment and production approval.

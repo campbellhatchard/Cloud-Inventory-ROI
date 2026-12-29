@@ -1,0 +1,325 @@
+{
+  "passed": 22,
+  "failed": 0,
+  "skipped": 0,
+  "results": [
+    {
+      "name": "CALC-01-normal",
+      "result": "PASS",
+      "valueHistory": {
+        "scenario_id": "049cf748-25bf-4f65-b4fb-9e959d09eef0",
+        "base_id": "db028987-1868-4d5e-be41-630f52615c32",
+        "scenario_version": 1,
+        "canonical_input": "revenue",
+        "value_text": "1250000",
+        "normalized_value": 1250000,
+        "unit": "currency_per_year",
+        "currency": "GBP",
+        "field_state": "estimated",
+        "provenance": {
+          "date": "2026-12-29",
+          "state": "estimated",
+          "source": "Rep updated — needs customer validation",
+          "eventId": "b2aa00ec-a712-426f-aa0b-5d442f3920b5"
+        },
+        "origin_event_id": "b2aa00ec-a712-426f-aa0b-5d442f3920b5",
+        "working_value": true
+      },
+      "id": "049cf748-25bf-4f65-b4fb-9e959d09eef0",
+      "field": "revenue",
+      "value": 1250000,
+      "currency": "GBP",
+      "current": true,
+      "stage": "Stage 2 — Define Economic Consequences",
+      "versions": 1
+    },
+    {
+      "name": "CALC-01-banner",
+      "result": "PASS",
+      "valueHistory": {
+        "scenario_id": "6ea95b54-334e-4d7e-bcb4-33cb24222e8a",
+        "base_id": "b5149771-6a07-4894-9591-62cba25eb304",
+        "scenario_version": 1,
+        "canonical_input": "revenue",
+        "value_text": "1250000",
+        "normalized_value": 1250000,
+        "unit": "currency_per_year",
+        "currency": "GBP",
+        "field_state": "estimated",
+        "provenance": {
+          "date": "2026-12-29",
+          "state": "estimated",
+          "source": "Rep updated — needs customer validation",
+          "eventId": "c896aac8-8051-408e-8fec-c6c289cad404"
+        },
+        "origin_event_id": "c896aac8-8051-408e-8fec-c6c289cad404",
+        "working_value": true
+      },
+      "id": "6ea95b54-334e-4d7e-bcb4-33cb24222e8a",
+      "field": "revenue",
+      "value": 1250000,
+      "currency": "GBP",
+      "current": true,
+      "stage": "Stage 2 — Define Economic Consequences",
+      "versions": 1
+    },
+    {
+      "name": "CALC-02-normal",
+      "result": "PASS",
+      "valueHistory": {
+        "scenario_id": "482d1b53-5576-404f-8d90-48a2981dcb81",
+        "base_id": "a53c0ee9-138e-42c2-98c3-2c6059174c79",
+        "scenario_version": 1,
+        "canonical_input": "inventoryValue",
+        "value_text": "250000",
+        "normalized_value": 250000,
+        "unit": "currency",
+        "currency": "GBP",
+        "field_state": "estimated",
+        "provenance": {
+          "date": "2026-12-29",
+          "state": "estimated",
+          "source": "Rep updated — needs customer validation",
+          "eventId": "dad84d51-3a1d-4e6d-ab61-b5bf4a985208"
+        },
+        "origin_event_id": "dad84d51-3a1d-4e6d-ab61-b5bf4a985208",
+        "working_value": true
+      },
+      "id": "482d1b53-5576-404f-8d90-48a2981dcb81",
+      "field": "inventoryValue",
+      "value": 250000,
+      "currency": "GBP",
+      "current": true,
+      "stage": "Stage 2 — Define Economic Consequences",
+      "versions": 1
+    },
+    {
+      "name": "CALC-02-banner",
+      "result": "PASS",
+      "valueHistory": {
+        "scenario_id": "bf39849f-8180-468f-8b56-a947f4287af1",
+        "base_id": "05d0a765-7bc7-43af-bdd9-162253f02ca9",
+        "scenario_version": 1,
+        "canonical_input": "inventoryValue",
+        "value_text": "250000",
+        "normalized_value": 250000,
+        "unit": "currency",
+        "currency": "GBP",
+        "field_state": "estimated",
+        "provenance": {
+          "date": "2026-12-29",
+          "state": "estimated",
+          "source": "Rep updated — needs customer validation",
+          "eventId": "a8d923b8-f34f-483d-bed3-bd6c9c88e641"
+        },
+        "origin_event_id": "a8d923b8-f34f-483d-bed3-bd6c9c88e641",
+        "working_value": true
+      },
+      "id": "bf39849f-8180-468f-8b56-a947f4287af1",
+      "field": "inventoryValue",
+      "value": 250000,
+      "currency": "GBP",
+      "current": true,
+      "stage": "Stage 2 — Define Economic Consequences",
+      "versions": 1
+    },
+    {
+      "name": "CALC-03-normal",
+      "result": "PASS",
+      "valueHistory": {
+        "scenario_id": "3a652714-1985-489e-a5d0-ed5d566793c5",
+        "base_id": "f6c515b2-75cf-4ea3-9768-ace22e5bd558",
+        "scenario_version": 1,
+        "canonical_input": "userCount",
+        "value_text": "23",
+        "normalized_value": 23,
+        "unit": "people",
+        "currency": "GBP",
+        "field_state": "estimated",
+        "provenance": {
+          "date": "2026-12-29",
+          "state": "estimated",
+          "source": "Rep updated — needs customer validation",
+          "eventId": "79680e57-8480-4b33-a14a-ee5eed50a9db"
+        },
+        "origin_event_id": "79680e57-8480-4b33-a14a-ee5eed50a9db",
+        "working_value": true
+      },
+      "id": "3a652714-1985-489e-a5d0-ed5d566793c5",
+      "field": "userCount",
+      "value": 23,
+      "currency": "GBP",
+      "current": true,
+      "stage": "Stage 2 — Define Economic Consequences",
+      "versions": 1
+    },
+    {
+      "name": "CALC-03-banner",
+      "result": "PASS",
+      "valueHistory": {
+        "scenario_id": "c94381b5-8191-4710-8eb9-87c9bf3c3f2d",
+        "base_id": "8ece7401-2b78-4ceb-81e8-9d596db8977f",
+        "scenario_version": 1,
+        "canonical_input": "userCount",
+        "value_text": "23",
+        "normalized_value": 23,
+        "unit": "people",
+        "currency": "GBP",
+        "field_state": "estimated",
+        "provenance": {
+          "date": "2026-12-29",
+          "state": "estimated",
+          "source": "Rep updated — needs customer validation",
+          "eventId": "862374d8-846b-41c6-a931-07da044ff567"
+        },
+        "origin_event_id": "862374d8-846b-41c6-a931-07da044ff567",
+        "working_value": true
+      },
+      "id": "c94381b5-8191-4710-8eb9-87c9bf3c3f2d",
+      "field": "userCount",
+      "value": 23,
+      "currency": "GBP",
+      "current": true,
+      "stage": "Stage 2 — Define Economic Consequences",
+      "versions": 1
+    },
+    {
+      "name": "validation-missing",
+      "result": "PASS",
+      "browserBlocked": true,
+      "writes": 0
+    },
+    {
+      "name": "validation-placeholder",
+      "result": "PASS",
+      "browserBlocked": true,
+      "writes": 0
+    },
+    {
+      "name": "validation-blank",
+      "result": "PASS",
+      "browserBlocked": true,
+      "writes": 0
+    },
+    {
+      "name": "validation-zero",
+      "result": "PASS",
+      "browserBlocked": true,
+      "writes": 0
+    },
+    {
+      "name": "failed-save-retains-draft",
+      "result": "PASS",
+      "status": 503,
+      "draftRetained": true,
+      "writes": 0
+    },
+    {
+      "name": "existing-version-cancel-confirm",
+      "result": "PASS",
+      "versions": 2,
+      "currentId": "191f20bf-ed3b-48f5-9c8a-a63124e93995"
+    },
+    {
+      "name": "read-only-browser-and-api",
+      "result": "PASS",
+      "status": 403,
+      "writes": 0
+    },
+    {
+      "name": "UI1-tour-pointer-1440x1000",
+      "result": "PASS",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "geometry": {
+        "x": 802.234375,
+        "y": 953,
+        "reachable": true,
+        "hit": "<button data-context-action=\"save\" onclick=\"saveUnsavedScenario()\" style=\"background:#F59E0B;color:#1E2931;border:none;border-radius:6px;padding:4px 12px;font-size:12px;font-weight"
+      },
+      "posts": 1,
+      "versions": 1
+    },
+    {
+      "name": "UI1-tour-pointer-1280x800",
+      "result": "PASS",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "geometry": {
+        "x": 722.234375,
+        "y": 753,
+        "reachable": true,
+        "hit": "<button data-context-action=\"save\" onclick=\"saveUnsavedScenario()\" style=\"background:#F59E0B;color:#1E2931;border:none;border-radius:6px;padding:4px 12px;font-size:12px;font-weight"
+      },
+      "posts": 1,
+      "versions": 1
+    },
+    {
+      "name": "UI1-tour-pointer-390x844",
+      "result": "PASS",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "geometry": {
+        "x": 277.234375,
+        "y": 797,
+        "reachable": true,
+        "hit": "<button data-context-action=\"save\" onclick=\"saveUnsavedScenario()\" style=\"background:#F59E0B;color:#1E2931;border:none;border-radius:6px;padding:4px 12px;font-size:12px;font-weight"
+      },
+      "posts": 1,
+      "versions": 1
+    },
+    {
+      "name": "UI1-tour-keyboard-failed-save-retry",
+      "result": "PASS",
+      "failedStatus": 503,
+      "retained": true,
+      "versions": 1
+    },
+    {
+      "name": "UI1-currency-USD",
+      "result": "PASS",
+      "currency": "USD",
+      "revenue": 1250000,
+      "inventory": 250000,
+      "versions": 1
+    },
+    {
+      "name": "UI1-currency-GBP",
+      "result": "PASS",
+      "currency": "GBP",
+      "revenue": 1250000,
+      "inventory": 250000,
+      "versions": 1
+    },
+    {
+      "name": "UI1-currency-EUR",
+      "result": "PASS",
+      "currency": "EUR",
+      "revenue": 1250000,
+      "inventory": 250000,
+      "versions": 1
+    },
+    {
+      "name": "UI1-currency-AUD",
+      "result": "PASS",
+      "currency": "AUD",
+      "revenue": 1250000,
+      "inventory": 250000,
+      "versions": 1
+    },
+    {
+      "name": "UI1-currency-NZD",
+      "result": "PASS",
+      "currency": "NZD",
+      "revenue": 1250000,
+      "inventory": 250000,
+      "versions": 1
+    }
+  ]
+}

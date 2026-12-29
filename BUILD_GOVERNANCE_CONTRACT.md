@@ -616,7 +616,7 @@ Solution Fit upload completion means the server returned an ACTIVE attachment. T
 
 ## CANONICAL SCENARIO FINANCIAL SUMMARY INVARIANT
 
-Saved Scenarios and Compare must consume one null-preserving read-time financial summary over each saved scenario version. Compatibility aliases may interpret an existing authoritative legacy value but may not recompute ROI, upgrade the saved model, or turn an absent value into zero. ROI Model v2.8 remains the only calculation authority for current scenarios.
+Saved Scenarios and Compare must consume one null-preserving read-time financial summary over each saved scenario version. Compatibility aliases may interpret an existing authoritative legacy value but may not recompute ROI, upgrade the saved model, or turn an absent value into zero. The Calculator and saved outputs preserve explicit legacy model snapshots. Fixed-horizon NPV retains its own horizon and never fills a missing contract NPV. Incomplete historical detail remains internal and any reported driver trace must reconcile to the saved authority. ROI Model v2.8 remains the only calculation authority for current scenarios.
 
 Saved Scenarios cards and their version history display monetary values in each saved record's currency, independently of the open Calculator. The summary endpoint supplies the currency on first load and after refresh.
 

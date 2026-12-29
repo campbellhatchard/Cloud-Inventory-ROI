@@ -185,22 +185,6 @@ const LIST_COLS = `
   s.outcome, s.outcome_reason, s.realized_value, s.outcome_at,
   s.customer_id,
   s.data AS financial_source,
-  (s.data->>'annualBenefit')::numeric AS annual_benefit,
-  COALESCE((s.data->>'totalContractRoi')::numeric,(s.data->>'roi')::numeric) AS roi,
-  (s.data->>'npv3')::numeric          AS npv3,
-  COALESCE((s.data->>'totalContractNpv')::numeric,(s.data->>'npv5')::numeric) AS npv5,
-  COALESCE((s.data->>'contractPayback')::numeric,(s.data->>'paybackFromSigning')::numeric,(s.data->>'payback')::numeric) AS payback,
-  (s.data->>'totalContractBenefit')::numeric AS total_contract_benefit,
-  (s.data->>'totalContractInvestment')::numeric AS total_contract_investment,
-  (s.data->>'totalContractNetBenefit')::numeric AS total_contract_net_benefit,
-  (s.data->>'totalContractRoi')::numeric AS total_contract_roi,
-  (s.data->>'totalContractNpv')::numeric AS total_contract_npv,
-  (s.data->>'contractPayback')::numeric AS contract_payback,
-  (s.data->>'contractMonths')::numeric AS contract_months,
-  (s.data->>'invest')::numeric AS annual_subscription,
-  (s.data->>'otc')::numeric AS one_time_costs,
-  (s.data->>'revenue')::numeric AS revenue,
-  (s.data->>'users')::numeric AS users,
   u.username AS owner_username
   ,COALESCE(g.current_stage, 2) AS current_buy_cycle_stage
   ,COALESCE(g.rep_assessed_stage, COALESCE(g.current_stage, 2)) AS rep_assessed_stage
@@ -223,7 +207,7 @@ function presentScenario(row) {
   const narrative=resolveExecutiveNarrative(scenario.data||{});
   scenario.data={...(scenario.data||{}),threeWhysAct:narrative.whyChange.value||null,threeWhysNow:narrative.whyNow.value||null,threeWhysCi:narrative.whyCloudInventory.value||null,threeWhysMeta:{whyChange:narrative.whyChange.meta,whyNow:narrative.whyNow.meta,whyCloudInventory:narrative.whyCloudInventory.meta}};
   const narrativeRevision=executiveNarrativeRevision(scenario.data);
-  const financial=scenarioFinancialSummary(financialSource||{},{scenarioVersion:row.version,currency:scenario.data.currency});
+  const financial=scenarioFinancialSummary(financialSource??row.data,{scenarioVersion:row.version,currency:scenario.data.currency});
   const stage = parseBuyCycleStage(row.current_buy_cycle_stage, BUYCYCLE_MIN_STAGE);
   return {
     ...scenario,
@@ -231,8 +215,10 @@ function presentScenario(row) {
     currency:financial.currency,
     annual_benefit:financial.annualCustomerBenefit,
     roi:financial.contractROI,
-    npv3:financial.NPV,
-    npv5:financial.NPV,
+    npv3:financial.threeYearNpv,
+    npv5:financial.fiveYearNpv,
+    year1_benefit:financial.year1Benefit,
+    model_version:financial.modelVersion,
     payback:financial.paybackMonths,
     total_contract_benefit:financial.totalContractBenefit,
     total_contract_investment:financial.modeledCustomerInvestment,

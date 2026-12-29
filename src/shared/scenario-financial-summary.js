@@ -2,22 +2,30 @@
 
 const present=value=>value!==null&&value!==undefined&&value!=='';
 const first=(source,keys)=>{for(const key of keys){if(!present(source?.[key]))continue;const value=Number(source[key]);if(Number.isFinite(value))return value;}return null;};
+function isLegacyFinancialSnapshot(data){
+ const version=first(data,['modelVersion']);
+ return version>0&&version<28;
+}
 
 /* Read-time compatibility only. This never recalculates economics and never
    turns a genuinely missing value into zero. */
 function scenarioFinancialSummary(data={},context={}){
  let contractTermMonths=first(data,['contractMonths','contractTermMonths','termMonths','contractTerm']);
- if(contractTermMonths===null){const years=first(data,['contractYearCount','contractYears']);if(years!==null)contractTermMonths=years*12;}
+ if(contractTermMonths===null){const years=first(data,['contractYearCount'])??(Array.isArray(data.contractYears)?null:first(data,['contractYears']));if(years!==null)contractTermMonths=years*12;}
+ const legacy=isLegacyFinancialSnapshot(data);
  return Object.freeze({
   currency:String(data.currency||context.currency||'USD').toUpperCase(),
   contractTermMonths,
   annualCustomerBenefit:first(data,['annualBenefit','annualCustomerBenefit']),
+  year1Benefit:first(data,['year1Benefit']),
   modeledCustomerInvestment:first(data,['totalContractInvestment','modeledCustomerInvestment']),
   totalContractBenefit:first(data,['totalContractBenefit','contractBenefit']),
-  netEconomicBenefit:first(data,['totalContractNetBenefit','contractNetBenefit','netEconomicBenefit','netBenefit']),
-  contractROI:first(data,['totalContractRoi','contractROI','roi']),
-  NPV:first(data,['totalContractNpv','contractNpv','npv5','npv3','npv']),
-  paybackMonths:first(data,['contractPayback','paybackFromSigning','payback']),
+  netEconomicBenefit:first(data,legacy?['totalContractNetBenefit','contractNetBenefit','netEconomicBenefit']:['totalContractNetBenefit','contractNetBenefit','netEconomicBenefit','netBenefit']),
+  contractROI:first(data,legacy?['totalContractRoi','contractROI']:['totalContractRoi','contractROI','roi']),
+  NPV:first(data,['totalContractNpv','contractNpv']),
+  threeYearNpv:first(data,['npv3']),
+  fiveYearNpv:first(data,['npv5']),
+  paybackMonths:first(data,legacy?['contractPayback']:['contractPayback','paybackFromSigning','payback']),
   annualSubscription:first(data,['invest','annualSubscription']),
   oneTimeCosts:first(data,['otc','oneTimeCosts']),
   revenue:first(data,['revenue']),
@@ -27,4 +35,4 @@ function scenarioFinancialSummary(data={},context={}){
  });
 }
 
-module.exports={scenarioFinancialSummary};
+module.exports={scenarioFinancialSummary,isLegacyFinancialSnapshot};

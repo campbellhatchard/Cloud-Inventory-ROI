@@ -72,7 +72,7 @@ test('REG-6945-04 completed evidence leaves the local queue and cannot be upload
 
 test('REG-6945-05 legacy scenario financial summary preserves authoritative values and null semantics',()=>{
  const legacy=scenarioFinancialSummary({currency:'USD',annualBenefit:21200000,contractTermMonths:36,roi:810,npv5:40348000,netBenefit:31800000,paybackFromSigning:8,invest:900000},{scenarioVersion:2});
- assert.deepEqual({term:legacy.contractTermMonths,roi:legacy.contractROI,npv:legacy.NPV,net:legacy.netEconomicBenefit,payback:legacy.paybackMonths},{term:36,roi:810,npv:40348000,net:31800000,payback:8});
+ assert.deepEqual({term:legacy.contractTermMonths,roi:legacy.contractROI,npv:legacy.NPV,npv5:legacy.fiveYearNpv,net:legacy.netEconomicBenefit,payback:legacy.paybackMonths},{term:36,roi:810,npv:null,npv5:40348000,net:31800000,payback:8});
  const absent=scenarioFinancialSummary({annualBenefit:0});assert.equal(absent.annualCustomerBenefit,0);assert.equal(absent.contractROI,null);assert.equal(absent.NPV,null);assert.equal(absent.paybackMonths,null);
  const routes=read('src/routes/scenarios.js'),app=read('public/app.js');assert.match(routes,/scenarioFinancialSummary\(financialSource/);assert.doesNotMatch(app,/annualBenefit:\s*parseFloat\(r\.annual_benefit\)\s*\|\|\s*0/);
 });

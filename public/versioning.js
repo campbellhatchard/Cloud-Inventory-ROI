@@ -181,6 +181,7 @@ async function showVersionHistory(baseIdOrScenarioId) {
 }
 
 function renderVersionHistoryModal(rows) {
+  const showFiveYear=rows.some(s=>isSavedLegacyEconomics(s)&&s.npv5!=null);
   var old = document.getElementById('versionHistoryModal');
   if (old) old.remove();
   var modal = document.createElement('div');
@@ -204,8 +205,9 @@ function renderVersionHistoryModal(rows) {
       + '<td>' + verBadge + '</td>'
       + '<td style="font-size:12px;">' + s.date + '</td>'
       + '<td class="pos">' + moneyFull(s.annualBenefit, s.currency) + '</td>'
-      + '<td style="color:var(--blue);font-weight:600;">' + fmtPct(s.totalContractRoi ?? s.roi) + '</td>'
-      + '<td class="' + ((s.totalContractNpv ?? s.npv3 ?? s.npv5) >= 0 ? 'pos' : 'neg') + '">' + moneyFull(s.totalContractNpv ?? s.npv3 ?? s.npv5, s.currency) + '</td>'
+      + '<td style="color:var(--blue);font-weight:600;">' + fmtPct(s.totalContractRoi ?? (isSavedLegacyEconomics(s)?null:s.roi)) + '</td>'
+      + '<td class="' + (s.totalContractNpv==null?'':s.totalContractNpv>=0?'pos':'neg') + '">' + savedContractNpvLabel(s) + '</td>'
+      + (showFiveYear ? '<td>' + moneyFull(isSavedLegacyEconomics(s)?s.npv5:null,s.currency) + '</td>' : '')
       + '<td style="color:var(--gray-500);font-size:11px;">' + (s.versionNote || '\u2014') + '</td>'
       + '<td>' + actions + '</td>'
       + '</tr>';
@@ -218,7 +220,7 @@ function renderVersionHistoryModal(rows) {
     + (hasMulti ? '<div class="vh-diff-hint" id="vhDiffHint">Select two versions to compare</div>' : '')
     + '<div class="vh-table-wrap"><table class="vh-table"><thead><tr>'
     + (hasMulti ? '<th style="width:28px;"></th>' : '')
-    + '<th>Version</th><th>Saved</th><th>Annual benefit</th><th>Contract ROI</th><th>Contract NPV</th><th>Note</th><th>Actions</th>'
+    + '<th>Version</th><th>Saved</th><th>Annual benefit</th><th>Contract ROI</th><th>Contract NPV</th>'+(showFiveYear?'<th>Five-year NPV</th>':'')+'<th>Note</th><th>Actions</th>'
     + '</tr></thead><tbody>' + tableRows + '</tbody></table></div>'
     + '<div class="btn-row" style="margin-top:1rem;">'
     + (hasMulti ? '<button class="btn btn-primary" id="vhDiffBtn" disabled onclick="vhStartDiff()">Compare selected</button>' : '')
@@ -272,10 +274,11 @@ async function vhStartDiff() {
 function showVersionDiff(older, newer, verOld, verNew, scenName, allRows) {
   var old = document.getElementById('versionDiffModal');
   if (old) old.remove();
-  var oData = older.data || {};
-  var nData = newer.data || {};
+  const savedValues=row=>({...row.data,annualBenefit:row.annual_benefit,totalContractRoi:row.total_contract_roi,totalContractNpv:row.total_contract_npv,contractPayback:row.contract_payback,npv5:row.npv5});
+  var oData = savedValues(older);
+  var nData = savedValues(newer);
 
-  function fmt$(v) { return (v != null && v !== '') ? fmtFull(Number(v)) : '\u2014'; }
+  function fmt$(v,code) { return (v != null && v !== '') ? moneyFull(Number(v),code) : '\u2014'; }
   function fmtN(v) { return (v != null && v !== '') ? Number(v).toLocaleString() : '\u2014'; }
   function fmtP(v) { return (v != null && v !== '') ? Math.round(Number(v)) + '%' : '\u2014'; }
   function fmtPD(v){ return (v != null && v !== '') ? (Number(v)*100).toFixed(1) + '%' : '\u2014'; }
@@ -287,6 +290,7 @@ function showVersionDiff(older, newer, verOld, verNew, scenName, allRows) {
       { label:'Annual benefit',    key:'annualBenefit', fmt:fmt$,  higher:true },
       { label:'Contract ROI',      key:'totalContractRoi', fmt:fmtP,  higher:true },
       { label:'Contract NPV',      key:'totalContractNpv', fmt:fmt$,  higher:true },
+      { label:'Five-year NPV',     key:'npv5', fmt:fmt$,  higher:true },
       { label:'Payback from signing', key:'contractPayback', fmt:fmtM, higher:false }
     ]},
     { label:'Core inputs', icon:'\ud83c\udfe2', fields:[
@@ -329,9 +333,9 @@ function showVersionDiff(older, newer, verOld, verNew, scenName, allRows) {
       var sOld = (vOld == null || vOld === '') ? '' : String(Number(vOld).toFixed(6));
       var sNew = (vNew == null || vNew === '') ? '' : String(Number(vNew).toFixed(6));
       if (sOld === sNew) return '';
-      var fOld = f.fmt(vOld), fNew = f.fmt(vNew);
+      var fOld = f.fmt(vOld,older.currency), fNew = f.fmt(vNew,newer.currency);
       var arrow = '', arrowCls = '';
-      if (vOld !== '' && vNew !== '' && vOld != null && vNew != null) {
+      if ((f.fmt!==fmt$||older.currency===newer.currency)&&vOld !== '' && vNew !== '' && vOld != null && vNew != null) {
         var nOld = Number(vOld), nNew = Number(vNew);
         if (!isNaN(nOld) && !isNaN(nNew) && nOld !== nNew) {
           var improved = f.higher ? nNew > nOld : nNew < nOld;
@@ -498,7 +502,7 @@ function renderListVersioned() {
       </div>
       <div class="scenario-kpis">
         <div class="sk-main" style="color:${kpiColor}">${moneyFull(s.annualBenefit, s.currency)}/yr</div>
-        <div class="sk-sub">${fmtPct(s.totalContractRoi ?? s.roi)} contract ROI · Contract NPV: ${moneyFull(s.totalContractNpv ?? s.npv3 ?? s.npv5, s.currency)}</div>
+        <div class="sk-sub">${fmtPct(s.totalContractRoi ?? (isSavedLegacyEconomics(s)?null:s.roi))} contract ROI · Contract NPV: ${savedContractNpvLabel(s)}${isSavedLegacyEconomics(s)&&s.npv5!=null?' · Five-year NPV: '+moneyFull(s.npv5,s.currency):''}</div>
         <div class="sk-sub">Payback: ${payStr(s.payback)}</div>
       </div>
       <div class="scenario-actions">
@@ -605,8 +609,8 @@ const DIFF_FIELDS = [
   ['inventoryValue','Inventory value','money'],['invTurnsCurrent','Inventory turns',null],
   ['otifBaseline','OTIF baseline','pct'],['otifTarget','OTIF target','pct'],
   ['itCost','IT cost','money'],['revenue','Revenue','money'],
-  ['annualBenefit','Annual benefit','money'],['roi','ROI','pct'],
-  ['npv3','NPV (3yr)','money'],['npv5','NPV (5yr)','money']
+  ['annualBenefit','Annual benefit','money'],['contractRoi','Contract ROI','pct'],
+  ['contractNpv','Contract NPV','money'],['npv3','Three-year NPV','money'],['npv5','Five-year NPV','money']
 ];
 
 async function renderVersionCompare(baseId, versions, idA, idB) {
@@ -615,14 +619,15 @@ async function renderVersionCompare(baseId, versions, idA, idB) {
     const r = await apiFetch('/api/scenarios/' + id);
     if (!r || !r.ok) return null;
     const full = await r.json();
-    return full.data || {};
+    return {...full.data,currency:full.currency,annualBenefit:full.annual_benefit,contractRoi:full.total_contract_roi,
+      contractNpv:full.total_contract_npv,npv3:full.npv3,npv5:full.npv5};
   };
   const [dA, dB] = await Promise.all([fetchData(idA), fetchData(idB)]);
   if (!dA || !dB) { showToast('Could not load version data.'); return; }
 
-  const fmtVal = (v, kind) => {
+  const fmtVal = (v, kind, code) => {
     if (v === undefined || v === null || v === '') return '—';
-    if (kind === 'money') return (typeof fmtFull === 'function') ? fmtFull(v) : '$' + v;
+    if (kind === 'money') return moneyFull(v,code);
     if (kind === 'pct')   return (typeof fmtPct === 'function') ? fmtPct(v) : v + '%';
     return String(v);
   };
@@ -631,12 +636,12 @@ async function renderVersionCompare(baseId, versions, idA, idB) {
   const rows = DIFF_FIELDS.map(([key,label,kind]) => {
     const a = dA[key], b = dB[key];
     const changed = String(a) !== String(b);
-    const delta = (kind === 'money' || kind === 'pct') && typeof a === 'number' && typeof b === 'number' && a !== b
-      ? `<span class="vc-delta ${b>a?'up':'down'}">${b>a?'▲':'▼'} ${fmtVal(Math.abs(b-a), kind)}</span>` : '';
+    const delta = (kind === 'pct'||kind==='money'&&dA.currency===dB.currency) && typeof a === 'number' && typeof b === 'number' && a !== b
+      ? `<span class="vc-delta ${b>a?'up':'down'}">${b>a?'▲':'▼'} ${fmtVal(Math.abs(b-a),kind,dB.currency)}</span>` : '';
     return `<tr class="${changed?'vc-changed':''}">
       <td class="vc-label">${label}</td>
-      <td>${fmtVal(a,kind)}</td>
-      <td>${fmtVal(b,kind)} ${delta}</td>
+      <td>${fmtVal(a,kind,dA.currency)}</td>
+      <td>${fmtVal(b,kind,dB.currency)} ${delta}</td>
     </tr>`;
   }).join('');
 

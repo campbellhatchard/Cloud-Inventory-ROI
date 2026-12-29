@@ -84,6 +84,8 @@ function normaliseRow(r) {
       : '—',
     dateISO:       r.updated_at,
     annualBenefit: r.annual_benefit == null ? null : Number(r.annual_benefit),
+    year1Benefit: r.year1_benefit == null ? null : Number(r.year1_benefit),
+    modelVersion: r.model_version == null ? null : Number(r.model_version),
     roi:           r.roi == null ? null : Number(r.roi),
     npv3:          r.npv3 == null ? null : Number(r.npv3),
     npv5:          r.npv5 == null ? null : Number(r.npv5),
@@ -111,6 +113,15 @@ function normaliseRow(r) {
       users: r.users == null ? null : Number(r.users)
     }
   };
+}
+
+function isSavedLegacyEconomics(scenario) {
+  return scenario?.modelVersion>0&&scenario.modelVersion<28;
+}
+
+function savedContractNpvLabel(scenario) {
+  return isSavedLegacyEconomics(scenario)&&scenario.totalContractNpv==null
+    ? 'Unavailable' : moneyFull(scenario.totalContractNpv,scenario.currency);
 }
 function scenarioMatchesStageFilter(s,key){return !key||(key==='won'||key==='lost'?s.currentBuyCycleStage===7&&s.outcome===key:String(s.currentBuyCycleStage)===String(key));}
 function scenarioStageDisplay(s){if(s.currentBuyCycleStage===7&&s.outcome)return `Closed ${s.outcome==='won'?'Won':'Lost'}`;const short={2:'Economic Consequences',3:'Funding',4:'Decision Criteria',5:'Evaluation',6:'Vendor Selection',7:'Closed'};return `Stage ${s.currentBuyCycleStage||2} · ${short[s.currentBuyCycleStage||2]}`;}
@@ -343,7 +354,8 @@ function refreshRoiModelUpgradeControl(){
 function previewRoiModelUpgrade(){
   if(Number(window._roiModelVersion)>=28)return;
   if(window._currentOpportunityOutcome){showToast('Closed opportunities cannot be upgraded. Create a new active business case if new analysis is required.');return;}
-  const prior=getVals(),legacy=calcROI({...prior,modelVersion:Number(window._roiModelVersion)||27}),modern=calcROI({...prior,modelVersion:28});
+  const prior=getVals(),snapshot=window._calcLoadedScenarioMeta?.savedLegacyEconomics;
+  const legacy=snapshot||calcROI({...prior,modelVersion:Number(window._roiModelVersion)||27}),modern=calcROI({...prior,modelVersion:28});
   const currency=prior.currency||'USD',money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency,maximumFractionDigits:0}).format(Number(n)||0);
   const wrap=document.createElement('div');wrap.className='modal-overlay open';wrap.id='roiUpgradeModal';
   wrap.innerHTML=`<div class="modal" role="dialog" aria-modal="true"><button class="modal-close" onclick="document.getElementById('roiUpgradeModal').remove()">✕</button><div class="modal-title">Preview ROI Model v2.8</div><p>This preview does not change the saved v2.7 record. Upgrading creates a new scenario version.</p><table style="width:100%;margin:14px 0"><tr><th></th><th>Saved v2.7</th><th>Preview v2.8</th></tr><tr><td>Annual benefit</td><td>${money(legacy.annualBenefit)}</td><td>${money(modern.annualBenefit)}</td></tr><tr><td>Contract ROI</td><td>${legacy.totalContractRoi==null?'Not available':Math.round(legacy.totalContractRoi)+'%'}</td><td>${modern.totalContractRoi==null?'Not available':Math.round(modern.totalContractRoi)+'%'}</td></tr></table><p style="font-size:12px;color:var(--gray-500)">v2.8 applies contribution-margin service economics, accuracy calibration, and governed overlap rules. Review assumptions before saving.</p><div class="btn-row"><button class="btn btn-ghost" onclick="document.getElementById('roiUpgradeModal').remove()">Keep v2.7</button><button class="btn btn-primary" onclick="confirmRoiModelUpgrade()">Create v2.8 version</button></div></div>`;
@@ -461,6 +473,32 @@ function getVals() {
 function rClass(n) { if (!n&&n!==0) return 'r-neu'; return n>0?'r-pos':n<0?'r-neg':'r-neu'; }
 function lbClass(n) { return n>=0?'pos':'neg'; }
 
+function renderSavedLegacyEconomics(snapshot) {
+  const {currency,annualBenefit,year1Benefit,npv3,npv5,totalContractNpv,totalContractRoi,totalContractNetBenefit}=snapshot;
+  const amount=value=>value==null?'Unavailable':moneyFull(value,currency);
+  const roi=totalContractRoi==null?'Unavailable':fmtPct(totalContractRoi);
+  const metric=(id,value)=>{
+    const node=document.getElementById(id);
+    if(node)node.textContent=value;
+  };
+  metric('lb-benefit',amount(annualBenefit));
+  metric('lb-roi-label','Contract ROI');
+  metric('lb-roi',roi);
+  metric('lb-npv3',amount(totalContractNetBenefit));
+  metric('lb-npv5',amount(totalContractNpv));
+  const values=[['Saved annual benefit',amount(annualBenefit)],['Saved year-one benefit',amount(year1Benefit)],
+    ['Contract NPV',amount(totalContractNpv)],['Three-year NPV',amount(npv3)],['Five-year NPV',amount(npv5)],
+    ['Contract ROI',roi]];
+  const results=document.getElementById('roiGrid');
+  if(results)results.innerHTML=values.map(([label,value])=>`<div class="result-card r-neu"><div class="r-label">${label}</div><div class="r-value">${value}</div></div>`).join('');
+  const details=document.getElementById('contractEconomics');
+  if(details)details.innerHTML='<p class="field-hint">Historical figures are shown as saved. Use Preview v2.8 upgrade to review a new calculation.</p>';
+  const ramp=document.getElementById('rampPreview');
+  if(ramp)ramp.innerHTML='';
+  metric('implHint','Saved implementation inputs are shown above.');
+  window.CIAppContext?.sync();
+}
+
 /* ════════════════════════════════════════
    Recalculate
    ════════════════════════════════════════ */
@@ -489,6 +527,12 @@ function recalc() {
   if (typeof renderAccuracySuggestion === 'function') renderAccuracySuggestion(v);
 
   el('totalOTC').textContent = fmtFull(v.otc);
+  const snapshot=window._calcLoadedScenarioMeta?.savedLegacyEconomics;
+  if(v.modelVersion<28&&snapshot&&window._calcScenarioId===snapshot.id){
+    renderSavedLegacyEconomics(snapshot);
+    if(typeof isGuidedOn==='function'&&isGuidedOn()&&typeof stampSectionNumbers==='function')stampSectionNumbers(true);
+    return;
+  }
 
   // Write-off baseline hint
   const woHint = el('writeOffHint');
@@ -1057,7 +1101,8 @@ async function loadScenario(id, options = {}) {
       name: fullData.name || inputs.name || scenario?.name || 'Untitled',
       version: Number(fullData.version || scenario?.version || 1),
       isCurrent: fullData.is_current !== false,
-      canSaveVersion: fullData.canSaveVersion === true
+      canSaveVersion: fullData.canSaveVersion === true,
+      savedLegacyEconomics: Number(inputs.modelVersion)>0&&Number(inputs.modelVersion)<28?normaliseRow(fullData):null
     };
     const cid = (fullData && fullData.customer_id)
              || (scenario && scenario.customerId)
@@ -1176,7 +1221,7 @@ function renderList() {
       </div>
       <div class="scenario-kpis">
         <div class="sk-main">${moneyFull(s.annualBenefit, s.currency)}/yr</div>
-        <div class="sk-sub">${fmtPct(s.totalContractRoi ?? s.roi)} contract ROI · Contract NPV: ${moneyFull(s.totalContractNpv ?? s.npv3 ?? s.npv5, s.currency)}</div>
+        <div class="sk-sub">${fmtPct(s.totalContractRoi ?? (isSavedLegacyEconomics(s)?null:s.roi))} contract ROI · Contract NPV: ${savedContractNpvLabel(s)}${isSavedLegacyEconomics(s)&&s.npv5!=null?' · Five-year NPV: '+moneyFull(s.npv5,s.currency):''}</div>
       </div>
       <div class="scenario-actions">
         <button class="btn btn-ghost btn-sm" onclick="loadScenario('${s.id}')">Load</button>

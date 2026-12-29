@@ -175,24 +175,22 @@ function renderComparison() {
   const rows = [
     { label: 'Company',            fn: s => s.company },
     { label: 'Industry',           fn: s => IND[s.industry] ? IND[s.industry].label : '—' },
-    { label: 'Annual benefit',     fn: s => fmtFull(s.annualBenefit), cls: 'pos' },
+    { label: 'Annual benefit',     fn: s => moneyFull(s.annualBenefit,s.currency), cls: 'pos' },
     { label: 'Contract term',      fn: s => s.contractMonths==null?'Not yet established':`${s.contractMonths} months` },
     { label: 'Contract ROI',       fn: s => s.totalContractRoi==null?'Not yet established':fmtPct(s.totalContractRoi), cls: 'blue' },
-    { label: 'Contract NPV',       fn: s => s.totalContractNpv==null?'Not yet established':fmtFull(s.totalContractNpv), cls: s => s.totalContractNpv==null?'':(s.totalContractNpv >= 0 ? 'pos' : 'neg') },
-    { label: 'Net contract benefit', fn: s => s.totalContractNetBenefit==null?'Not yet established':fmtFull(s.totalContractNetBenefit), cls: s => s.totalContractNetBenefit==null?'':(s.totalContractNetBenefit >= 0 ? 'pos' : 'neg') },
+    { label: 'Contract NPV',       fn: s => s.totalContractNpv==null?'Unavailable':moneyFull(s.totalContractNpv,s.currency), cls: s => s.totalContractNpv==null?'':(s.totalContractNpv >= 0 ? 'pos' : 'neg') },
+    ...(selected.some(s=>isSavedLegacyEconomics(s)&&s.npv5!=null)?[{label:'Five-year NPV',fn:s=>moneyFull(isSavedLegacyEconomics(s)?s.npv5:null,s.currency)}]:[]),
+    { label: 'Net contract benefit', fn: s => s.totalContractNetBenefit==null?'Not yet established':moneyFull(s.totalContractNetBenefit,s.currency), cls: s => s.totalContractNetBenefit==null?'':(s.totalContractNetBenefit >= 0 ? 'pos' : 'neg') },
     { label: 'Payback from signing', fn: s => s.contractPayback === null ? 'Not achieved in term' : s.contractPayback === undefined ? 'Not yet established' : Number(s.contractPayback).toFixed(1)+' mo' },
-    { label: 'Annual subscription',fn: s => fmtFull(s.inputs?.invest) },
-    { label: 'One-time costs',     fn: s => fmtFull(s.inputs?.otc) },
-    { label: 'Revenue',            fn: s => fmtFull(s.inputs?.revenue) },
+    { label: 'Annual subscription',fn: s => moneyFull(s.inputs?.invest,s.currency) },
+    { label: 'One-time costs',     fn: s => moneyFull(s.inputs?.otc,s.currency) },
+    { label: 'Revenue',            fn: s => moneyFull(s.inputs?.revenue,s.currency) },
     { label: 'Users',              fn: s => Number.isFinite(Number(s.inputs?.users)) ? Math.round(Number(s.inputs.users)).toLocaleString() : 'Not yet established' },
     { label: 'Current BuyCycle Stage', fn: s => typeof scenarioStageDisplay==='function'?scenarioStageDisplay(s):(s.dealStage||'Stage 2') },
   ];
 
-  const best = (key, higherIsBetter = true) => {
-    const vals = selected.map(s => s[key]);
-    const extreme = higherIsBetter ? Math.max(...vals) : Math.min(...vals.filter(v => v !== null));
-    return extreme;
-  };
+  const sameCurrency=new Set(selected.map(s=>s.currency)).size===1;
+  const best = key => Math.max(...selected.map(s=>s[key]).filter(Number.isFinite));
 
   const bestBenefit = best('annualBenefit');
   const bestRoi = best('totalContractRoi');
@@ -214,9 +212,9 @@ function renderComparison() {
               ${selected.map(s => {
                 const val = row.fn(s);
                 const cls = typeof row.cls === 'function' ? row.cls(s) : (row.cls || '');
-                const isBest = row.label === 'Annual benefit' && s.annualBenefit === bestBenefit
+                const isBest = row.label === 'Annual benefit' && sameCurrency && s.annualBenefit === bestBenefit
                   || row.label === 'Contract ROI' && s.totalContractRoi === bestRoi
-                  || row.label === 'Contract NPV' && s.totalContractNpv === bestNpv;
+                  || row.label === 'Contract NPV' && sameCurrency && s.totalContractNpv === bestNpv;
                 return `<td class="${cls}">${val}${isBest ? ' <span class="best-badge">★ Best</span>' : ''}</td>`;
               }).join('')}
             </tr>`).join('')}
@@ -239,9 +237,17 @@ function renderSensitivity() {
     el.innerHTML='<div class="empty-state sensitivity-empty"><h3>No Business Case</h3><p>Select or save an authorized customer scenario before running Sensitivity Analysis.</p><button class="btn btn-primary" type="button" onclick="openCustomerSwitcher?.({targetTab:\'calc\'})">Select customer</button></div>';
     return;
   }
+  if (window._calcLoadedScenarioMeta?.savedLegacyEconomics) {
+    el.innerHTML='<div class="empty-state sensitivity-empty"><h3>Sensitivity unavailable for this saved model</h3><p>See the original results in Calculator. Use Preview v2.8 upgrade in Calculator to compare with the current model.</p></div>';
+    return;
+  }
   const v = getVals();
   const base = calcROI(v);
-  const contractNpv = r => Number.isFinite(r.totalContractNpv) ? r.totalContractNpv : r.npv5;
+  if (!Number.isFinite(base.totalContractNpv)) {
+    el.innerHTML='<div class="empty-state sensitivity-empty"><p>Contract NPV is unavailable.</p></div>';
+    return;
+  }
+  const contractNpv = r => r.totalContractNpv;
   const contractMonths = Number(base.contractMonths || v.contractMonths || 36);
   const contractLabel = contractMonths % 12 === 0 ? (contractMonths/12) + '-year contract NPV' : contractMonths + '-month contract NPV';
 
@@ -622,12 +628,16 @@ async function openMailto() {try{const email=await composeCurrentGovernedEmail()
    ───────────────────────────────────────── */
 async function pushToCRM(crmType) {
   const v = getVals();
-  const r = calcROI(v);
+  const saved = window._calcLoadedScenarioMeta?.savedLegacyEconomics;
+  const r = saved || calcROI(v);
   if (!r) { showToast('ROI economics are not yet established. Complete and save the value case before copying it.'); return; }
+  const amount = value => value==null?'Unavailable':moneyFull(value,saved?.currency||v.currency);
+  const payback = r.contractPayback==null?(saved?'Unavailable':'Not achieved in term'):r.contractPayback.toFixed(1)+' mo';
+  const fiveYear = saved?.npv5==null?'':'\nFive-year NPV: '+amount(saved.npv5);
   const note = `Cloud Inventory ROI Analysis — ${v.company}
-Annual Benefit: ${fmtFull(r.annualBenefit)} | Contract ROI: ${r.totalContractRoi==null?'Not yet established':fmtPct(r.totalContractRoi)} | Payback from signing: ${r.contractPayback==null?'Not achieved in term':r.contractPayback.toFixed(1)+' mo'}
-Contract NPV: ${fmtFull(r.totalContractNpv)} | Net Contract Benefit: ${fmtFull(r.totalContractNetBenefit)}
-Modeled Customer Investment: ${fmtFull(r.totalContractInvestment)} over ${r.contractMonths} months
+Annual Benefit: ${amount(r.annualBenefit)} | Contract ROI: ${r.totalContractRoi==null?'Unavailable':fmtPct(r.totalContractRoi)} | Payback from signing: ${payback}
+Contract NPV: ${amount(r.totalContractNpv)} | Net Contract Benefit: ${amount(r.totalContractNetBenefit)}${fiveYear}
+Modeled Customer Investment: ${amount(r.totalContractInvestment)} | Contract term: ${r.contractMonths==null?'Unavailable':r.contractMonths+' months'}
 Industry: ${IND[v.industry] ? IND[v.industry].label : '—'} | Users: ${Math.round(v.users)} | Revenue: ${fmtFull(v.revenue)}`;
   try{
     await navigator.clipboard.writeText(note);
@@ -951,7 +961,8 @@ async function renderAnalytics() {
   const total = savedScenarios.length;
   const avgBenefit = total ? savedScenarios.reduce((s,sc) => s + sc.annualBenefit, 0) / total : 0;
   const avgRoi     = total ? savedScenarios.reduce((s,sc) => s + Number(sc.totalContractRoi ?? sc.roi ?? 0), 0) / total : 0;
-  const avgContractNpv = total ? savedScenarios.reduce((s,sc) => s + Number(sc.totalContractNpv ?? sc.npv3 ?? sc.npv5 ?? 0), 0) / total : 0;
+  const contractNpvs=savedScenarios.map(s=>s.totalContractNpv).filter(Number.isFinite);
+  const avgContractNpv=contractNpvs.length?contractNpvs.reduce((sum,npv)=>sum+npv,0)/contractNpvs.length:null;
 
   // industry breakdown
   const byInd = {};
