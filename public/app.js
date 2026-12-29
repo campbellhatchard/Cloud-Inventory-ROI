@@ -983,6 +983,14 @@ async function saveScenario() {
 
 async function _doSave(v, dataBlob, baseId, note) {
   if (window._scenarioSaveInFlight) { showToast('Save already in progress.'); return null; }
+  const workspace = window.CIWorkspaceContext;
+  const saveWorkspace = workspace?.capture();
+  const sourceScenarioId = window._calcScenarioId;
+  const sourceCustomerId = window.currentScenarioCustomerId || window._activeCustomerMeta?.id || window._currentCustomerId;
+  const stillSavingThisWorkspace = () =>
+    (!saveWorkspace || workspace.isCurrent(saveWorkspace)) &&
+    window._calcScenarioId === sourceScenarioId &&
+    (window.currentScenarioCustomerId || window._activeCustomerMeta?.id || window._currentCustomerId) === sourceCustomerId;
   window._scenarioSaveInFlight = true;
   const saveButtons = document.querySelectorAll('#calcSaveBtn, #saveVersionModal button.btn-primary');
   saveButtons.forEach(button => { button.disabled = true; });
@@ -1004,10 +1012,12 @@ async function _doSave(v, dataBlob, baseId, note) {
     });
     if (!resp || !resp.ok) {
       const err = resp ? await resp.json() : { error: 'Network error' };
-      showToast('Save failed: ' + (err.error || 'Unknown error'));
+      if (stillSavingThisWorkspace()) showToast('Save failed: ' + (err.error || 'Unknown error'));
       return null;
     }
     const saved = await resp.json();
+    if (!stillSavingThisWorkspace()) return saved;
+    const savedCustomerId = saved.customer_id || saved.customerId || sourceCustomerId || null;
     window._opportunityValueOriginal=saved.opportunityProfile?.estimatedOpportunityValue??v.opportunityValue??null;
     window._opportunityValueStoredCurrency=saved.opportunityProfile?.currency||v.opportunityValueCurrency||v.currency;
     /* Saving creates a new immutable version. Subsequent Executive View
@@ -1016,7 +1026,7 @@ async function _doSave(v, dataBlob, baseId, note) {
     window._calcLoadedScenarioMeta = {
       id:saved.id,
       baseId:saved.baseId||baseId||saved.id,
-      customerId:saved.customerId||window.currentScenarioCustomerId||null,
+      customerId:savedCustomerId,
       name:saved.name||v.name,
       version:Number(saved.version||1),
       isCurrent:true,
@@ -1033,21 +1043,29 @@ async function _doSave(v, dataBlob, baseId, note) {
       window._loadingScenarioCurrency = false;
       recalc();
     }
+    if (savedCustomerId && saved.id) {
+      window.CIWorkspaceContext?.commit(saveWorkspace,{customerId:savedCustomerId,scenarioId:saved.id});
+      window.persistActiveCustomerContext?.({id:savedCustomerId,name:saved.company||v.company},saved.id);
+    }
     showToast(`Saved v${saved.version} — "${saved.name}"`);
     /* Only now — after a confirmed successful save — is the form clean. */
     if (typeof clearAllWorkingDirty === 'function') clearAllWorkingDirty();
     else if (typeof clearCalcDirty === 'function') clearCalcDirty();
     trackEvent('scenario_saved', { company: v.company, version: saved.version });
     await fetchScenarios();
-    if (typeof refreshCalcScenarioPicker === 'function') refreshCalcScenarioPicker();
+    if ((!saveWorkspace || workspace.isCurrent(saveWorkspace)) && window._calcScenarioId === saved.id &&
+        typeof refreshCalcScenarioPicker === 'function') refreshCalcScenarioPicker();
     return saved;
   } catch(e) {
     console.error('_doSave error:', e.message);
-    showToast('Save failed — check your connection.');
+    if (stillSavingThisWorkspace()) showToast('Save failed — check your connection.');
     return null;
   } finally {
     window._scenarioSaveInFlight = false;
-    saveButtons.forEach(button => { button.disabled = false; });
+    if ((!saveWorkspace || workspace.isCurrent(saveWorkspace)) &&
+        (window.currentScenarioCustomerId || window._activeCustomerMeta?.id || window._currentCustomerId) === sourceCustomerId) {
+      saveButtons.forEach(button => { button.disabled = false; });
+    }
   }
 }
 
@@ -1077,6 +1095,10 @@ async function loadScenario(id, options = {}) {
     if (!resp || !resp.ok) { window._workspaceLoading=false; showToast('Could not load scenario.'); return false; }
     fullData = await resp.json();
     if (!workspaceCurrent()) return false;
+    if (options.expectedCustomerId && String(fullData.customer_id || '') !== String(options.expectedCustomerId)) {
+      window._workspaceLoading = false;
+      return false;
+    }
     inputs = fullData.data;
     window._roiModelVersion = Number(inputs && inputs.modelVersion) || 27;
     window._explicitRecoveryInputs = Array.isArray(inputs && inputs.explicitRecoveryInputs) ? inputs.explicitRecoveryInputs.slice() : [];

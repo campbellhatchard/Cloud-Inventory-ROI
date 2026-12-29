@@ -1,10 +1,14 @@
 {
   "applicationVersion": "6.9.57",
-  "parentVersion": "6.9.57-UI3",
-  "parentArchive": "cloud-inventory-roi-v6.9.57-UI3-render-ready.zip",
-  "parentSha256": "9B5476E047407B89046FAD6A39170D942E3E05F009628AC518A8E166946D0F8E",
-  "parentCommit": "84279924bed9062c4b60cef6bfc9269cde15dca5",
-  "candidate": "v6.9.57-UI4",
+  "parentVersion": "6.9.57-UI4",
+  "parentArchive": "cloud-inventory-roi-v6.9.57-UI4-render-ready.zip",
+  "parentSha256": "933A90E1463326EECC650D16D14E8F40CA476004E10E6E123B935A1E4F80979A",
+  "parentCommit": "a9dd2ea3788a1a2031d059596f264d3ee8baf6e7",
+  "candidate": "v6.9.57-UI5",
+  "verifiedUI4Baseline": {
+    "tree": "28d4b35f7ef72fc8f55dccffa67408aead2c9400",
+    "packageCommit": "a3c7f14c803d349c716e4305349eb776c654a072"
+  },
   "verifiedUI3Baseline": {
     "tree": "6006bd32ba9526d7fa95a9a0d1aa82ebcf212d31",
     "localImportCommit": "9986f487c80dcdd106f98473fc01c68df47b9f41",

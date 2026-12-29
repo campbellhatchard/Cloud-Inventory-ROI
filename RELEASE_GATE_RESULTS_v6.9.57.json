@@ -1,6 +1,6 @@
 {
   "release": "6.9.57",
-  "candidate": "v6.9.57-UI4",
+  "candidate": "v6.9.57-UI5",
   "correctivePredecessor": {
     "archive": "cloud-inventory-roi-v6.9.57-RC3-render-ready.zip",
     "sha256": "92D5589E5DD0CB391F57391177A26F0F9E4C890A95BFDD2CE0D1BD9DEA20A003",
@@ -9,10 +9,10 @@
     "deployedCommitReportedByProductOwner": "104a1e4"
   },
   "baseline": {
-    "archive": "cloud-inventory-roi-v6.9.57-UI3-render-ready.zip",
-    "sha256": "9B5476E047407B89046FAD6A39170D942E3E05F009628AC518A8E166946D0F8E"
+    "archive": "cloud-inventory-roi-v6.9.57-UI4-render-ready.zip",
+    "sha256": "933A90E1463326EECC650D16D14E8F40CA476004E10E6E123B935A1E4F80979A"
   },
-  "generatedAt": "2026-12-29T01:44:04.888Z",
+  "generatedAt": "2026-12-29T22:13:06.945Z",
   "environment": {
     "node": "v22.22.0",
     "npm": "10.9.4",
@@ -33,7 +33,7 @@
       "failed": 0,
       "skipped": 0,
       "notTested": 0,
-      "durationMs": 12036,
+      "durationMs": 83480,
       "result": "PASS"
     },
     {
@@ -46,7 +46,7 @@
       "failed": 0,
       "skipped": 0,
       "notTested": 0,
-      "durationMs": 2437,
+      "durationMs": 13300,
       "result": "PASS"
     },
     {
@@ -59,7 +59,7 @@
       "failed": 0,
       "skipped": 0,
       "notTested": 0,
-      "durationMs": 254852,
+      "durationMs": 494911,
       "result": "PASS"
     },
     {
@@ -80,11 +80,11 @@
       "executedCommand": "npm test",
       "executed": true,
       "exitCode": 0,
-      "passed": 863,
+      "passed": 866,
       "failed": 0,
       "skipped": 0,
       "notTested": 0,
-      "durationMs": 43703,
+      "durationMs": 68525,
       "result": "PASS"
     },
     {
@@ -97,7 +97,7 @@
       "failed": 0,
       "skipped": 0,
       "notTested": 0,
-      "durationMs": 388,
+      "durationMs": 815,
       "result": "PASS"
     },
     {
@@ -110,7 +110,7 @@
       "failed": 0,
       "skipped": 0,
       "notTested": 0,
-      "durationMs": 284,
+      "durationMs": 638,
       "result": "PASS"
     },
     {
@@ -123,7 +123,7 @@
       "failed": 0,
       "skipped": 0,
       "notTested": 0,
-      "durationMs": 301,
+      "durationMs": 611,
       "result": "PASS"
     },
     {
@@ -136,7 +136,7 @@
       "failed": 0,
       "skipped": 0,
       "notTested": 0,
-      "durationMs": 625,
+      "durationMs": 977,
       "result": "PASS"
     },
     {
@@ -149,7 +149,7 @@
       "failed": 0,
       "skipped": 0,
       "notTested": 0,
-      "durationMs": 3090,
+      "durationMs": 8118,
       "result": "PASS"
     },
     {
@@ -162,7 +162,7 @@
       "failed": 0,
       "skipped": 0,
       "notTested": 0,
-      "durationMs": 2189,
+      "durationMs": 5817,
       "result": "PASS"
     },
     {
@@ -175,7 +175,7 @@
       "failed": 0,
       "skipped": 0,
       "notTested": 0,
-      "durationMs": 1952,
+      "durationMs": 5045,
       "result": "PASS"
     },
     {
@@ -188,7 +188,7 @@
       "failed": 0,
       "skipped": 0,
       "notTested": 0,
-      "durationMs": 1745,
+      "durationMs": 3910,
       "result": "PASS"
     },
     {
@@ -201,7 +201,7 @@
       "failed": 0,
       "skipped": 0,
       "notTested": 0,
-      "durationMs": 3385,
+      "durationMs": 11648,
       "result": "PASS"
     },
     {
@@ -214,7 +214,7 @@
       "failed": 0,
       "skipped": 0,
       "notTested": 0,
-      "durationMs": 3295,
+      "durationMs": 7163,
       "result": "PASS"
     },
     {
@@ -227,7 +227,7 @@
       "failed": 0,
       "skipped": 0,
       "notTested": 0,
-      "durationMs": 2230,
+      "durationMs": 5754,
       "result": "PASS"
     },
     {
@@ -240,7 +240,7 @@
       "failed": 0,
       "skipped": 0,
       "notTested": 0,
-      "durationMs": 2472,
+      "durationMs": 7423,
       "result": "PASS"
     },
     {
@@ -253,7 +253,7 @@
       "failed": 0,
       "skipped": 0,
       "notTested": 0,
-      "durationMs": 2538,
+      "durationMs": 7083,
       "result": "PASS"
     },
     {
@@ -266,7 +266,7 @@
       "failed": 0,
       "skipped": 0,
       "notTested": 0,
-      "durationMs": 2317,
+      "durationMs": 6488,
       "result": "PASS"
     },
     {
@@ -279,7 +279,7 @@
       "failed": 0,
       "skipped": 0,
       "notTested": 0,
-      "durationMs": 1152,
+      "durationMs": 3237,
       "result": "PASS"
     },
     {
@@ -292,7 +292,7 @@
       "failed": 0,
       "skipped": 0,
       "notTested": 0,
-      "durationMs": 1516,
+      "durationMs": 4041,
       "result": "PASS"
     },
     {
@@ -305,7 +305,7 @@
       "failed": 0,
       "skipped": 0,
       "notTested": 0,
-      "durationMs": 2250,
+      "durationMs": 6331,
       "result": "PASS"
     },
     {
@@ -318,7 +318,7 @@
       "failed": 0,
       "skipped": 0,
       "notTested": 0,
-      "durationMs": 2678,
+      "durationMs": 5884,
       "result": "PASS"
     },
     {
@@ -331,7 +331,7 @@
       "failed": 0,
       "skipped": 0,
       "notTested": 0,
-      "durationMs": 2237,
+      "durationMs": 5213,
       "result": "PASS"
     },
     {
@@ -344,7 +344,7 @@
       "failed": 0,
       "skipped": 0,
       "notTested": 0,
-      "durationMs": 1841,
+      "durationMs": 3132,
       "result": "PASS"
     },
     {
@@ -357,7 +357,7 @@
       "failed": 0,
       "skipped": 0,
       "notTested": 0,
-      "durationMs": 3101,
+      "durationMs": 6293,
       "result": "PASS"
     },
     {
@@ -370,7 +370,7 @@
       "failed": 0,
       "skipped": 0,
       "notTested": 0,
-      "durationMs": 3111,
+      "durationMs": 5730,
       "result": "PASS"
     },
     {
@@ -383,7 +383,7 @@
       "failed": 0,
       "skipped": 0,
       "notTested": 0,
-      "durationMs": 1055,
+      "durationMs": 2272,
       "result": "PASS"
     },
     {
@@ -396,7 +396,7 @@
       "failed": 0,
       "skipped": 0,
       "notTested": 0,
-      "durationMs": 748,
+      "durationMs": 2132,
       "result": "PASS"
     },
     {
@@ -409,7 +409,7 @@
       "failed": 0,
       "skipped": 0,
       "notTested": 0,
-      "durationMs": 2071,
+      "durationMs": 4660,
       "result": "PASS"
     },
     {
@@ -422,7 +422,7 @@
       "failed": 0,
       "skipped": 0,
       "notTested": 0,
-      "durationMs": 800,
+      "durationMs": 1331,
       "result": "PASS"
     },
     {
@@ -435,7 +435,7 @@
       "failed": 0,
       "skipped": 0,
       "notTested": 0,
-      "durationMs": 1065,
+      "durationMs": 2225,
       "result": "PASS"
     },
     {
@@ -448,7 +448,7 @@
       "failed": 0,
       "skipped": 0,
       "notTested": 0,
-      "durationMs": 844,
+      "durationMs": 1421,
       "result": "PASS"
     },
     {
@@ -457,11 +457,11 @@
       "executedCommand": "npm run test:production-locks",
       "executed": true,
       "exitCode": 0,
-      "passed": 509,
+      "passed": 512,
       "failed": 0,
       "skipped": 0,
       "notTested": 0,
-      "durationMs": 9839,
+      "durationMs": 26826,
       "result": "PASS"
     },
     {
@@ -474,7 +474,7 @@
       "failed": 0,
       "skipped": 0,
       "notTested": 0,
-      "durationMs": 34183,
+      "durationMs": 37408,
       "result": "PASS"
     },
     {
@@ -487,7 +487,7 @@
       "failed": 0,
       "skipped": 0,
       "notTested": 0,
-      "durationMs": 827,
+      "durationMs": 823,
       "result": "PASS"
     },
     {
@@ -500,7 +500,7 @@
       "failed": 0,
       "skipped": 0,
       "notTested": 0,
-      "durationMs": 155,
+      "durationMs": 158,
       "result": "PASS"
     },
     {
@@ -513,7 +513,7 @@
       "failed": 0,
       "skipped": 0,
       "notTested": 0,
-      "durationMs": 170,
+      "durationMs": 176,
       "result": "PASS"
     },
     {
@@ -526,7 +526,7 @@
       "failed": 0,
       "skipped": 0,
       "notTested": 0,
-      "durationMs": 106,
+      "durationMs": 126,
       "result": "PASS"
     },
     {
@@ -539,7 +539,7 @@
       "failed": 0,
       "skipped": 0,
       "notTested": 0,
-      "durationMs": 109,
+      "durationMs": 177,
       "result": "PASS"
     },
     {
@@ -552,7 +552,7 @@
       "failed": 0,
       "skipped": 0,
       "notTested": 0,
-      "durationMs": 1504,
+      "durationMs": 1547,
       "result": "PASS",
       "outputResults": [
         {
@@ -564,7 +564,7 @@
           "passed": true,
           "audience": "internal",
           "artifactValidated": true,
-          "durationMs": 92,
+          "durationMs": 69,
           "error": null
         },
         {
@@ -576,7 +576,7 @@
           "passed": true,
           "audience": "internal",
           "artifactValidated": true,
-          "durationMs": 61,
+          "durationMs": 37,
           "error": null
         },
         {
@@ -588,7 +588,7 @@
           "passed": true,
           "audience": "customer",
           "artifactValidated": true,
-          "durationMs": 19,
+          "durationMs": 8,
           "error": null
         },
         {
@@ -600,7 +600,7 @@
           "passed": true,
           "audience": "customer",
           "artifactValidated": true,
-          "durationMs": 26,
+          "durationMs": 24,
           "error": null
         },
         {
@@ -612,7 +612,7 @@
           "passed": true,
           "audience": "customer",
           "artifactValidated": true,
-          "durationMs": 60,
+          "durationMs": 92,
           "error": null
         },
         {
@@ -624,7 +624,7 @@
           "passed": true,
           "audience": "customer",
           "artifactValidated": true,
-          "durationMs": 31,
+          "durationMs": 38,
           "error": null
         },
         {
@@ -636,7 +636,7 @@
           "passed": true,
           "audience": "customer",
           "artifactValidated": true,
-          "durationMs": 34,
+          "durationMs": 53,
           "error": null
         },
         {
@@ -648,7 +648,7 @@
           "passed": true,
           "audience": "customer",
           "artifactValidated": true,
-          "durationMs": 4,
+          "durationMs": 5,
           "error": null
         },
         {
@@ -660,7 +660,7 @@
           "passed": true,
           "audience": "internal",
           "artifactValidated": true,
-          "durationMs": 20,
+          "durationMs": 25,
           "error": null
         },
         {
@@ -672,7 +672,7 @@
           "passed": true,
           "audience": "customer",
           "artifactValidated": true,
-          "durationMs": 24,
+          "durationMs": 29,
           "error": null
         },
         {
@@ -684,7 +684,7 @@
           "passed": true,
           "audience": "customer",
           "artifactValidated": true,
-          "durationMs": 18,
+          "durationMs": 20,
           "error": null
         },
         {
@@ -696,7 +696,7 @@
           "passed": true,
           "audience": "internal",
           "artifactValidated": true,
-          "durationMs": 18,
+          "durationMs": 25,
           "error": null
         },
         {
@@ -708,7 +708,7 @@
           "passed": true,
           "audience": "internal",
           "artifactValidated": true,
-          "durationMs": 9,
+          "durationMs": 11,
           "error": null
         },
         {
@@ -720,7 +720,7 @@
           "passed": true,
           "audience": "customer",
           "artifactValidated": true,
-          "durationMs": 14,
+          "durationMs": 19,
           "error": null
         },
         {
@@ -732,7 +732,7 @@
           "passed": true,
           "audience": "customer",
           "artifactValidated": true,
-          "durationMs": 22,
+          "durationMs": 29,
           "error": null
         },
         {
@@ -744,7 +744,7 @@
           "passed": true,
           "audience": "customer",
           "artifactValidated": true,
-          "durationMs": 1,
+          "durationMs": 2,
           "error": null
         },
         {
@@ -756,7 +756,7 @@
           "passed": true,
           "audience": "customer",
           "artifactValidated": true,
-          "durationMs": 1,
+          "durationMs": 2,
           "error": null
         },
         {
@@ -768,7 +768,7 @@
           "passed": true,
           "audience": "customer",
           "artifactValidated": true,
-          "durationMs": 19,
+          "durationMs": 30,
           "error": null
         },
         {
@@ -780,7 +780,7 @@
           "passed": true,
           "audience": "customer",
           "artifactValidated": true,
-          "durationMs": 3,
+          "durationMs": 4,
           "error": null
         },
         {
@@ -792,7 +792,7 @@
           "passed": true,
           "audience": "internal",
           "artifactValidated": true,
-          "durationMs": 19,
+          "durationMs": 29,
           "error": null
         },
         {
@@ -804,7 +804,7 @@
           "passed": true,
           "audience": "internal",
           "artifactValidated": true,
-          "durationMs": 16,
+          "durationMs": 24,
           "error": null
         },
         {
@@ -816,7 +816,7 @@
           "passed": true,
           "audience": "internal",
           "artifactValidated": true,
-          "durationMs": 11,
+          "durationMs": 15,
           "error": null
         },
         {
@@ -828,7 +828,7 @@
           "passed": true,
           "audience": "internal",
           "artifactValidated": true,
-          "durationMs": 25,
+          "durationMs": 35,
           "error": null
         },
         {
@@ -840,7 +840,7 @@
           "passed": true,
           "audience": "customer",
           "artifactValidated": true,
-          "durationMs": 17,
+          "durationMs": 29,
           "error": null
         },
         {
@@ -852,7 +852,7 @@
           "passed": true,
           "audience": "customer",
           "artifactValidated": true,
-          "durationMs": 18,
+          "durationMs": 33,
           "error": null
         },
         {
@@ -864,7 +864,7 @@
           "passed": true,
           "audience": "internal",
           "artifactValidated": true,
-          "durationMs": 25,
+          "durationMs": 46,
           "error": null
         },
         {
@@ -876,7 +876,7 @@
           "passed": true,
           "audience": "internal",
           "artifactValidated": true,
-          "durationMs": 63,
+          "durationMs": 105,
           "error": null
         },
         {
@@ -888,7 +888,7 @@
           "passed": true,
           "audience": "internal",
           "artifactValidated": true,
-          "durationMs": 26,
+          "durationMs": 36,
           "error": null
         },
         {
@@ -900,7 +900,7 @@
           "passed": true,
           "audience": "internal",
           "artifactValidated": true,
-          "durationMs": 9,
+          "durationMs": 12,
           "error": null
         }
       ]
@@ -908,9 +908,9 @@
   ],
   "postgresIntegration": {
     "release": "6.9.57",
-    "generatedAt": "2026-12-29T01:44:04.884Z",
+    "generatedAt": "2026-12-29T22:13:06.940Z",
     "databaseUrlPresent": true,
-    "databaseName": "roi_ui4_certified_qa",
+    "databaseName": "roi_ui5_retry_qa",
     "postgresqlVersion": "PostgreSQL 16.15, compiled by Visual C++ build 1944, 64-bit",
     "node": "v22.22.0",
     "migration": {
@@ -946,12 +946,12 @@
     "cancelled": 0,
     "skipped": 0,
     "notTested": 0,
-    "durationMs": 254852,
+    "durationMs": 494911,
     "result": "PASS"
   },
   "r2Integration": {
     "release": "6.9.57",
-    "generatedAt": "2026-12-29T01:44:04.887Z",
+    "generatedAt": "2026-12-29T22:13:06.944Z",
     "endpointHost": null,
     "bucket": null,
     "region": "auto",

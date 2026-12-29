@@ -94,6 +94,7 @@ async function run(){
   results.push('Executive Web and internal ROI report/PDF preserve the original figures');
   await report.getByRole('button',{name:'Close',exact:true}).click();
   await page.reload();
+  await page.getByText('QA Historical USD loaded.',{exact:true}).waitFor();
   await page.locator('#nav-saved').click();
   const legacyCard=page.locator('.scenario-item').filter({hasText:'Round One'});
   await legacyCard.getByText(/Five-year NPV:/).waitFor();

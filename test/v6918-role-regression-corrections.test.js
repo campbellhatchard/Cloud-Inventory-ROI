@@ -131,7 +131,7 @@ test('Sales Manager deep links preserve the reviewed customer and tolerate times
 
 test('an authorized active customer workspace is restored after a browser reload',()=>{
   const switcher=read('public/customer-switcher.js'),app=read('public/app.js');
-  assert.match(switcher,/sessionStorage\.setItem\(activeKey\(\),JSON\.stringify\(\{customerId:item\.id,tab:destination\}\)\)/);
+  assert.match(switcher,/sessionStorage\.setItem\(activeKey\(\),JSON\.stringify\(\{customerId:item\.id,scenarioId:window\._calcScenarioId\|\|null,tab:destination\}\)\)/);
   assert.match(switcher,/async function restoreActive\(\)/);
   assert.match(app,/window\.restoreLastCustomerContext\?\.\(\)/);
 });

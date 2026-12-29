@@ -1,3 +1,13 @@
+# v6.9.57-UI5 corrective package
+
+- Parent archive `cloud-inventory-roi-v6.9.57-UI4-render-ready.zip`
+- Parent SHA-256 `933A90E1463326EECC650D16D14E8F40CA476004E10E6E123B935A1E4F80979A`
+- Parent Render commit `a9dd2ea3788a1a2031d059596f264d3ee8baf6e7`
+
+UI5 corrects workspace restoration following a successful Calculator save. Application version 6.9.57 and ROI Model v2.8 continue.
+
+---
+
 # v6.9.57-UI4 corrective package
 
 - Parent archive `cloud-inventory-roi-v6.9.57-UI3-render-ready.zip`

@@ -103,6 +103,7 @@
   }
   function acNewScenario() {
     /* Start from an intentionally blank, ID-bound customer context. */
+    window.CIWorkspaceContext?.begin({customerId:_selected.id,scenarioId:null});
     window.clearForm?.();
     window._calcScenarioId = null;
     window._activeCustomerMeta = { id:_selected.id, name:_selected.name, owner:_selected.ownerUsername, canEditCustomer:true };

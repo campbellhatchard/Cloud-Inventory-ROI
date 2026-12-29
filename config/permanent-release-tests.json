@@ -2,6 +2,7 @@
   "schemaVersion": 1,
   "release": "6.9.55",
   "tests": [
+    {"path":"test/v6957-ui5-workspace-restore.test.js","invariant":"Successful Calculator saves restore the confirmed customer and exact saved revision without overwriting newer workspaces"},
     {"invariant":"Historical saved ROI authority and distinct NPV horizons","path":"test/v6957-ui4-historical-financial-authority.test.js"},
     {"invariant":"Customer Business Case","path":"test/release-integrity.test.js"},
     {"invariant":"customer-safe payload","path":"test/release-integrity.test.js"},
