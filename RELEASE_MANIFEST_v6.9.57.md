@@ -1,3 +1,13 @@
+# v6.9.57-BL4 corrective candidate
+
+Parent archive: `cloud-inventory-roi-v6.9.57-UI5-render-ready.zip`
+
+Parent SHA-256: `933B2E94F4F6719FD1BD21A778A2B15E7BCC268C14E8FCACDF18CF48FEFBD62F`
+
+Product Owner-reported UI5 Render commit: `47e8bee3392b609064cb7b78a700eb61120baf40`. BL4-001 only; BL4-002 verification only unless reproduced. Application version 6.9.57, ROI Model 28, 46 migrations, existing brand, knowledge, Christie and Render configuration retained. Product Owner controls deployment and classification.
+
+---
+
 # v6.9.57-UI5 corrective package
 
 - Parent archive `cloud-inventory-roi-v6.9.57-UI4-render-ready.zip`

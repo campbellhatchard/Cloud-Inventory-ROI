@@ -1,0 +1,81 @@
+✔ one authoritative saved report model reuses the exact Executive Value Story calculation (73.078761ms)
+✔ report input projection is relevant, customer-safe, provenance-accurate and preserves zero (15.728008ms)
+✔ multiple inputs collectively support a driver without invented per-input benefit allocation (14.747181ms)
+✔ overlap treatment is model-owned, explained and reconciled exactly (1.779985ms)
+✖ Contract Economics and carrying-cost explanations use the saved model in Web and PDF (96.306311ms)
+✖ incomplete historical snapshot preserves exact saved results and exposes its Contract Economics basis in both formats (45.471775ms)
+✔ legacy saved scenarios retain their original economics and expose every active driver input (74.906318ms)
+✔ ROI Assumptions desktop modal rules are not trapped inside the phone media query (7.340368ms)
+✔ null investment remains Not Modeled while explicit values and native currencies are preserved (27.330186ms)
+✔ Web and PDF render the same governed report model with ready, review and draft classification (105.209862ms)
+✖ long-content PDF remains valid and contains the authoritative report sections (34.153665ms)
+✔ saved scenario and dirty-state rules fail closed with the required instruction (0.865546ms)
+✔ registered Web and PDF production owners, routes and browser control are active (311.513919ms)
+✔ new report modules contain presentation and reconciliation only, not a second ROI engine (1.028289ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 11
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 996.689904
+
+✖ failing tests:
+
+test at test/v6937-roi-assumptions-report.test.js:70:1
+✖ Contract Economics and carrying-cost explanations use the saved model in Web and PDF (96.306311ms)
+  AssertionError [ERR_ASSERTION]: PDF Inputs & Assumptions must contain the shared calculation basis: Inputs preserved with the original saved version under ROI Model v2.7 (legacy saved scenario).
+      at assertContractBasisInPdf (/workspace/scratch/539642732d42/bl4_work/test/v6937-roi-assumptions-report.test.js:66:9)
+      at TestContext.<anonymous> (/workspace/scratch/539642732d42/bl4_work/test/v6937-roi-assumptions-report.test.js:101:4)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/v6937-roi-assumptions-report.test.js:107:1
+✖ incomplete historical snapshot preserves exact saved results and exposes its Contract Economics basis in both formats (45.471775ms)
+  AssertionError [ERR_ASSERTION]: PDF Inputs & Assumptions must contain the shared calculation basis: Inputs preserved with the original saved version under ROI Model v2.7 (legacy saved scenario).
+      at assertContractBasisInPdf (/workspace/scratch/539642732d42/bl4_work/test/v6937-roi-assumptions-report.test.js:66:9)
+      at TestContext.<anonymous> (/workspace/scratch/539642732d42/bl4_work/test/v6937-roi-assumptions-report.test.js:125:2)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/v6937-roi-assumptions-report.test.js:166:1
+✖ long-content PDF remains valid and contains the authoritative report sections (34.153665ms)
+  AssertionError [ERR_ASSERTION]: PDF Inputs & Assumptions must contain the shared calculation basis: Saved commercial assumptions and benefit-realization timing are applied by ROI Model v2.8 to the authoritative annual benefits.
+      at assertContractBasisInPdf (/workspace/scratch/539642732d42/bl4_work/test/v6937-roi-assumptions-report.test.js:66:9)
+      at TestContext.<anonymous> (/workspace/scratch/539642732d42/bl4_work/test/v6937-roi-assumptions-report.test.js:168:304)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

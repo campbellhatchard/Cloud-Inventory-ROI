@@ -1,0 +1,23 @@
+{
+  "baseline": false,
+  "results": [
+    {
+      "testCase": "rep-confirmed",
+      "result": "PASS",
+      "restored": "QA Admin refresh 75c6deea",
+      "restoredId": "695e0467-9fb8-4737-8110-ee28f75a879d",
+      "savedId": "695e0467-9fb8-4737-8110-ee28f75a879d",
+      "version": 1
+    },
+    {
+      "testCase": "save-only",
+      "result": "FAIL",
+      "error": "page.waitForFunction: Timeout 15000ms exceeded.\n    at runCase (/workspace/scratch/539642732d42/bl4_work/test/ui5-workspace-restore-chrome.cjs:116:16)\n    at async run (/workspace/scratch/539642732d42/bl4_work/test/ui5-workspace-restore-chrome.cjs:162:26)"
+    },
+    {
+      "testCase": "failed-save",
+      "result": "FAIL",
+      "error": "page.waitForURL: Timeout 15000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation to \"http://127.0.0.1:45867/\" until \"load\"\n============================================================\n    at runCase (/workspace/scratch/539642732d42/bl4_work/test/ui5-workspace-restore-chrome.cjs:61:16)\n    at async run (/workspace/scratch/539642732d42/bl4_work/test/ui5-workspace-restore-chrome.cjs:162:26)"
+    }
+  ]
+}

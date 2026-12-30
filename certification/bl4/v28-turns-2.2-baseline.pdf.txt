@@ -1,0 +1,306 @@
+ROI Assumptions & Results Summary
+Business Case Transparency | Atlas Industrial Components | North America
+Inventory Modernization v4
+
+Report identity
+Customer: Atlas Industrial Components
+Scenario: North America Inventory Modernization
+Scenario version: 4
+Generated: 2026-12-30
+Native currency: GBP
+Contract term: 36 months
+ROI authority: ROI Model v2.8
+
+1. Executive ROI Summary
+Annual Customer Benefit | GBP 2,180,511
+Total Contract Benefit | GBP 6,387,080
+Modeled Customer Investment | GBP 420,000
+Net Economic Benefit | GBP 5,967,080
+Contract ROI | 1421%
+Payback | 0.96 months
+Contract NPV | GBP 5,142,129
+
+2. Inputs & Assumptions
+Evidence summary | 2 customer-supported | 0 need revalidation | 1 rep validated | 26 rep
+estimates | 21 model assumptions
+INPUT / ASSUMPTION | VALUE USED | SOURCE | SUPPORT | USED IN
+Employees Using Inventory Processes | 24 people | Prospect Submitted | Customer Supported |
+Workforce productivity - labor recovery
+Average Fully Burdened Labor Cost | GBP 78,000 | Rep Confirmed | Rep Validated | Workforce
+productivity - labor recovery, Count labor, Field reconciliation
+Time Spent on Avoidable Inventory Work | 18% | Rep Estimate | Not Yet Customer-Supported |
+Workforce productivity - labor recovery
+Expected Labor Recovery | 35% | Model Assumption | Model Assumption | Workforce productivity
+- labor recovery
+Annual Inventory Write-Offs | GBP 240,000 | Customer Revalidated | Customer Supported |
+Inventory write-off reduction
+Current Inventory Accuracy | 95% | Rep Estimate | Not Yet Customer-Supported | Inventory
+write-off reduction
+Expected Write-Off Recovery | 22.5% | Model Assumption | Model Assumption | Inventory
+write-off reduction
+Annual Inventory Value | GBP 12,500,000 | Rep Estimate | Not Yet Customer-Supported |
+Inventory carrying benefit
+Inventory Carrying Rate | 20% | Model Assumption | Model Assumption | Inventory carrying
+benefit, Field inventory carrying benefit
+Expected Carrying-Cost Reduction | 22.5% | Model Assumption | Model Assumption | Inventory
+carrying benefit, Field inventory carrying benefit
+
+
+
+
+© 2026 Cloud Inventory | Confidential and Proprietary                                          Page 1
+Inputs & Assumptions - continued | Input | Value | Source | Support | Used in
+
+Current Inventory Turns | 2.2 turns per year | Rep Estimate | Not Yet Customer-Supported |
+Inventory carrying benefit
+Target Inventory Turns | 4 turns per year | Model Assumption | Model Assumption | Inventory
+carrying benefit
+Annual Sales Lost to Inventory Availability | GBP 800,000 | Rep Estimate | Not Yet
+Customer-Supported | Recovered contribution margin
+Contribution Margin | 32% | Rep Estimate | Not Yet Customer-Supported | Recovered
+contribution margin
+Expected Service Recovery | 35% | Model Assumption | Model Assumption | Recovered
+contribution margin
+Annual Service Penalties and Credits | GBP 90,000 | Rep Estimate | Not Yet
+Customer-Supported | Service penalties / credits
+Expected Penalty Reduction | 40% | Model Assumption | Model Assumption | Service penalties /
+credits
+Annual Emergency and Expedited Procurement Spend | GBP 180,000 | Rep Estimate | Not Yet
+Customer-Supported | Expedite premium
+Expected Expedite-Spend Reduction | 30% | Model Assumption | Model Assumption | Expedite
+premium
+Inventory-Related Downtime Events | 24 events per year | Rep Estimate | Not Yet
+Customer-Supported | Downtime reduction
+Average Downtime per Event | 0.5 hours per event | Rep Estimate | Not Yet Customer-Supported
+| Downtime reduction
+Incremental Downtime Cost | GBP 45,000 | Rep Estimate | Not Yet Customer-Supported |
+Downtime reduction
+Expected Downtime Reduction | 40% | Model Assumption | Model Assumption | Downtime reduction
+Annual Inventory Count Days | 20 days per year | Rep Estimate | Not Yet Customer-Supported |
+Count labor
+Employees Participating in Counts | 12 people | Rep Estimate | Not Yet Customer-Supported |
+Count labor
+Expected Count-Labor Reduction | 50% | Model Assumption | Model Assumption | Count labor
+Annual Orders | 160,000 orders per year | Rep Estimate | Not Yet Customer-Supported |
+Order-error operations
+Current Order Error Rate | 2.5% | Rep Estimate | Not Yet Customer-Supported | Order-error
+operations
+Operational Cost per Order Error | GBP 85 | Rep Estimate | Not Yet Customer-Supported |
+Order-error operations
+Expected Order-Error Reduction | 40% | Model Assumption | Model Assumption | Order-error
+operations
+Annual Repeat Service Visits | 700 visits per year | Rep Estimate | Not Yet
+Customer-Supported | First-time-fix / truck rolls
+Cost per Truck Roll | GBP 480 | Rep Estimate | Not Yet Customer-Supported | First-time-fix /
+truck rolls
+Expected Repeat-Visit Reduction | 25% | Model Assumption | Model Assumption | First-time-fix
+/ truck rolls
+Field Inventory Value | GBP 2,500,000 | Rep Estimate | Not Yet Customer-Supported | Field
+leakage, Field inventory carrying benefit
+Field Inventory Leakage Rate | 3% | Rep Estimate | Not Yet Customer-Supported | Field
+leakage
+Expected Field-Leakage Recovery | 35% | Model Assumption | Model Assumption | Field leakage
+Field Inventory Locations | 18 locations | Rep Estimate | Not Yet Customer-Supported | Field
+
+
+
+
+© 2026 Cloud Inventory | Confidential and Proprietary                                          Page 2
+Inputs & Assumptions - continued | Input | Value | Source | Support | Used in
+
+reconciliation
+Reconciliations per Location | 12 per year | Rep Estimate | Not Yet Customer-Supported |
+Field reconciliation
+Labor per Reconciliation | 5 person-hours | Rep Estimate | Not Yet Customer-Supported |
+Field reconciliation
+Expected Reconciliation-Labor Reduction | 45% | Model Assumption | Model Assumption | Field
+reconciliation
+Annual Cost of Existing Inventory Systems | GBP 125,000 | Rep Estimate | Not Yet
+Customer-Supported | IT displacement
+Expected IT Cost Displacement | 60% | Model Assumption | Model Assumption | IT displacement
+Contract Term | 36 months | Model Assumption | Model Assumption | Contract Economics
+Annual Modeled Subscription | GBP 120,000 | Rep Estimate | Not Yet Customer-Supported |
+Contract Economics
+One-Time Modeled Implementation Investment | GBP 60,000 | Rep Estimate | Not Yet
+Customer-Supported | Contract Economics
+Discount Rate | 10% | Model Assumption | Model Assumption | Contract Economics
+Modeled Implementation Period | 0 months | Model Assumption | Model Assumption | Contract
+Economics
+Benefit Realization - First Month After Go-Live | 40% | Model Assumption | Model Assumption
+| Contract Economics
+Benefit Realization - Second Month After Go-Live | 75% | Model Assumption | Model Assumption
+| Contract Economics
+Benefit Realization - Ongoing | 100% | Model Assumption | Model Assumption | Contract
+Economics
+
+3. Value Driver Calculation Trace
+Workforce productivity - labor recovery | Annual modeled benefit: GBP 117,936
+Inputs used: Employees Using Inventory Processes (24 people); Average Fully Burdened Labor
+Cost (GBP 78,000); Time Spent on Avoidable Inventory Work (18%); Expected Labor Recovery
+(35%)
+Calculation basis: Employee population annual loaded labor cost measured avoidable-work
+rate expected recovery. When measured labor waste is unavailable, the governed throughput
+method may be used instead.
+Evidence: 1 customer-supported; 0 need revalidation; 1 rep validated; 1 rep estimates; 1
+model assumptions
+Overlap treatment: The governed productivity method is included once to prevent overlap
+between labor-recovery and throughput-capacity estimates.
+
+Inventory write-off reduction | Annual modeled benefit: GBP 54,000
+Inputs used: Annual Inventory Write-Offs (GBP 240,000); Current Inventory Accuracy (95%);
+Expected Write-Off Recovery (22.5%)
+Calculation basis: Annual inventory write-off baseline expected recovery. If an annual
+write-off is unavailable, the baseline is derived from inventory value and the saved loss
+rate.
+Evidence: 1 customer-supported; 0 need revalidation; 0 rep validated; 1 rep estimates; 1
+model assumptions
+Included in the authoritative Annual Customer Benefit.
+
+
+
+
+© 2026 Cloud Inventory | Confidential and Proprietary                                          Page 3
+Value Driver Calculation Trace - continued
+
+Inventory carrying benefit | Annual modeled benefit: GBP 1,125,000
+Inputs used: Annual Inventory Value (GBP 12,500,000); Inventory Carrying Rate (20%);
+Expected Carrying-Cost Reduction (22.5%); Current Inventory Turns (2.2 turns per year);
+Target Inventory Turns (4 turns per year)
+Calculation basis: The model compares carrying-cost improvement and inventory-turns
+improvement on the same inventory pool and includes the higher governed estimate once.
+Evidence: 0 customer-supported; 0 need revalidation; 0 rep validated; 2 rep estimates; 3
+model assumptions
+Overlap treatment: Overlapping carrying-cost and inventory-turns estimates are included only
+once in total modeled benefit under ROI Model v2.8.
+
+Recovered contribution margin | Annual modeled benefit: GBP 89,600
+Inputs used: Annual Sales Lost to Inventory Availability (GBP 800,000); Contribution Margin
+(32%); Expected Service Recovery (35%)
+Calculation basis: Annual sales at risk contribution margin expected service recovery.
+When direct lost-sales data is unavailable, the governed revenue and service-performance gap
+method is used.
+Evidence: 0 customer-supported; 0 need revalidation; 0 rep validated; 2 rep estimates; 1
+model assumptions
+Overlap treatment: Included once in total modeled benefit under ROI Model v2.8 overlap
+controls.
+
+Service penalties / credits | Annual modeled benefit: GBP 36,000
+Inputs used: Annual Service Penalties and Credits (GBP 90,000); Expected Penalty Reduction
+(40%)
+Calculation basis: Annual service penalties and credits expected reduction.
+Evidence: 0 customer-supported; 0 need revalidation; 0 rep validated; 1 rep estimates; 1
+model assumptions
+Included in the authoritative Annual Customer Benefit.
+
+Expedite premium | Annual modeled benefit: GBP 54,000
+Inputs used: Annual Emergency and Expedited Procurement Spend (GBP 180,000); Expected
+Expedite-Spend Reduction (30%)
+Calculation basis: Annual emergency and expedited procurement spend expected reduction.
+Evidence: 0 customer-supported; 0 need revalidation; 0 rep validated; 1 rep estimates; 1
+model assumptions
+Included in the authoritative Annual Customer Benefit.
+
+Downtime reduction | Annual modeled benefit: GBP 216,000
+Inputs used: Inventory-Related Downtime Events (24 events per year); Average Downtime per
+Event (0.5 hours per event); Incremental Downtime Cost (GBP 45,000); Expected Downtime
+Reduction (40%)
+Calculation basis: Annual events hours per event incremental cost per hour expected
+reduction.
+Evidence: 0 customer-supported; 0 need revalidation; 0 rep validated; 3 rep estimates; 1
+model assumptions
+Included in the authoritative Annual Customer Benefit.
+
+
+
+
+© 2026 Cloud Inventory | Confidential and Proprietary                                          Page 4
+Value Driver Calculation Trace - continued
+
+Count labor | Annual modeled benefit: GBP 36,000
+Inputs used: Annual Inventory Count Days (20 days per year); Employees Participating in
+Counts (12 people); Average Fully Burdened Labor Cost (GBP 78,000); Expected Count-Labor
+Reduction (50%)
+Calculation basis: Annual count days employees involved daily loaded labor cost
+expected reduction.
+Evidence: 0 customer-supported; 0 need revalidation; 1 rep validated; 2 rep estimates; 1
+model assumptions
+Included in the authoritative Annual Customer Benefit.
+
+Order-error operations | Annual modeled benefit: GBP 136,000
+Inputs used: Annual Orders (160,000 orders per year); Current Order Error Rate (2.5%);
+Operational Cost per Order Error (GBP 85); Expected Order-Error Reduction (40%)
+Calculation basis: Annual orders order error rate operational cost per error expected
+reduction.
+Evidence: 0 customer-supported; 0 need revalidation; 0 rep validated; 3 rep estimates; 1
+model assumptions
+Included in the authoritative Annual Customer Benefit.
+
+First-time-fix / truck rolls | Annual modeled benefit: GBP 84,000
+Inputs used: Annual Repeat Service Visits (700 visits per year); Cost per Truck Roll (GBP
+480); Expected Repeat-Visit Reduction (25%)
+Calculation basis: Annual repeat visits cost per truck roll expected reduction.
+Evidence: 0 customer-supported; 0 need revalidation; 0 rep validated; 2 rep estimates; 1
+model assumptions
+Included in the authoritative Annual Customer Benefit.
+
+Field leakage | Annual modeled benefit: GBP 26,250
+Inputs used: Field Inventory Value (GBP 2,500,000); Field Inventory Leakage Rate (3%);
+Expected Field-Leakage Recovery (35%)
+Calculation basis: Field inventory value field leakage rate expected recovery.
+Evidence: 0 customer-supported; 0 need revalidation; 0 rep validated; 2 rep estimates; 1
+model assumptions
+Included in the authoritative Annual Customer Benefit.
+
+Field inventory carrying benefit | Annual modeled benefit: GBP 112,500
+Inputs used: Field Inventory Value (GBP 2,500,000); Inventory Carrying Rate (20%); Expected
+Carrying-Cost Reduction (22.5%)
+Calculation basis: Field inventory value inventory carrying rate expected carrying-cost
+reduction.
+Evidence: 0 customer-supported; 0 need revalidation; 0 rep validated; 1 rep estimates; 2
+model assumptions
+Included in the authoritative Annual Customer Benefit.
+
+
+
+
+© 2026 Cloud Inventory | Confidential and Proprietary                                         Page 5
+Value Driver Calculation Trace - continued
+
+Field reconciliation | Annual modeled benefit: GBP 18,225
+Inputs used: Field Inventory Locations (18 locations); Reconciliations per Location (12 per
+year); Labor per Reconciliation (5 person-hours); Average Fully Burdened Labor Cost (GBP
+78,000); Expected Reconciliation-Labor Reduction (45%)
+Calculation basis: Field locations annual reconciliations person-hours per
+reconciliation loaded hourly labor cost expected reduction.
+Evidence: 0 customer-supported; 0 need revalidation; 1 rep validated; 3 rep estimates; 1
+model assumptions
+Included in the authoritative Annual Customer Benefit.
+
+IT displacement | Annual modeled benefit: GBP 75,000
+Inputs used: Annual Cost of Existing Inventory Systems (GBP 125,000); Expected IT Cost
+Displacement (60%)
+Calculation basis: Annual cost of existing inventory systems expected displacement.
+Evidence: 0 customer-supported; 0 need revalidation; 0 rep validated; 1 rep estimates; 1
+model assumptions
+Included in the authoritative Annual Customer Benefit.
+
+
+4. Methodology & Evidence Notes
+- Customer-supported values reflect information provided or revalidated through the
+business-case process.
+- Prospect-submitted or customer-revalidated values marked Needs Revalidation retain their
+customer source but are not counted as currently customer-supported.
+- Rep Confirmed values have been reviewed internally but do not represent customer
+validation.
+- Model Assumptions are Cloud Inventory modeling assumptions used where customer-specific
+data is unavailable.
+- Benefits are calculated using Cloud Inventory ROI Model v2.8.
+- Overlapping benefit categories are controlled to avoid double counting.
+- Modeled results are estimates based on the saved inputs and assumptions shown in this
+report.
+
+
+
+
+© 2026 Cloud Inventory | Confidential and Proprietary                                         Page 6
+

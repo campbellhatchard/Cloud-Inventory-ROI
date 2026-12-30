@@ -1,0 +1,119 @@
+{
+  "review_date": "2026-12-29 Central",
+  "deployment_commit_product_owner_reported": "47e8bee3392b609064cb7b78a700eb61120baf40",
+  "remote_commit_equivalence": "NOT TESTED",
+  "mode": "Authorized browser read-only saved scenario loads and report downloads; no saved record modifications, duplication, upgrades or backfill.",
+  "baseline_live_reports": [
+    {
+      "scenario": "Round One v1",
+      "customer": "Ramp UP Test",
+      "model_version": 27,
+      "pdf_sha256": "764F9B7FDBE4271012B99271174F9D9AFF130F3989024BAA940D3407EA9FA362",
+      "web_contract_basis": "Inputs preserved with the original saved version under ROI Model v2.7 (legacy saved scenario).",
+      "pdf_contract_basis_present": false,
+      "pdf_model_identity_present": true,
+      "classification": "internal draft",
+      "saved_authority_checks": [
+        "Annual Customer Benefit | USD 1,335,600",
+        "Contract NPV | Unavailable",
+        "Saved year-one benefit | USD 684,495",
+        "Three-year NPV | USD -221,225,153",
+        "Five-year NPV | USD -336,837,748"
+      ],
+      "historical_reconciled_detail_available": false
+    },
+    {
+      "scenario": "Northstar Inventory Transformation — Baseline v5",
+      "customer": "Northstar Industrial Components — QA 6918",
+      "model_version": 28,
+      "pdf_sha256": "AA502F7ABE79A76FC75FCD8A93206B23D098A7D7DFD242F610821D05A65D502F",
+      "web_contract_basis": "Saved commercial assumptions and benefit-realization timing are applied by ROI Model v2.8 to the authoritative annual benefits.",
+      "pdf_contract_basis_present": false,
+      "pdf_model_identity_present": true,
+      "classification": "customer-facing, review acknowledged",
+      "web_overlap_note": "Overlapping carrying-cost and inventory-turns estimates are included only once in total modeled benefit under ROI Model v2.8.",
+      "pdf_overlap_note": "Overlapping carrying-cost and inventory-turns estimates are included only once in total modeled benefit under ROI Model v2.8.",
+      "carrying_benefit": "USD 2,158,333"
+    }
+  ],
+  "legacy_candidates": [
+    {
+      "candidateName": "Round One v1",
+      "modelVersion": 27,
+      "detailUnavailable": true,
+      "overlap": []
+    },
+    {
+      "candidateName": "Planet_BM v47",
+      "modelVersion": 27,
+      "detailUnavailable": true,
+      "overlap": []
+    },
+    {
+      "candidateName": "Kings III v5",
+      "identity": [
+        "Kings III · Version 5 · 2026-12-30",
+        "USD · Contract term unavailable · ROI Model v2.7 (legacy saved scenario) · No foreign-exchange conversion."
+      ],
+      "detailUnavailable": true,
+      "overlap": []
+    },
+    {
+      "candidateName": "Denver International Airport v1",
+      "identity": [
+        "Denver International Airport · Version 1 · 2026-12-30",
+        "USD · Contract term unavailable · ROI Model v2.7 (legacy saved scenario) · No foreign-exchange conversion."
+      ],
+      "detailUnavailable": true,
+      "overlap": []
+    },
+    {
+      "candidateName": "JM Bullion: WMS v3",
+      "identity": [
+        "JM Bullion: WMS · Version 3 · 2026-12-30",
+        "USD · Contract term unavailable · ROI Model v2.7 (legacy saved scenario) · No foreign-exchange conversion."
+      ],
+      "detailUnavailable": true,
+      "overlap": []
+    },
+    {
+      "candidateName": "Round Two v2",
+      "identity": [
+        "Round Two · Version 2 · 2026-12-30",
+        "USD · Contract term unavailable · ROI Model v2.7 (legacy saved scenario) · No foreign-exchange conversion."
+      ],
+      "detailUnavailable": true,
+      "overlap": []
+    },
+    {
+      "candidateName": "Frontmatec 260722 v2",
+      "identity": [
+        "Frontmatec 260722 · Version 2 · 2026-12-30",
+        "USD · Contract term unavailable · ROI Model v2.7 (legacy saved scenario) · No foreign-exchange conversion."
+      ],
+      "detailUnavailable": true,
+      "overlap": []
+    },
+    {
+      "candidateName": "Manual to digital v1",
+      "identity": [
+        "Manual to digital · Version 1 · 2026-12-30",
+        "USD · Contract term unavailable · ROI Model v2.7 (legacy saved scenario) · No foreign-exchange conversion."
+      ],
+      "detailUnavailable": true,
+      "overlap": []
+    },
+    {
+      "candidateName": "GGR Group - supporting Business Case v1",
+      "identity": [
+        "GGR Group - supporting Business Case · Version 1 · 2026-12-30",
+        "USD · Contract term unavailable · ROI Model v2.7 (legacy saved scenario) · No foreign-exchange conversion."
+      ],
+      "detailUnavailable": true,
+      "overlap": []
+    }
+  ],
+  "qualifying_legacy_candidates": 0,
+  "BL4-002_live_v27_note": "NOT TESTED — no reconciled historical carrying driver in nine saved legacy revisions reviewed",
+  "candidate_live": "NOT TESTED — not deployed"
+}

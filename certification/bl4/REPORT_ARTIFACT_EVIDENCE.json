@@ -1,0 +1,54 @@
+[
+  {
+    "fixture": "v27-turns-0",
+    "modelVersion": 27,
+    "basis": "Inputs preserved with the original saved version under ROI Model v2.7 (legacy saved scenario).",
+    "baselineWebContainsBasis": true,
+    "baselinePdfContainsBasis": false,
+    "candidateWebContainsBasis": true,
+    "candidatePdfContainsBasis": true,
+    "candidatePdfPage": 3,
+    "savedReportUnchanged": true,
+    "carryingBenefit": 300000,
+    "overlapNote": "Included once in total modeled benefit under ROI Model v2.7 (legacy saved scenario) overlap controls."
+  },
+  {
+    "fixture": "v27-turns-2.2",
+    "modelVersion": 27,
+    "basis": "Inputs preserved with the original saved version under ROI Model v2.7 (legacy saved scenario).",
+    "baselineWebContainsBasis": true,
+    "baselinePdfContainsBasis": false,
+    "candidateWebContainsBasis": true,
+    "candidatePdfContainsBasis": true,
+    "candidatePdfPage": 3,
+    "savedReportUnchanged": true,
+    "carryingBenefit": 1124999.9999999998,
+    "overlapNote": "Overlapping carrying-cost and inventory-turns estimates are included only once in total modeled benefit under ROI Model v2.7 (legacy saved scenario)."
+  },
+  {
+    "fixture": "v28-turns-0",
+    "modelVersion": 28,
+    "basis": "Saved commercial assumptions and benefit-realization timing are applied by ROI Model v2.8 to the authoritative annual benefits.",
+    "baselineWebContainsBasis": true,
+    "baselinePdfContainsBasis": false,
+    "candidateWebContainsBasis": true,
+    "candidatePdfContainsBasis": true,
+    "candidatePdfPage": 3,
+    "savedReportUnchanged": true,
+    "carryingBenefit": 562500,
+    "overlapNote": "Included once in total modeled benefit under ROI Model v2.8 overlap controls."
+  },
+  {
+    "fixture": "v28-turns-2.2",
+    "modelVersion": 28,
+    "basis": "Saved commercial assumptions and benefit-realization timing are applied by ROI Model v2.8 to the authoritative annual benefits.",
+    "baselineWebContainsBasis": true,
+    "baselinePdfContainsBasis": false,
+    "candidateWebContainsBasis": true,
+    "candidatePdfContainsBasis": true,
+    "candidatePdfPage": 3,
+    "savedReportUnchanged": true,
+    "carryingBenefit": 1124999.9999999998,
+    "overlapNote": "Overlapping carrying-cost and inventory-turns estimates are included only once in total modeled benefit under ROI Model v2.8."
+  }
+]

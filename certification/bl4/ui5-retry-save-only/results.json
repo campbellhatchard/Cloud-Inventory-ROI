@@ -1,0 +1,13 @@
+{
+  "baseline": false,
+  "results": [
+    {
+      "testCase": "save-only",
+      "result": "PASS",
+      "restored": "QA Admin refresh 79db28d6",
+      "restoredId": "eccdab33-a3f6-4593-9fe6-68c4d7b7101a",
+      "savedId": "eccdab33-a3f6-4593-9fe6-68c4d7b7101a",
+      "version": 1
+    }
+  ]
+}

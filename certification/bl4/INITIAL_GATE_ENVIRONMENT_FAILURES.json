@@ -1,0 +1,124 @@
+{
+  "initialRun": "2026-12-30T00:45:23.069Z",
+  "gateCounts": {
+    "PASS": 33,
+    "FAIL": 7,
+    "NOT TESTED": 1
+  },
+  "failedGates": [
+    {
+      "name": "postgres-integration",
+      "command": "npm run test:postgres",
+      "executedCommand": "npm run test:postgres",
+      "executed": true,
+      "exitCode": 1,
+      "passed": 56,
+      "failed": 6,
+      "skipped": 0,
+      "notTested": 0,
+      "durationMs": 237757,
+      "result": "FAIL"
+    },
+    {
+      "name": "r2-integration",
+      "command": "npm run test:r2",
+      "executed": false,
+      "exitCode": null,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "notTested": 1,
+      "durationMs": 0,
+      "result": "NOT TESTED"
+    },
+    {
+      "name": "full-test-suite",
+      "command": "npm test",
+      "executedCommand": "npm test",
+      "executed": true,
+      "exitCode": 1,
+      "passed": 157,
+      "failed": 1,
+      "skipped": 0,
+      "notTested": 0,
+      "durationMs": 1687,
+      "result": "FAIL"
+    },
+    {
+      "name": "v6954-buyer-evidence-proposal-alignment",
+      "command": "npm run test:v6954",
+      "executedCommand": "npm run test:v6954",
+      "executed": true,
+      "exitCode": 1,
+      "passed": 89,
+      "failed": 1,
+      "skipped": 0,
+      "notTested": 0,
+      "durationMs": 1544,
+      "result": "FAIL"
+    },
+    {
+      "name": "v6950-production-integrity",
+      "command": "npm run test:v6950",
+      "executedCommand": "npm run test:v6950",
+      "executed": true,
+      "exitCode": 1,
+      "passed": 140,
+      "failed": 1,
+      "skipped": 0,
+      "notTested": 0,
+      "durationMs": 1387,
+      "result": "FAIL"
+    },
+    {
+      "name": "v6949-solution-fit-header-sync",
+      "command": "npm run test:v6949",
+      "executedCommand": "npm run test:v6949",
+      "executed": true,
+      "exitCode": 1,
+      "passed": 139,
+      "failed": 1,
+      "skipped": 0,
+      "notTested": 0,
+      "durationMs": 1336,
+      "result": "FAIL"
+    },
+    {
+      "name": "production-locks",
+      "command": "npm run test:production-locks",
+      "executedCommand": "npm run test:production-locks",
+      "executed": true,
+      "exitCode": 1,
+      "passed": 157,
+      "failed": 1,
+      "skipped": 0,
+      "notTested": 0,
+      "durationMs": 1584,
+      "result": "FAIL"
+    },
+    {
+      "name": "routes",
+      "command": "npm run test:routes",
+      "executedCommand": "npm run test:routes",
+      "executed": true,
+      "exitCode": 1,
+      "passed": 6,
+      "failed": 6,
+      "skipped": 0,
+      "notTested": 0,
+      "durationMs": 32432,
+      "result": "FAIL"
+    }
+  ],
+  "postgresRawSummary": {
+    "passed": 56,
+    "failed": 6,
+    "cancelled": 22,
+    "skipped": 0
+  },
+  "notes": [
+    "Initial disposable bootstrap admin login failed because inherited migrations had seeded a user-managed password that did not match the test environment. The retry explicitly seeds the matching credential in a new disposable database. No production user changed.",
+    "The OS Chromium launcher exists but its browser executable does not. The retry uses installed Chromium headless-shell and a local Playwright dump-DOM adapter. No application or test assertions changed.",
+    "The first combined UI5 browser run passed rep-confirmed and timed out in save-only and failed-save. Both timed-out cases then passed individually on separate new disposable databases."
+  ]
+}

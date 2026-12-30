@@ -49,6 +49,24 @@ test('overlap treatment is model-owned, explained and reconciled exactly',()=>{
  assert.equal(report.authority.reconciledAnnualBenefit,true);
 });
 
+// Decode the actual dependency-free PDF page text operators, not the report
+// object or a header-only/source regex. Join wrapped text within each page.
+function pdfPageTexts(pdf){
+ return Array.from(pdf.toString('latin1').matchAll(/stream\n([\s\S]*?)\nendstream/g),stream=>
+  Array.from(stream[1].matchAll(/ Td \(((?:\\.|[^\\)])*)\) Tj ET/g),match=>match[1].replace(/\\([()])/g,'$1')).join(' ')
+ ).filter(Boolean);
+}
+function assertContractBasisInPdf(pdf,report){
+ const contractInputs=report.inputs.filter(row=>row.usedIn.includes('Contract Economics'));
+ assert.ok(contractInputs.length);
+ const basis=contractInputs[0].calculationBasis;
+ assert.ok(contractInputs.every(row=>row.calculationBasis===basis));
+ const pages=pdfPageTexts(pdf);
+ const inputSection=pages.join(' ').split('2. Inputs & Assumptions')[1].split('3. Value Driver Calculation Trace')[0];
+ assert.ok(inputSection.includes(basis),'PDF Inputs & Assumptions must contain the shared calculation basis: '+basis);
+ assert.ok(pages.some(page=>page.includes(basis)&&page.includes(contractInputs[0].label)),'The basis must be legible on one page next to its contract inputs');
+}
+
 test('Contract Economics and carrying-cost explanations use the saved model in Web and PDF',()=>{
  const models=[[27,'ROI Model v2.7 (legacy saved scenario)',/ROI Model v2\.8/],[28,'ROI Model v2.8',/ROI Model v2\.7/]];
  for(const [modelVersion,expectedLabel,otherModel] of models){
@@ -80,8 +98,32 @@ test('Contract Economics and carrying-cost explanations use the saved model in W
    assert.equal(pdf.subarray(0,4).toString(),'%PDF');
    assert.ok(pdfText.includes(`ROI authority: ${expectedLabel}`));
    assert.ok(pdfText.includes(`Overlap treatment: ${carrying.overlapNote}`));
+   assertContractBasisInPdf(pdf,report);
+   assert.deepEqual(source,before,'Web and PDF generation must not mutate saved inputs or provenance');
   }
  }
+});
+
+test('incomplete historical snapshot preserves exact saved results and exposes its Contract Economics basis in both formats',()=>{
+ const data={modelVersion:27,currency:'USD',annualBenefit:1335600,year1Benefit:684495,roi:-99.24061439126672,npv3:-221225153.3057851,npv5:-336837748.073902,inventory:21000000,carryRate:.3,mCarrying:.22,mShrinkage:.5,effectiveShrinkBase:315000,invest:90000000,otc:138000,discRate:.1,implMonths:5,ramp1:.4,ramp2:.75,ramp3:1};
+ const source={scenario:{id:'bl4-historical-fixture',base_id:'bl4-legacy',version:1,company:'Synthetic historical QA',name:'Round One fixture',data}},before=structuredClone(source);
+ const report=buildRoiAssumptionsReportModel(source),options={audience:'internal',draft:true};
+ assert.equal(report.summary.annualCustomerBenefit,1335600);
+ assert.equal(report.summary.year1Benefit,684495);
+ assert.equal(report.summary.threeYearNpv,data.npv3);
+ assert.equal(report.summary.fiveYearNpv,data.npv5);
+ assert.equal(report.summary.npv,null);
+ assert.deepEqual(report.drivers,[]);
+ const basis=report.inputs.find(row=>row.usedIn.includes('Contract Economics')).calculationBasis;
+ assert.equal(basis,'Inputs preserved with the original saved version under ROI Model v2.7 (legacy saved scenario).');
+ const html=renderer.buildRoiAssumptionsHtml(report,{...options,brand});
+ assert.ok(html.includes(basis));
+ const pdf=buildRoiAssumptionsPdf(report,options),text=pdfPageTexts(pdf).join(' ');
+ assert.match(text,/Five-year NPV \| USD -336,837,748/);
+ assert.match(text,/Contract NPV \| Unavailable/);
+ assert.match(text,/DRAFT - NOT READY FOR CUSTOMER SHARING/);
+ assertContractBasisInPdf(pdf,report);
+ assert.deepEqual(source,before);
 });
 
 test('legacy saved scenarios retain their original economics and expose every active driver input',()=>{
@@ -123,7 +165,7 @@ test('Web and PDF render the same governed report model with ready, review and d
 
 test('long-content PDF remains valid and contains the authoritative report sections',()=>{
  const source=fixture('GBP',{name:'A very long global inventory modernization scenario name for customer review and transparent value engineering governance'}),report=buildRoiAssumptionsReportModel(source),pdf=buildRoiAssumptionsPdf(report,{audience:'customer'}),text=pdf.toString('latin1');
- assert.equal(pdf.subarray(0,4).toString(),'%PDF');for(const heading of ['Executive ROI Summary','Inputs & Assumptions','Value Driver Calculation Trace','Methodology & Evidence Notes'])assert.match(text,new RegExp(heading.replace('&','\\&')));assert.match(text,/GBP/);assert.match(text,/Page 2|Page 3/);
+ assert.equal(pdf.subarray(0,4).toString(),'%PDF');for(const heading of ['Executive ROI Summary','Inputs & Assumptions','Value Driver Calculation Trace','Methodology & Evidence Notes'])assert.match(text,new RegExp(heading.replace('&','\\&')));assert.match(text,/GBP/);assert.match(text,/Page 2|Page 3/);assertContractBasisInPdf(pdf,report);
 });
 
 test('saved scenario and dirty-state rules fail closed with the required instruction',()=>{

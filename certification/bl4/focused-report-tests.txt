@@ -1,0 +1,22 @@
+✔ one authoritative saved report model reuses the exact Executive Value Story calculation (14.451979ms)
+✔ report input projection is relevant, customer-safe, provenance-accurate and preserves zero (5.760718ms)
+✔ multiple inputs collectively support a driver without invented per-input benefit allocation (1.111807ms)
+✔ overlap treatment is model-owned, explained and reconciled exactly (1.219649ms)
+✔ Contract Economics and carrying-cost explanations use the saved model in Web and PDF (216.299332ms)
+✔ incomplete historical snapshot preserves exact saved results and exposes its Contract Economics basis in both formats (14.585519ms)
+✔ legacy saved scenarios retain their original economics and expose every active driver input (45.322785ms)
+✔ ROI Assumptions desktop modal rules are not trapped inside the phone media query (3.985566ms)
+✔ null investment remains Not Modeled while explicit values and native currencies are preserved (11.695461ms)
+✔ Web and PDF render the same governed report model with ready, review and draft classification (65.294941ms)
+✔ long-content PDF remains valid and contains the authoritative report sections (27.235571ms)
+✔ saved scenario and dirty-state rules fail closed with the required instruction (0.843394ms)
+✔ registered Web and PDF production owners, routes and browser control are active (219.390557ms)
+✔ new report modules contain presentation and reconciliation only, not a second ROI engine (0.635413ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 797.729871
