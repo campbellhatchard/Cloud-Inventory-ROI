@@ -135,8 +135,12 @@ function updateContextHeader() {
   const scenarios = (typeof savedScenarios !== 'undefined' && Array.isArray(savedScenarios))
     ? savedScenarios.filter(s => s && s.isCurrent !== false && (customerId?s.customerId===customerId:s.company===company)) : [];
   const activeId = window._calcScenarioId || '';
+  const loaded=window._calcLoadedScenarioMeta;
+  if(loaded && loaded.id===activeId && (!customerId||String(loaded.customerId)===String(customerId)) && !scenarios.some(s=>s.id===activeId)) {
+    scenarios.unshift({...loaded,isCurrent:false});
+  }
   if (activeId && _contextStageScenarioId !== activeId) loadContextStageReadiness(activeId);
-  const scenarioControl = scenarios.length ? `<label class="ctx-scenario-picker"><span>Scenario</span><select onchange="onCalcScenarioPick(this.value)" title="Switch scenario for this customer">${scenarios.map(s => `<option value="${escapeHtmlUX(s.id)}"${s.id===activeId?' selected':''}>${escapeHtmlUX(s.name || 'Untitled')}${s.version?' (v'+s.version+')':''}</option>`).join('')}</select></label>${activeId?`<button class="ctx-versions" onclick="openCurrentVersionHistory()" title="View previous versions of this scenario">🕘 Versions</button>`:''}` : (scenario ? `<span class="ctx-scenario"><span>Scenario</span>${escapeHtmlUX(scenario)}</span>` : '');
+  const scenarioControl = scenarios.length ? `<label class="ctx-scenario-picker"><span>Scenario</span><select onchange="onCalcScenarioPick(this.value)" title="Switch scenario for this customer">${scenarios.map(s => `<option value="${escapeHtmlUX(s.id)}"${s.id===activeId?' selected':''}>${escapeHtmlUX(s.name || 'Untitled')}${s.version?' (v'+s.version+')':''}${s.isCurrent===false?' — Historical':''}</option>`).join('')}</select></label>${activeId?`<button class="ctx-versions" onclick="openCurrentVersionHistory()" title="View previous versions of this scenario">🕘 Versions</button>`:''}` : (scenario ? `<span class="ctx-scenario"><span>Scenario</span>${escapeHtmlUX(scenario)}</span>` : '');
   const g = _contextStageScenarioId === activeId ? _contextStageReadiness : null;
   const stageControl = activeId ? `<span class="ctx-sep">/</span><div class="ctx-stage-picker"><span>Current BuyCycle stage</span><strong>${g?`Stage ${g.currentStageNumber} — ${escapeHtmlUX(g.currentStage?.name||'')}`:'Loading…'}</strong><small id="contextStageStatus" class="${g&&g.stageGap>0?'has-gap':''}">${g ? (g.stageGap>0?`Evidence supports Stage ${g.evidenceStage}`:`${g.readiness}% ready`) : 'Loading evidence'}</small><button onclick="switchTab('readiness')">Review</button></div>` : '';
   const meta=window._activeCustomerMeta||null;

@@ -1,4 +1,5 @@
 'use strict';
+const {isLegacyFinancialSnapshot}=require('./scenario-financial-summary');
 
 /* Customer-safe presentation metadata for ROI Model v2.8. This file contains
    labels and approved plain-language methodology only. It never calculates an
@@ -83,11 +84,11 @@ const DRIVERS=Object.freeze({
 
 function savedModelVersion(data={}){
  const version=Number(data.modelVersion);
- return Number.isFinite(version)&&version>0?version:27;
+ return Number.isFinite(version)&&version>0?version:isLegacyFinancialSnapshot(data)?null:27;
 }
 function roiModelLabel(data={}){
  const version=savedModelVersion(data);
- return version>=28?'ROI Model v2.8':`ROI Model v${(version/10).toFixed(1)} (legacy saved scenario)`;
+ return version===null?'ROI Model Unknown (legacy saved scenario)':version>=28?'ROI Model v2.8':`ROI Model v${(version/10).toFixed(1)} (legacy saved scenario)`;
 }
 function methodForDriver(formulaId,roi,data={}){
  if(formulaId==='workforce_productivity'){

@@ -1,0 +1,10 @@
+{
+  "results": [],
+  "writes": [],
+  "recordsUnchanged": true,
+  "failedRestoration": {
+    "loaded": null,
+    "header": null
+  },
+  "foreignAccess": 403
+}

@@ -1,0 +1,13 @@
+{
+  "passed": 6,
+  "failed": 0,
+  "skipped": 0,
+  "results": [
+    "calculator saved snapshot and unavailable contract NPV",
+    "CRM copy preserves saved economics and legacy sensitivity cannot recalculate them",
+    "version history shows the five-year horizon",
+    "Executive Web and internal ROI report/PDF preserve the original figures",
+    "saved cards retain USD/GBP ownership after refresh",
+    "historical version and saved financial values are preserved"
+  ]
+}

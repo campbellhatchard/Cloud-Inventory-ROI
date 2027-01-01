@@ -88,3 +88,14 @@ Node 22.22.0, existing package lock, PostgreSQL migrations through 046. ROI Mode
 RC3 retains application version 6.9.57 and the RC2 closing-window and named-opportunity corrections. It requests Anthropic structured output for Christie Portfolio Coach and logs sanitized validation outcomes. Changes leave the existing ROI engine, access controls, migrations, dependency lock and Render configuration intact.
 
 The asset marker is `portfolio-coach.js?v=6.9.57-rc3`. Use the archive checksum and the deployed Git commit to confirm the candidate. See the RC3 provider report for acceptance and Render verification.
+
+## ROI1 candidate parent (certification pending)
+
+Parent archive: `cloud-inventory-roi-v6.9.57-BL4-render-ready.zip`
+
+SHA-256: `917EF811B50CB518175D63F520A8A7076411501BDFDDFA3C8DAB717903D7E9CC`
+
+Reported deployed BL4 commit: `71d75ccb83b818ef1f450cf56dc24c34ef9e7094`. ZIP import is the source authority.
+
+### ROI1 local gate closeout
+The candidate preserves application 6.9.57, ROI Model v2.8, the lockfile and all 46 migrations. See ROI-INTEGRITY-001_REGRESSION_REPORT_v6.9.57-ROI1.md and ROI1_GATE_CLOSEOUT.json. All 40 mandatory local gates passed across documented attempts (872 application tests, 84 PostgreSQL integration tests, 30 active/inactive output runtime checks; zero final failures, skips or unexecuted required checks). The release runner's original failed full-suite result is retained; the complete independently executed full-suite rerun superseded it. Optional R2 infrastructure and live Render/Anthropic retests are not tested on ROI1. Product Owner deployment and exact-revision live acceptance are required.

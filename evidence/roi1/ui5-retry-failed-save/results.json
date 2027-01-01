@@ -1,0 +1,12 @@
+{
+  "baseline": false,
+  "results": [
+    {
+      "testCase": "failed-save",
+      "result": "PASS",
+      "httpStatus": 503,
+      "retainedDraft": true,
+      "writes": 0
+    }
+  ]
+}

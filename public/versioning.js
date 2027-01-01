@@ -181,7 +181,7 @@ async function showVersionHistory(baseIdOrScenarioId) {
 }
 
 function renderVersionHistoryModal(rows) {
-  const showFiveYear=rows.some(s=>isSavedLegacyEconomics(s)&&s.npv5!=null);
+  const showFiveYear=rows.some(s=>isSavedLegacyEconomics(s));
   var old = document.getElementById('versionHistoryModal');
   if (old) old.remove();
   var modal = document.createElement('div');
@@ -205,9 +205,9 @@ function renderVersionHistoryModal(rows) {
       + '<td>' + verBadge + '</td>'
       + '<td style="font-size:12px;">' + s.date + '</td>'
       + '<td class="pos">' + moneyFull(s.annualBenefit, s.currency) + '</td>'
-      + '<td style="color:var(--blue);font-weight:600;">' + fmtPct(s.totalContractRoi ?? (isSavedLegacyEconomics(s)?null:s.roi)) + '</td>'
+      + '<td style="color:var(--blue);font-weight:600;">' + (isSavedLegacyEconomics(s)&&s.totalContractRoi==null?'Unavailable':fmtPct(s.totalContractRoi ?? s.roi)) + '</td>'
       + '<td class="' + (s.totalContractNpv==null?'':s.totalContractNpv>=0?'pos':'neg') + '">' + savedContractNpvLabel(s) + '</td>'
-      + (showFiveYear ? '<td>' + moneyFull(isSavedLegacyEconomics(s)?s.npv5:null,s.currency) + '</td>' : '')
+      + (showFiveYear ? '<td>' + moneyFull(isSavedLegacyEconomics(s)?s.npv5:null,s.currency) + '</td><td>'+moneyFull(s.npv3,s.currency)+'</td><td>'+moneyFull(s.year1Benefit,s.currency)+'</td><td>'+(s.modelVersion==null?'Unknown':'v'+(s.modelVersion/10).toFixed(1))+'</td>' : '')
       + '<td style="color:var(--gray-500);font-size:11px;">' + (s.versionNote || '\u2014') + '</td>'
       + '<td>' + actions + '</td>'
       + '</tr>';
@@ -220,7 +220,7 @@ function renderVersionHistoryModal(rows) {
     + (hasMulti ? '<div class="vh-diff-hint" id="vhDiffHint">Select two versions to compare</div>' : '')
     + '<div class="vh-table-wrap"><table class="vh-table"><thead><tr>'
     + (hasMulti ? '<th style="width:28px;"></th>' : '')
-    + '<th>Version</th><th>Saved</th><th>Annual benefit</th><th>Contract ROI</th><th>Contract NPV</th>'+(showFiveYear?'<th>Five-year NPV</th>':'')+'<th>Note</th><th>Actions</th>'
+    + '<th>Version</th><th>Saved</th><th>Annual benefit</th><th>Contract ROI</th><th>Contract NPV</th>'+(showFiveYear?'<th>Five-year NPV</th><th>Three-year NPV</th><th>Saved year-one benefit</th><th>ROI Model</th>':'')+'<th>Note</th><th>Actions</th>'
     + '</tr></thead><tbody>' + tableRows + '</tbody></table></div>'
     + '<div class="btn-row" style="margin-top:1rem;">'
     + (hasMulti ? '<button class="btn btn-primary" id="vhDiffBtn" disabled onclick="vhStartDiff()">Compare selected</button>' : '')
@@ -274,7 +274,8 @@ async function vhStartDiff() {
 function showVersionDiff(older, newer, verOld, verNew, scenName, allRows) {
   var old = document.getElementById('versionDiffModal');
   if (old) old.remove();
-  const savedValues=row=>({...row.data,annualBenefit:row.annual_benefit,totalContractRoi:row.total_contract_roi,totalContractNpv:row.total_contract_npv,contractPayback:row.contract_payback,npv5:row.npv5});
+  const savedValues=row=>({...row.data,annualBenefit:row.annual_benefit,totalContractRoi:row.total_contract_roi,totalContractNpv:row.total_contract_npv,contractPayback:row.contract_payback,npv5:row.npv5,npv3:row.npv3,year1Benefit:row.year1_benefit,contractMonths:row.contract_months,modelVersion:row.model_version});
+  const historicalComparison=older.historical_financial_snapshot===true||newer.historical_financial_snapshot===true;
   var oData = savedValues(older);
   var nData = savedValues(newer);
 
@@ -283,14 +284,18 @@ function showVersionDiff(older, newer, verOld, verNew, scenName, allRows) {
   function fmtP(v) { return (v != null && v !== '') ? Math.round(Number(v)) + '%' : '\u2014'; }
   function fmtPD(v){ return (v != null && v !== '') ? (Number(v)*100).toFixed(1) + '%' : '\u2014'; }
   function fmtY(v) { return (v != null && v !== '') ? Number(v).toFixed(1) + 'x' : '\u2014'; }
+  function fmtModel(v) { return v==null?'Unknown':'v'+(Number(v)/10).toFixed(1); }
   function fmtM(v) { return (v != null && v !== '') ? Number(v) + ' mo' : '\u2014'; }
 
   var GROUPS = [
     { label:'ROI outputs', icon:'\ud83d\udcca', fields:[
       { label:'Annual benefit',    key:'annualBenefit', fmt:fmt$,  higher:true },
+      ...(historicalComparison?[{label:'ROI Model',key:'modelVersion',fmt:fmtModel},{label:'Contract term',key:'contractMonths',fmt:fmtM}]:[]),
       { label:'Contract ROI',      key:'totalContractRoi', fmt:fmtP,  higher:true },
       { label:'Contract NPV',      key:'totalContractNpv', fmt:fmt$,  higher:true },
       { label:'Five-year NPV',     key:'npv5', fmt:fmt$,  higher:true },
+      { label:'Three-year NPV', key:'npv3', fmt:fmt$, higher:true },
+      { label:'Saved year-one benefit', key:'year1Benefit', fmt:fmt$, higher:true },
       { label:'Payback from signing', key:'contractPayback', fmt:fmtM, higher:false }
     ]},
     { label:'Core inputs', icon:'\ud83c\udfe2', fields:[
@@ -332,8 +337,10 @@ function showVersionDiff(older, newer, verOld, verNew, scenName, allRows) {
       var vOld = oData[f.key], vNew = nData[f.key];
       var sOld = (vOld == null || vOld === '') ? '' : String(Number(vOld).toFixed(6));
       var sNew = (vNew == null || vNew === '') ? '' : String(Number(vNew).toFixed(6));
-      if (sOld === sNew) return '';
-      var fOld = f.fmt(vOld,older.currency), fNew = f.fmt(vNew,newer.currency);
+      const unchanged=sOld===sNew;
+      if (unchanged && !(historicalComparison&&g.label==='ROI outputs')) return '';
+      const displayed=(v,c)=>historicalComparison&&g.label==='ROI outputs'&&v==null&&f.key!=='modelVersion'?'Unavailable':f.fmt(v,c);
+      var fOld = displayed(vOld,older.currency), fNew = displayed(vNew,newer.currency);
       var arrow = '', arrowCls = '';
       if ((f.fmt!==fmt$||older.currency===newer.currency)&&vOld !== '' && vNew !== '' && vOld != null && vNew != null) {
         var nOld = Number(vOld), nNew = Number(vNew);
@@ -343,7 +350,7 @@ function showVersionDiff(older, newer, verOld, verNew, scenName, allRows) {
           arrowCls = improved ? 'vd-arrow-up' : 'vd-arrow-down';
         }
       }
-      totalChanged++;
+      if (!unchanged) totalChanged++;
       return '<tr><td class="vd-field-label">' + f.label + '</td>'
         + '<td class="vd-old">' + fOld + '</td>'
         + '<td class="vd-new vd-changed">' + fNew + (arrow ? ' <span class="' + arrowCls + '">' + arrow + '</span>' : '') + '</td>'
@@ -354,7 +361,7 @@ function showVersionDiff(older, newer, verOld, verNew, scenName, allRows) {
       + '<table class="vd-table"><tbody>' + fieldRows + '</tbody></table></div>';
   }).filter(Boolean).join('');
 
-  var noChanges = totalChanged === 0;
+  var noChanges = totalChanged === 0 && !historicalComparison;
   var escapedName = typeof escapeHtml === 'function' ? escapeHtml(scenName) : scenName;
   var olderDate = older.updated_at ? new Date(older.updated_at).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}) : '\u2014';
   var newerDate = newer.updated_at ? new Date(newer.updated_at).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}) : '\u2014';
@@ -610,7 +617,7 @@ const DIFF_FIELDS = [
   ['otifBaseline','OTIF baseline','pct'],['otifTarget','OTIF target','pct'],
   ['itCost','IT cost','money'],['revenue','Revenue','money'],
   ['annualBenefit','Annual benefit','money'],['contractRoi','Contract ROI','pct'],
-  ['contractNpv','Contract NPV','money'],['npv3','Three-year NPV','money'],['npv5','Five-year NPV','money']
+  ['contractNpv','Contract NPV','money'],['contractMonths','Contract term',null],['year1Benefit','Saved year-one benefit','money'],['modelVersion','ROI Model','model'],['npv3','Three-year NPV','money'],['npv5','Five-year NPV','money']
 ];
 
 async function renderVersionCompare(baseId, versions, idA, idB) {
@@ -620,13 +627,14 @@ async function renderVersionCompare(baseId, versions, idA, idB) {
     if (!r || !r.ok) return null;
     const full = await r.json();
     return {...full.data,currency:full.currency,annualBenefit:full.annual_benefit,contractRoi:full.total_contract_roi,
-      contractNpv:full.total_contract_npv,npv3:full.npv3,npv5:full.npv5};
+      contractNpv:full.total_contract_npv,contractMonths:full.contract_months,year1Benefit:full.year1_benefit,modelVersion:full.model_version,npv3:full.npv3,npv5:full.npv5};
   };
   const [dA, dB] = await Promise.all([fetchData(idA), fetchData(idB)]);
   if (!dA || !dB) { showToast('Could not load version data.'); return; }
 
   const fmtVal = (v, kind, code) => {
-    if (v === undefined || v === null || v === '') return '—';
+    if (kind === 'model') return v==null?'Unknown':'v'+(Number(v)/10).toFixed(1);
+    if (v === undefined || v === null || v === '') return 'Unavailable';
     if (kind === 'money') return moneyFull(v,code);
     if (kind === 'pct')   return (typeof fmtPct === 'function') ? fmtPct(v) : v + '%';
     return String(v);

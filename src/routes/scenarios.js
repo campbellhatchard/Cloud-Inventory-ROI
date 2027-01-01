@@ -219,6 +219,7 @@ function presentScenario(row) {
     npv5:financial.fiveYearNpv,
     year1_benefit:financial.year1Benefit,
     model_version:financial.modelVersion,
+    historical_financial_snapshot:financial.historicalSnapshot,
     payback:financial.paybackMonths,
     total_contract_benefit:financial.totalContractBenefit,
     total_contract_investment:financial.modeledCustomerInvestment,

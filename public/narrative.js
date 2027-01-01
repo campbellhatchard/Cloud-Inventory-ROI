@@ -12,9 +12,12 @@ function restoreCustomerEvidence(){const evidence=discoveryEvidence();threeWhysE
 function loadThreeWhysDefaults(){restoreCustomerEvidence();}
 function markRepAuthored(key){threeWhysEditGeneration++;const value=clean(document.getElementById('why_'+key)?.value);threeWhysMeta[THREE_WHY_KEYS[key]]=metaFor(value?'rep_authored':'empty');window.markNarrativeDirty?.();renderThreeWhyStatus();}
 function saveThreeWhys(options={}){for(const key of ['act','ci','now']){const el=document.getElementById('why_'+key);if(el)threeWhys[key]=el.value;}if(options.persist===false)return;clearTimeout(threeWhysSaveTimer);if(!window._calcScenarioId)return;if(options.immediate)persistThreeWhys();else threeWhysSaveTimer=setTimeout(persistThreeWhys,700);}
-async function persistThreeWhys(){
+async function persistThreeWhys(options={}){
   clearTimeout(threeWhysSaveTimer);
   if(!window._calcScenarioId)return false;
+  if(options.onlyIfDirty&&!window.getExecutiveOutputPersistenceState?.()?.narrativeDirty){
+    return threeWhysSavePromise?await threeWhysSavePromise:true;
+  }
   if(threeWhysSavePromise){threeWhysSaveQueued=true;return threeWhysSavePromise;}
   const status=document.getElementById('aiEnhanceStatus');
   threeWhysSavePromise=(async()=>{

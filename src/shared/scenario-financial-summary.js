@@ -4,7 +4,10 @@ const present=value=>value!==null&&value!==undefined&&value!=='';
 const first=(source,keys)=>{for(const key of keys){if(!present(source?.[key]))continue;const value=Number(source[key]);if(Number.isFinite(value))return value;}return null;};
 function isLegacyFinancialSnapshot(data){
  const version=first(data,['modelVersion']);
- return version>0&&version<28;
+ if(version>0)return version<28;
+ // Untagged saved results are snapshots, not evidence of a particular model.
+ // These are result fields, never calculator baseline inputs. Zero counts.
+ return first(data,['annualBenefit','annualCustomerBenefit','year1Benefit','npv3','npv5','totalContractBenefit','contractBenefit','totalContractNpv','contractNpv'])!==null;
 }
 
 /* Read-time compatibility only. This never recalculates economics and never
@@ -14,6 +17,7 @@ function scenarioFinancialSummary(data={},context={}){
  if(contractTermMonths===null){const years=first(data,['contractYearCount'])??(Array.isArray(data.contractYears)?null:first(data,['contractYears']));if(years!==null)contractTermMonths=years*12;}
  const legacy=isLegacyFinancialSnapshot(data);
  return Object.freeze({
+  historicalSnapshot:legacy,
   currency:String(data.currency||context.currency||'USD').toUpperCase(),
   contractTermMonths,
   annualCustomerBenefit:first(data,['annualBenefit','annualCustomerBenefit']),
@@ -30,7 +34,7 @@ function scenarioFinancialSummary(data={},context={}){
   oneTimeCosts:first(data,['otc','oneTimeCosts']),
   revenue:first(data,['revenue']),
   users:first(data,['users','userCount']),
-  modelVersion:first(data,['modelVersion']),
+  modelVersion:first(data,['modelVersion'])>0?first(data,['modelVersion']):null,
   scenarioVersion:present(context.scenarioVersion)?Number(context.scenarioVersion):null
  });
 }

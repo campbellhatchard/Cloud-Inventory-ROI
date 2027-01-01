@@ -98,5 +98,6 @@
     ,{"invariant":"Saved Scenarios renders each row's currency after a fresh fetch, preserving zero and unknown values","path":"test/v6957-ui1-calculator-presentation.test.js"}
     ,{"invariant":"Scenario list and version HTTP projections carry the saved native currency with the same monetary amounts","path":"test/routes.test.js"}
     ,{"invariant":"A Unicode customer name downloads a PS Turnover ZIP with a header-safe filename and intact saved attachments","path":"test/v6944-postgres-solution-fit-evidence.test.js"}
+    ,{"invariant":"ROI1 untagged saved financial authority, exact historical amounts, unknown model, verified driver trace and publication guard","path":"test/v6957-roi1-historical-authority.test.js"}
   ]
 }

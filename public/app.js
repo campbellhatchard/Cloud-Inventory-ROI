@@ -85,6 +85,7 @@ function normaliseRow(r) {
     dateISO:       r.updated_at,
     annualBenefit: r.annual_benefit == null ? null : Number(r.annual_benefit),
     year1Benefit: r.year1_benefit == null ? null : Number(r.year1_benefit),
+    historicalSnapshot: r.historical_financial_snapshot === true,
     modelVersion: r.model_version == null ? null : Number(r.model_version),
     roi:           r.roi == null ? null : Number(r.roi),
     npv3:          r.npv3 == null ? null : Number(r.npv3),
@@ -116,7 +117,7 @@ function normaliseRow(r) {
 }
 
 function isSavedLegacyEconomics(scenario) {
-  return scenario?.modelVersion>0&&scenario.modelVersion<28;
+  return scenario?.historicalSnapshot===true||(scenario?.modelVersion>0&&scenario.modelVersion<28);
 }
 
 function savedContractNpvLabel(scenario) {
@@ -358,7 +359,7 @@ function previewRoiModelUpgrade(){
   const legacy=snapshot||calcROI({...prior,modelVersion:Number(window._roiModelVersion)||27}),modern=calcROI({...prior,modelVersion:28});
   const currency=prior.currency||'USD',money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency,maximumFractionDigits:0}).format(Number(n)||0);
   const wrap=document.createElement('div');wrap.className='modal-overlay open';wrap.id='roiUpgradeModal';
-  wrap.innerHTML=`<div class="modal" role="dialog" aria-modal="true"><button class="modal-close" onclick="document.getElementById('roiUpgradeModal').remove()">✕</button><div class="modal-title">Preview ROI Model v2.8</div><p>This preview does not change the saved v2.7 record. Upgrading creates a new scenario version.</p><table style="width:100%;margin:14px 0"><tr><th></th><th>Saved v2.7</th><th>Preview v2.8</th></tr><tr><td>Annual benefit</td><td>${money(legacy.annualBenefit)}</td><td>${money(modern.annualBenefit)}</td></tr><tr><td>Contract ROI</td><td>${legacy.totalContractRoi==null?'Not available':Math.round(legacy.totalContractRoi)+'%'}</td><td>${modern.totalContractRoi==null?'Not available':Math.round(modern.totalContractRoi)+'%'}</td></tr></table><p style="font-size:12px;color:var(--gray-500)">v2.8 applies contribution-margin service economics, accuracy calibration, and governed overlap rules. Review assumptions before saving.</p><div class="btn-row"><button class="btn btn-ghost" onclick="document.getElementById('roiUpgradeModal').remove()">Keep v2.7</button><button class="btn btn-primary" onclick="confirmRoiModelUpgrade()">Create v2.8 version</button></div></div>`;
+  wrap.innerHTML=`<div class="modal" role="dialog" aria-modal="true"><button class="modal-close" onclick="document.getElementById('roiUpgradeModal').remove()">✕</button><div class="modal-title">Preview ROI Model v2.8</div><p>This preview does not change the saved historical record. Upgrading creates a new scenario version.</p><table style="width:100%;margin:14px 0"><tr><th></th><th>Saved historical revision</th><th>Preview v2.8</th></tr><tr><td>Annual benefit</td><td>${money(legacy.annualBenefit)}</td><td>${money(modern.annualBenefit)}</td></tr><tr><td>Contract ROI</td><td>${legacy.totalContractRoi==null?'Not available':Math.round(legacy.totalContractRoi)+'%'}</td><td>${modern.totalContractRoi==null?'Not available':Math.round(modern.totalContractRoi)+'%'}</td></tr></table><p style="font-size:12px;color:var(--gray-500)">v2.8 applies contribution-margin service economics, accuracy calibration, and governed overlap rules. Review assumptions before saving.</p><div class="btn-row"><button class="btn btn-ghost" onclick="document.getElementById('roiUpgradeModal').remove()">Keep saved revision</button><button class="btn btn-primary" onclick="confirmRoiModelUpgrade()">Create v2.8 version</button></div></div>`;
   document.body.appendChild(wrap);
 }
 function confirmRoiModelUpgrade(){document.getElementById('roiUpgradeModal')?.remove();window._roiModelVersion=28;refreshRoiModelUpgradeControl();recalc();saveScenario();}
@@ -486,8 +487,8 @@ function renderSavedLegacyEconomics(snapshot) {
   metric('lb-roi',roi);
   metric('lb-npv3',amount(totalContractNetBenefit));
   metric('lb-npv5',amount(totalContractNpv));
-  const values=[['Saved annual benefit',amount(annualBenefit)],['Saved year-one benefit',amount(year1Benefit)],
-    ['Contract NPV',amount(totalContractNpv)],['Three-year NPV',amount(npv3)],['Five-year NPV',amount(npv5)],
+  const values=[['ROI Model',snapshot.modelVersion==null?'Unknown':'v'+(snapshot.modelVersion/10).toFixed(1)],['Saved annual benefit',amount(annualBenefit)],['Saved year-one benefit',amount(year1Benefit)],
+    ['Contract term',snapshot.contractMonths==null?'Unavailable':snapshot.contractMonths+' months'],['Contract NPV',amount(totalContractNpv)],['Three-year NPV',amount(npv3)],['Five-year NPV',amount(npv5)],
     ['Contract ROI',roi]];
   const results=document.getElementById('roiGrid');
   if(results)results.innerHTML=values.map(([label,value])=>`<div class="result-card r-neu"><div class="r-label">${label}</div><div class="r-value">${value}</div></div>`).join('');
@@ -1076,7 +1077,7 @@ async function loadScenario(id, options = {}) {
     /* Finish any pending narrative write against the scenario being left
        before changing the active scenario id. */
     if (!options.discardWorkingChanges && window._calcScenarioId && typeof persistThreeWhys === 'function') {
-      await persistThreeWhys();
+      if (!await persistThreeWhys({onlyIfDirty:true})) { window._workspaceLoading=false; showToast('Narrative could not be saved. Retry or discard the pending edit.'); return false; }
     }
     const workspaceToken = options.workspaceToken || window.CIWorkspaceContext?.begin({
       customerId: options.customerId || null,
@@ -1092,7 +1093,7 @@ async function loadScenario(id, options = {}) {
        than a possibly stale in-memory copy from an earlier customer view. */
     const resp = await apiFetch('/api/scenarios/' + id);
     if (!workspaceCurrent()) return false;
-    if (!resp || !resp.ok) { window._workspaceLoading=false; showToast('Could not load scenario.'); return false; }
+    if (!resp || !resp.ok) { window._workspaceLoading=false; showToast('The requested saved revision is unavailable or access was denied.'); return false; }
     fullData = await resp.json();
     if (!workspaceCurrent()) return false;
     if (options.expectedCustomerId && String(fullData.customer_id || '') !== String(options.expectedCustomerId)) {
@@ -1124,7 +1125,7 @@ async function loadScenario(id, options = {}) {
       version: Number(fullData.version || scenario?.version || 1),
       isCurrent: fullData.is_current !== false,
       canSaveVersion: fullData.canSaveVersion === true,
-      savedLegacyEconomics: Number(inputs.modelVersion)>0&&Number(inputs.modelVersion)<28?normaliseRow(fullData):null
+      savedLegacyEconomics: isSavedLegacyEconomics(normaliseRow(fullData))?normaliseRow(fullData):null
     };
     const cid = (fullData && fullData.customer_id)
              || (scenario && scenario.customerId)
@@ -1157,6 +1158,7 @@ async function loadScenario(id, options = {}) {
     window.currentScenarioCustomerId = cid;
     window._sfSelectedCustomerId = cid;
     window._currentCustomerId = cid;
+    if (typeof refreshCalcScenarioPicker === 'function') refreshCalcScenarioPicker();
     if (workspaceToken && !window.CIWorkspaceContext?.commit(workspaceToken,{customerId:cid,scenarioId:id})) return false;
     window.persistActiveCustomerContext?.({id:cid,name:fullData.company||inputs.company||scenario?.company||''},id);
     if(cid&&(!window._activeCustomerMeta||window._activeCustomerMeta.id!==cid)){

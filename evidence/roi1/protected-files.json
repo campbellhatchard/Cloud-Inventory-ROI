@@ -1,0 +1,308 @@
+[
+  {
+    "path": "src/shared/roi-engine.js",
+    "baselineSha256": "50729c77c7cc8ad85d298465db0ec8bdb96292aa6c2b806638194332340b8851",
+    "candidateSha256": "50729c77c7cc8ad85d298465db0ec8bdb96292aa6c2b806638194332340b8851",
+    "identical": true
+  },
+  {
+    "path": "render.yaml",
+    "baselineSha256": "ea891b62f2f530ce34d001589e35333c269efc4ae83dbc38bcda4e44436e71cc",
+    "candidateSha256": "ea891b62f2f530ce34d001589e35333c269efc4ae83dbc38bcda4e44436e71cc",
+    "identical": true
+  },
+  {
+    "path": "package-lock.json",
+    "baselineSha256": "000312a9465a978a98d815fd06d1aa8065a830c8001a1f4f69f0908f9a953b58",
+    "candidateSha256": "000312a9465a978a98d815fd06d1aa8065a830c8001a1f4f69f0908f9a953b58",
+    "identical": true
+  },
+  {
+    "path": "src/exports/roi-assumptions-pdf.js",
+    "baselineSha256": "22cce5ef73ad21471721afb1cc626a2c9e20c724d2d355fdfed271be39b36668",
+    "candidateSha256": "22cce5ef73ad21471721afb1cc626a2c9e20c724d2d355fdfed271be39b36668",
+    "identical": true
+  },
+  {
+    "path": "src/authorization.js",
+    "baselineSha256": "e9aaee4a6fd5c803b8d9eafbbf7570eb9531dddc6dde84148232c233f1d032a7",
+    "candidateSha256": "e9aaee4a6fd5c803b8d9eafbbf7570eb9531dddc6dde84148232c233f1d032a7",
+    "identical": true
+  },
+  {
+    "path": "migrations/034_ai_coaching_preferences.sql",
+    "baselineSha256": "0c11cab62ee6db559bf1afaa6c57e6706cc3922c087e1b9c9701d2594a22c381",
+    "candidateSha256": "0c11cab62ee6db559bf1afaa6c57e6706cc3922c087e1b9c9701d2594a22c381",
+    "identical": true
+  },
+  {
+    "path": "migrations/014_update_help_content.sql",
+    "baselineSha256": "d663164442cbf27dca147e84a40d4d984784a6e1defca7687590e26e76ba58cc",
+    "candidateSha256": "d663164442cbf27dca147e84a40d4d984784a6e1defca7687590e26e76ba58cc",
+    "identical": true
+  },
+  {
+    "path": "migrations/043_customer_ownership_transfer.sql",
+    "baselineSha256": "906b631971382b1bfcdfdce205ebe057d18dc769606e673b4f043bf68820c2c2",
+    "candidateSha256": "906b631971382b1bfcdfdce205ebe057d18dc769606e673b4f043bf68820c2c2",
+    "identical": true
+  },
+  {
+    "path": "migrations/024_sales_manager_dashboard.sql",
+    "baselineSha256": "0bffa5f735b03bcbcbb4bd61ec5568adad23fba5c3c451476256880445557e61",
+    "candidateSha256": "0bffa5f735b03bcbcbb4bd61ec5568adad23fba5c3c451476256880445557e61",
+    "identical": true
+  },
+  {
+    "path": "migrations/029_value_validation_history.sql",
+    "baselineSha256": "149b2baea8cd99b06d2b508235eef93f2f9271d08332f31465db0485d87d5f44",
+    "candidateSha256": "149b2baea8cd99b06d2b508235eef93f2f9271d08332f31465db0485d87d5f44",
+    "identical": true
+  },
+  {
+    "path": "migrations/042_server_authoritative_value_application.sql",
+    "baselineSha256": "5233ee1699a6b85fb9843d04db0ea323c88a6009fe981cc305b34efd82c5c766",
+    "candidateSha256": "5233ee1699a6b85fb9843d04db0ea323c88a6009fe981cc305b34efd82c5c766",
+    "identical": true
+  },
+  {
+    "path": "migrations/003_repair_bootstrap_admin.sql",
+    "baselineSha256": "96b18f3ce24bae0d567d5c40599a69cbcb94948005be5caa2ede2e97b15abeca",
+    "candidateSha256": "96b18f3ce24bae0d567d5c40599a69cbcb94948005be5caa2ede2e97b15abeca",
+    "identical": true
+  },
+  {
+    "path": "migrations/016_field_inventory.sql",
+    "baselineSha256": "7711f66d47707f16d8ae9e53b4fbfe749bb2c329a048e7e0da3f349df4e73c31",
+    "candidateSha256": "7711f66d47707f16d8ae9e53b4fbfe749bb2c329a048e7e0da3f349df4e73c31",
+    "identical": true
+  },
+  {
+    "path": "migrations/025_buyer_evidence_governance.sql",
+    "baselineSha256": "a4c6ebdc4768fa654c22d2d38c3d0acf02b165c027a624d59ce7e0162d4e6640",
+    "candidateSha256": "a4c6ebdc4768fa654c22d2d38c3d0acf02b165c027a624d59ce7e0162d4e6640",
+    "identical": true
+  },
+  {
+    "path": "migrations/009_outcome_tracking.sql",
+    "baselineSha256": "dd70d7789d077e9a08c9faefd24421982162734339053059f2843fff709d5b71",
+    "candidateSha256": "dd70d7789d077e9a08c9faefd24421982162734339053059f2843fff709d5b71",
+    "identical": true
+  },
+  {
+    "path": "migrations/008_engagement_tracking.sql",
+    "baselineSha256": "9874d20540f3ddcca47224577d102a37e302db7597e0a93d24b7303cf026de1c",
+    "candidateSha256": "9874d20540f3ddcca47224577d102a37e302db7597e0a93d24b7303cf026de1c",
+    "identical": true
+  },
+  {
+    "path": "migrations/002_seed_data.sql",
+    "baselineSha256": "4ce9668b2b618ef14a47fc3e4b219eea2ae31853708fb751a5e87488c311fd44",
+    "candidateSha256": "4ce9668b2b618ef14a47fc3e4b219eea2ae31853708fb751a5e87488c311fd44",
+    "identical": true
+  },
+  {
+    "path": "migrations/040_jpp_scenario_integrity.sql",
+    "baselineSha256": "dba70e567ce45cd4c1349ebc551736d8a33def0375e648025e5ee26760b75397",
+    "candidateSha256": "dba70e567ce45cd4c1349ebc551736d8a33def0375e648025e5ee26760b75397",
+    "identical": true
+  },
+  {
+    "path": "migrations/001_initial_schema.sql",
+    "baselineSha256": "6209876387499f12870742e9ba847efcf2a191417a1f8f476d9479ba307438cb",
+    "candidateSha256": "6209876387499f12870742e9ba847efcf2a191417a1f8f476d9479ba307438cb",
+    "identical": true
+  },
+  {
+    "path": "migrations/018_discovery_submission.sql",
+    "baselineSha256": "e296d4c67eb4082df3361af57212694f11e8847d34af564c644b0f69fef38195",
+    "candidateSha256": "e296d4c67eb4082df3361af57212694f11e8847d34af564c644b0f69fef38195",
+    "identical": true
+  },
+  {
+    "path": "migrations/045_solution_fit_evidence_attachments.sql",
+    "baselineSha256": "51087b902619631c7d6f7dc1f5d3ebeecff3f3cb46635c00d2190b2eba630ca3",
+    "candidateSha256": "51087b902619631c7d6f7dc1f5d3ebeecff3f3cb46635c00d2190b2eba630ca3",
+    "identical": true
+  },
+  {
+    "path": "migrations/036_solution_fit_cross_account.sql",
+    "baselineSha256": "ed1084edeb834e25fcad699f1eda6fdb968d6670b6b208683a83a60286fb39af",
+    "candidateSha256": "ed1084edeb834e25fcad699f1eda6fdb968d6670b6b208683a83a60286fb39af",
+    "identical": true
+  },
+  {
+    "path": "migrations/032_competitive_intelligence.sql",
+    "baselineSha256": "280b6c1219394ad3900898732d818348e20884d7334d96df04840553cc80383d",
+    "candidateSha256": "280b6c1219394ad3900898732d818348e20884d7334d96df04840553cc80383d",
+    "identical": true
+  },
+  {
+    "path": "migrations/022_competitive_sources.sql",
+    "baselineSha256": "a2e83febea9696b08141c30225d61b9059ca742960ff3384b41e04a7c5f3e976",
+    "candidateSha256": "a2e83febea9696b08141c30225d61b9059ca742960ff3384b41e04a7c5f3e976",
+    "identical": true
+  },
+  {
+    "path": "migrations/021_prospect_adjustments.sql",
+    "baselineSha256": "4dca16e56b65f9b68089b5059c67d9950a17481beb014aa74a789e2f3ade50e0",
+    "candidateSha256": "4dca16e56b65f9b68089b5059c67d9950a17481beb014aa74a789e2f3ade50e0",
+    "identical": true
+  },
+  {
+    "path": "migrations/004_fix_admin_first_login.sql",
+    "baselineSha256": "a8b65fea48e8784a5251121d0cad7490331fcf04735c72496ca46ea1abd5dfb0",
+    "candidateSha256": "a8b65fea48e8784a5251121d0cad7490331fcf04735c72496ca46ea1abd5dfb0",
+    "identical": true
+  },
+  {
+    "path": "migrations/020_driver_resonance.sql",
+    "baselineSha256": "9630730dbdcef7387289ca30c325b051df3b5acfd1ddef89d3683cd9f8bb07e8",
+    "candidateSha256": "9630730dbdcef7387289ca30c325b051df3b5acfd1ddef89d3683cd9f8bb07e8",
+    "identical": true
+  },
+  {
+    "path": "migrations/031_cleanup_recovery.sql",
+    "baselineSha256": "e095f7f7601161217af704b147a5cd69436979e23904c22b9ee14c56dc788161",
+    "candidateSha256": "e095f7f7601161217af704b147a5cd69436979e23904c22b9ee14c56dc788161",
+    "identical": true
+  },
+  {
+    "path": "migrations/035_published_business_cases.sql",
+    "baselineSha256": "8ad5f6c86aaee9bacde3777f577f4486a5b86a3093d6f2e921f90d04f3df71bc",
+    "candidateSha256": "8ad5f6c86aaee9bacde3777f577f4486a5b86a3093d6f2e921f90d04f3df71bc",
+    "identical": true
+  },
+  {
+    "path": "migrations/044_admin_bulk_cleanup.sql",
+    "baselineSha256": "74e81840bf1f321d131cb3befd116210678027de94bc1b56fc2cfc7879cfa522",
+    "candidateSha256": "74e81840bf1f321d131cb3befd116210678027de94bc1b56fc2cfc7879cfa522",
+    "identical": true
+  },
+  {
+    "path": "migrations/026_buycycle_stages_2_7.sql",
+    "baselineSha256": "183b06d134a10425ef878dc96bd802d14f9106e49309a00dab200692f72338a4",
+    "candidateSha256": "183b06d134a10425ef878dc96bd802d14f9106e49309a00dab200692f72338a4",
+    "identical": true
+  },
+  {
+    "path": "migrations/037_rep_confirmed_value_provenance.sql",
+    "baselineSha256": "24547f82face78717507f6c13315a86222df930035a5062fab743fda128d93e1",
+    "candidateSha256": "24547f82face78717507f6c13315a86222df930035a5062fab743fda128d93e1",
+    "identical": true
+  },
+  {
+    "path": "migrations/039_sync_customer_field_inventory.sql",
+    "baselineSha256": "1c887acc1f0e0f6970544a1a662f3dd30674726929f09288339f9d179a5999ce",
+    "candidateSha256": "1c887acc1f0e0f6970544a1a662f3dd30674726929f09288339f9d179a5999ce",
+    "identical": true
+  },
+  {
+    "path": "migrations/033_competitive_intelligence_integrity.sql",
+    "baselineSha256": "e8cec7755d7f1b2e1e07e1e846dd31fb3c2f4467d4614c65da0d0b79d245f43c",
+    "candidateSha256": "e8cec7755d7f1b2e1e07e1e846dd31fb3c2f4467d4614c65da0d0b79d245f43c",
+    "identical": true
+  },
+  {
+    "path": "migrations/007_analytics_benchmarks.sql",
+    "baselineSha256": "93a4ccbac96dcb340d9d5fe46bfa87f55642f48a9af500a0cbee0a9892360b1b",
+    "candidateSha256": "93a4ccbac96dcb340d9d5fe46bfa87f55642f48a9af500a0cbee0a9892360b1b",
+    "identical": true
+  },
+  {
+    "path": "migrations/017_share_links_follow_latest.sql",
+    "baselineSha256": "87d2bbae3efbc7522a60f0502ca039d39745a80b94af1294fbc2a5a08b237d8a",
+    "candidateSha256": "87d2bbae3efbc7522a60f0502ca039d39745a80b94af1294fbc2a5a08b237d8a",
+    "identical": true
+  },
+  {
+    "path": "migrations/046_preserve_operational_transfer_timestamps.sql",
+    "baselineSha256": "a1364ff8135c5f30e5e9fb9985c02f8afeddcfbdb47310ba3a4e127ecb558933",
+    "candidateSha256": "a1364ff8135c5f30e5e9fb9985c02f8afeddcfbdb47310ba3a4e127ecb558933",
+    "identical": true
+  },
+  {
+    "path": "migrations/011_customers.sql",
+    "baselineSha256": "05c2aea000d4953f19dd07afcf5c5c581ad2789a9d4f86e154d719aa6894a1f1",
+    "candidateSha256": "05c2aea000d4953f19dd07afcf5c5c581ad2789a9d4f86e154d719aa6894a1f1",
+    "identical": true
+  },
+  {
+    "path": "migrations/006_add_solution.sql",
+    "baselineSha256": "f13894761d012f9db32a3e73497d99e3228bf22e76663b0713e130941277e177",
+    "candidateSha256": "f13894761d012f9db32a3e73497d99e3228bf22e76663b0713e130941277e177",
+    "identical": true
+  },
+  {
+    "path": "migrations/041_single_current_scenario.sql",
+    "baselineSha256": "0f44b9c8a95c2c6146b996f459c0c3b394abd773cd70d6faf992d62ec881e854",
+    "candidateSha256": "0f44b9c8a95c2c6146b996f459c0c3b394abd773cd70d6faf992d62ec881e854",
+    "identical": true
+  },
+  {
+    "path": "migrations/013_se_role.sql",
+    "baselineSha256": "8640a64af382ae3062a6a9a79e69a72e6251f333d59a038a05add49e7874bf69",
+    "candidateSha256": "8640a64af382ae3062a6a9a79e69a72e6251f333d59a038a05add49e7874bf69",
+    "identical": true
+  },
+  {
+    "path": "migrations/038_repair_scenario_customer_identity.sql",
+    "baselineSha256": "8481515975bddad8b2861afa6a4e0a5f815f8d566205f952d1d0fc1594a8dfe7",
+    "candidateSha256": "8481515975bddad8b2861afa6a4e0a5f815f8d566205f952d1d0fc1594a8dfe7",
+    "identical": true
+  },
+  {
+    "path": "migrations/012_handoffs.sql",
+    "baselineSha256": "033f4d670e5b5e3cfa8cbc5b03f1be4fbc79004e79cc18c5b80ee6380706ea19",
+    "candidateSha256": "033f4d670e5b5e3cfa8cbc5b03f1be4fbc79004e79cc18c5b80ee6380706ea19",
+    "identical": true
+  },
+  {
+    "path": "migrations/015_scenario_shares.sql",
+    "baselineSha256": "a375e993ff8d2725f5618c77f7ca98f415593bcf84cf6f3d6ec1616743f6f610",
+    "candidateSha256": "a375e993ff8d2725f5618c77f7ca98f415593bcf84cf6f3d6ec1616743f6f610",
+    "identical": true
+  },
+  {
+    "path": "migrations/023_map_groups.sql",
+    "baselineSha256": "061c956c1a9ab5dccc6d39eb59fb792ae26c4e91d54e46b1d2f03180ef42b9bd",
+    "candidateSha256": "061c956c1a9ab5dccc6d39eb59fb792ae26c4e91d54e46b1d2f03180ef42b9bd",
+    "identical": true
+  },
+  {
+    "path": "migrations/027_sales_teams_permissions.sql",
+    "baselineSha256": "382fe0c6377d61228fc30fa2f5d7d55dc05964ce588266bbd0e8ac108213fc90",
+    "candidateSha256": "382fe0c6377d61228fc30fa2f5d7d55dc05964ce588266bbd0e8ac108213fc90",
+    "identical": true
+  },
+  {
+    "path": "migrations/010_error_log.sql",
+    "baselineSha256": "ade7356f635a7ccecc76bd6c68de6b31faf3d4533088ae9e253304409d356a09",
+    "candidateSha256": "ade7356f635a7ccecc76bd6c68de6b31faf3d4533088ae9e253304409d356a09",
+    "identical": true
+  },
+  {
+    "path": "migrations/019_customers_soft_delete.sql",
+    "baselineSha256": "95917ceb237ac4aa893d628346816dc5f77dcf7dec063ea4af2083ace44eb18a",
+    "candidateSha256": "95917ceb237ac4aa893d628346816dc5f77dcf7dec063ea4af2083ace44eb18a",
+    "identical": true
+  },
+  {
+    "path": "migrations/005_maps_stakeholders.sql",
+    "baselineSha256": "263bdb7656b46cfd7d421a2a2b51493505ea8305f89cce4c90d64a1238213350",
+    "candidateSha256": "263bdb7656b46cfd7d421a2a2b51493505ea8305f89cce4c90d64a1238213350",
+    "identical": true
+  },
+  {
+    "path": "migrations/028_unified_buycycle_stage.sql",
+    "baselineSha256": "f9aeaaaae43e3c32d3f3932f24ac5dea1a7f39be5fde9de4f7e0c71595531580",
+    "candidateSha256": "f9aeaaaae43e3c32d3f3932f24ac5dea1a7f39be5fde9de4f7e0c71595531580",
+    "identical": true
+  },
+  {
+    "path": "migrations/030_prospect_evidence_integrity.sql",
+    "baselineSha256": "16b76f370a888e4c8566374a9480a06526a42d94e953bf3ae54db910b4d72377",
+    "candidateSha256": "16b76f370a888e4c8566374a9480a06526a42d94e953bf3ae54db910b4d72377",
+    "identical": true
+  }
+]

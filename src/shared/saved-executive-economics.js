@@ -11,14 +11,19 @@ function savedExecutiveEconomics(data,calculation){
  // the supported interpretation of those inputs. A matching total alone does
  // not establish how an older build allocated its value.
  const signature=drivers=>JSON.stringify(drivers.map(row=>[row?.formulaId,row?.annualValue,row?.counted]));
- const hasDriverTrace=Array.isArray(data.activeValueDrivers)
+ const hasDriverTrace=saved.modelVersion!==null&&Array.isArray(data.activeValueDrivers)
   && sameAmount(saved.annualCustomerBenefit,calculation.annualBenefit)
   && signature(data.activeValueDrivers)===signature(calculation.activeValueDrivers)
   && sameAmount(data.throughputSav,calculation.throughputSav);
- const hasContractTrace=Array.isArray(data.contractYears)&&data.contractYears.length>0
-  && JSON.stringify(data.contractYears.map(row=>[row?.months,row?.grossBenefit,row?.investment,row?.netBenefit]))
-    ===JSON.stringify(calculation.contractYears.map(row=>[row.months,row.grossBenefit,row.investment,row.netBenefit]))
+ const hasOverlapTrace=hasDriverTrace&&Array.isArray(data.overlapAdjustments)
+  && data.overlapAdjustments.length===calculation.overlapAdjustments.length
+  && calculation.overlapAdjustments.every(expected=>{const actual=data.overlapAdjustments.find(row=>row?.pool===expected.pool);return actual&&actual.countedValue===expected.countedValue&&actual.removedValue===expected.removedValue&&actual.method===expected.method&&Object.keys(expected.candidateValues).every(key=>actual.candidateValues?.[key]===expected.candidateValues[key]);});
+ const hasContractTrace=saved.modelVersion!==null&&Array.isArray(data.contractYears)&&data.contractYears.length>0
+  && data.contractYears.every((row,i)=>calculation.contractYears[i]&&Object.keys(calculation.contractYears[i]).every(key=>row?.[key]===calculation.contractYears[i][key]))
+  && data.contractYears.length===calculation.contractYears.length
   && saved.contractTermMonths===calculation.contractMonths
+  && sameAmount(saved.NPV,calculation.totalContractNpv)
+  && sameAmount(saved.contractROI,calculation.totalContractRoi)
   && sameAmount(saved.totalContractBenefit,calculation.totalContractBenefit)
   && sameAmount(saved.modeledCustomerInvestment,calculation.totalContractInvestment)
   && sameAmount(saved.netEconomicBenefit,calculation.totalContractNetBenefit);
@@ -30,8 +35,10 @@ function savedExecutiveEconomics(data,calculation){
    totalContractNetBenefit:saved.netEconomicBenefit,totalContractRoi:saved.contractROI,
    totalContractNpv:saved.NPV,contractPayback:saved.paybackMonths,
    contractMonths:saved.contractTermMonths,contractYearCount:saved.contractTermMonths==null?null:Math.ceil(saved.contractTermMonths/12),
-   contractYears:hasContractTrace?calculation.contractYears:[],
-   activeValueDrivers:hasDriverTrace?calculation.activeValueDrivers:[],throughputSav:hasDriverTrace?calculation.throughputSav:0
+   contractYears:hasContractTrace?data.contractYears:[],
+   activeValueDrivers:hasDriverTrace?data.activeValueDrivers:[],throughputSav:hasDriverTrace?data.throughputSav:0,
+   overlapAdjustments:hasOverlapTrace?data.overlapAdjustments:[],
+   npv3:saved.threeYearNpv,npv5:saved.fiveYearNpv,roi:null,payback:saved.paybackMonths
   }
  };
 }

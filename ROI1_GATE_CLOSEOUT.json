@@ -1,0 +1,511 @@
+{
+  "candidate": "v6.9.57-ROI1",
+  "applicationVersion": "6.9.57",
+  "sourceGateRun": "RELEASE_GATE_RESULTS_v6.9.57.json",
+  "sourceGateSha256": "b4b4bd7d6aa2e401efe2c49c6fd737fdf8566c5d399f2bc37d53b1dd3a198647",
+  "method": "Final passing result of each mandatory gate; original release runner retained unmodified; complete npm test rerun passed after static assertion correction and correct headless browser environment. All application execution inputs matched across gate and full suite trees at closeout.",
+  "mandatoryGateCounts": {
+    "pass": 40,
+    "fail": 0,
+    "skip": 0,
+    "notTested": 0
+  },
+  "optionalInfrastructure": {
+    "R2": {
+      "suitesNotTested": 2
+    },
+    "liveRender": "NOT TESTED \u2014 awaiting owner deployment",
+    "realProvider": "NOT TESTED \u2014 local contract/fallback regression only"
+  },
+  "gates": [
+    {
+      "name": "production-dependencies",
+      "command": "npm ci --omit=dev --no-audit --no-fund",
+      "result": "PASS",
+      "executed": true,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "notTested": 0,
+      "exitCode": 0
+    },
+    {
+      "name": "database-migrations",
+      "command": "npm run migrate",
+      "result": "PASS",
+      "executed": true,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "notTested": 0,
+      "exitCode": 0
+    },
+    {
+      "name": "postgres-integration",
+      "command": "npm run test:postgres",
+      "result": "PASS",
+      "executed": true,
+      "passed": 84,
+      "failed": 0,
+      "skipped": 0,
+      "notTested": 0,
+      "exitCode": 0
+    },
+    {
+      "name": "r2-integration",
+      "command": "npm run test:r2",
+      "result": "NOT TESTED",
+      "executed": false,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "notTested": 1,
+      "exitCode": null
+    },
+    {
+      "name": "full-test-suite",
+      "command": "npm test",
+      "result": "PASS",
+      "executed": true,
+      "passed": 872,
+      "failed": 0,
+      "skipped": 0,
+      "notTested": 0,
+      "exitCode": 0,
+      "originalRunnerResult": "FAIL",
+      "originalRunnerPassed": 871,
+      "originalRunnerFailed": 1,
+      "passingEvidence": "evidence/roi1/full-suite-final-retry.log",
+      "passingEvidenceSha256": "abf2b5f1c7b7e685461423781cb71a09408e1e808b294b02e3716b9035f2fe79"
+    },
+    {
+      "name": "my-deals",
+      "command": "node --test test/v6956-my-deals.test.js",
+      "result": "PASS",
+      "executed": true,
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "notTested": 0,
+      "exitCode": 0
+    },
+    {
+      "name": "ui1-calculator-presentation",
+      "command": "node --test test/v6957-ui1-calculator-presentation.test.js",
+      "result": "PASS",
+      "executed": true,
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "notTested": 0,
+      "exitCode": 0
+    },
+    {
+      "name": "rc4-calculator-save",
+      "command": "node --test test/v6957-rc4-calculator-save.test.js",
+      "result": "PASS",
+      "executed": true,
+      "passed": 14,
+      "failed": 0,
+      "skipped": 0,
+      "notTested": 0,
+      "exitCode": 0
+    },
+    {
+      "name": "christie-portfolio",
+      "command": "node --test test/v6957-portfolio-coach.test.js",
+      "result": "PASS",
+      "executed": true,
+      "passed": 33,
+      "failed": 0,
+      "skipped": 0,
+      "notTested": 0,
+      "exitCode": 0
+    },
+    {
+      "name": "v6954-buyer-evidence-proposal-alignment",
+      "command": "npm run test:v6954",
+      "result": "PASS",
+      "executed": true,
+      "passed": 90,
+      "failed": 0,
+      "skipped": 0,
+      "notTested": 0,
+      "exitCode": 0
+    },
+    {
+      "name": "v6953-jpp-date-boundary",
+      "command": "npm run test:v6953",
+      "result": "PASS",
+      "executed": true,
+      "passed": 61,
+      "failed": 0,
+      "skipped": 0,
+      "notTested": 0,
+      "exitCode": 0
+    },
+    {
+      "name": "v6952-jpp-date-only",
+      "command": "npm run test:v6952",
+      "result": "PASS",
+      "executed": true,
+      "passed": 54,
+      "failed": 0,
+      "skipped": 0,
+      "notTested": 0,
+      "exitCode": 0
+    },
+    {
+      "name": "v6951-jpp-capability",
+      "command": "npm run test:v6951",
+      "result": "PASS",
+      "executed": true,
+      "passed": 48,
+      "failed": 0,
+      "skipped": 0,
+      "notTested": 0,
+      "exitCode": 0
+    },
+    {
+      "name": "v6950-production-integrity",
+      "command": "npm run test:v6950",
+      "result": "PASS",
+      "executed": true,
+      "passed": 141,
+      "failed": 0,
+      "skipped": 0,
+      "notTested": 0,
+      "exitCode": 0
+    },
+    {
+      "name": "v6949-solution-fit-header-sync",
+      "command": "npm run test:v6949",
+      "result": "PASS",
+      "executed": true,
+      "passed": 140,
+      "failed": 0,
+      "skipped": 0,
+      "notTested": 0,
+      "exitCode": 0
+    },
+    {
+      "name": "v6948-executive-narrative-authority",
+      "command": "npm run test:v6948",
+      "result": "PASS",
+      "executed": true,
+      "passed": 105,
+      "failed": 0,
+      "skipped": 0,
+      "notTested": 0,
+      "exitCode": 0
+    },
+    {
+      "name": "v6947-corrective-release",
+      "command": "npm run test:v6947",
+      "result": "PASS",
+      "executed": true,
+      "passed": 206,
+      "failed": 0,
+      "skipped": 0,
+      "notTested": 0,
+      "exitCode": 0
+    },
+    {
+      "name": "v6946-release-stabilization",
+      "command": "npm run test:v6946",
+      "result": "PASS",
+      "executed": true,
+      "passed": 200,
+      "failed": 0,
+      "skipped": 0,
+      "notTested": 0,
+      "exitCode": 0
+    },
+    {
+      "name": "v6945-ps-turnover-evidence",
+      "command": "npm run test:v6945",
+      "result": "PASS",
+      "executed": true,
+      "passed": 181,
+      "failed": 0,
+      "skipped": 0,
+      "notTested": 0,
+      "exitCode": 0
+    },
+    {
+      "name": "v6944-solution-fit-evidence",
+      "command": "npm run test:v6944",
+      "result": "PASS",
+      "executed": true,
+      "passed": 138,
+      "failed": 0,
+      "skipped": 0,
+      "notTested": 0,
+      "exitCode": 0
+    },
+    {
+      "name": "v6943-live-regression-corrections",
+      "command": "npm run test:v6943",
+      "result": "PASS",
+      "executed": true,
+      "passed": 141,
+      "failed": 0,
+      "skipped": 0,
+      "notTested": 0,
+      "exitCode": 0
+    },
+    {
+      "name": "v6942-solution-fit-inventory-ui",
+      "command": "npm run test:v6942",
+      "result": "PASS",
+      "executed": true,
+      "passed": 164,
+      "failed": 0,
+      "skipped": 0,
+      "notTested": 0,
+      "exitCode": 0
+    },
+    {
+      "name": "v6941-solution-fit-workflow-stabilization",
+      "command": "npm run test:v6941",
+      "result": "PASS",
+      "executed": true,
+      "passed": 158,
+      "failed": 0,
+      "skipped": 0,
+      "notTested": 0,
+      "exitCode": 0
+    },
+    {
+      "name": "v6939-solution-fit-guided-workflow",
+      "command": "npm run test:v6939",
+      "result": "PASS",
+      "executed": true,
+      "passed": 85,
+      "failed": 0,
+      "skipped": 0,
+      "notTested": 0,
+      "exitCode": 0
+    },
+    {
+      "name": "v6938-roi-assumptions-corrections",
+      "command": "npm run test:v6938",
+      "result": "PASS",
+      "executed": true,
+      "passed": 49,
+      "failed": 0,
+      "skipped": 0,
+      "notTested": 0,
+      "exitCode": 0
+    },
+    {
+      "name": "v6937-roi-assumptions-results",
+      "command": "npm run test:v6937",
+      "result": "PASS",
+      "executed": true,
+      "passed": 121,
+      "failed": 0,
+      "skipped": 0,
+      "notTested": 0,
+      "exitCode": 0
+    },
+    {
+      "name": "v6936-admin-bulk-cleanup",
+      "command": "npm run test:v6936",
+      "result": "PASS",
+      "executed": true,
+      "passed": 108,
+      "failed": 0,
+      "skipped": 0,
+      "notTested": 0,
+      "exitCode": 0
+    },
+    {
+      "name": "v6935-customer-ownership-transfer",
+      "command": "npm run test:v6935",
+      "result": "PASS",
+      "executed": true,
+      "passed": 89,
+      "failed": 0,
+      "skipped": 0,
+      "notTested": 0,
+      "exitCode": 0
+    },
+    {
+      "name": "v6934-customer-alert-workflow",
+      "command": "npm run test:v6934",
+      "result": "PASS",
+      "executed": true,
+      "passed": 71,
+      "failed": 0,
+      "skipped": 0,
+      "notTested": 0,
+      "exitCode": 0
+    },
+    {
+      "name": "v6933-proposal-pdf-timeout-correction",
+      "command": "npm run test:v6933",
+      "result": "PASS",
+      "executed": true,
+      "passed": 39,
+      "failed": 0,
+      "skipped": 0,
+      "notTested": 0,
+      "exitCode": 0
+    },
+    {
+      "name": "v6932-prospect-evidence-count-consistency",
+      "command": "npm run test:v6932",
+      "result": "PASS",
+      "executed": true,
+      "passed": 51,
+      "failed": 0,
+      "skipped": 0,
+      "notTested": 0,
+      "exitCode": 0
+    },
+    {
+      "name": "v6931-final-two-defects",
+      "command": "npm run test:v6931",
+      "result": "PASS",
+      "executed": true,
+      "passed": 99,
+      "failed": 0,
+      "skipped": 0,
+      "notTested": 0,
+      "exitCode": 0
+    },
+    {
+      "name": "v6930-server-authoritative-prospect-values",
+      "command": "npm run test:v6930",
+      "result": "PASS",
+      "executed": true,
+      "passed": 31,
+      "failed": 0,
+      "skipped": 0,
+      "notTested": 0,
+      "exitCode": 0
+    },
+    {
+      "name": "production-locks",
+      "command": "npm run test:production-locks",
+      "result": "PASS",
+      "executed": true,
+      "passed": 518,
+      "failed": 0,
+      "skipped": 0,
+      "notTested": 0,
+      "exitCode": 0
+    },
+    {
+      "name": "routes",
+      "command": "npm run test:routes",
+      "result": "PASS",
+      "executed": true,
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0,
+      "notTested": 0,
+      "exitCode": 0
+    },
+    {
+      "name": "brand-tests",
+      "command": "npm run test:brand",
+      "result": "PASS",
+      "executed": true,
+      "passed": 19,
+      "failed": 0,
+      "skipped": 0,
+      "notTested": 0,
+      "exitCode": 0
+    },
+    {
+      "name": "lineage",
+      "command": "node scripts/check-release-lineage.js",
+      "result": "PASS",
+      "executed": true,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "notTested": 0,
+      "exitCode": 0
+    },
+    {
+      "name": "active-output-audit",
+      "command": "node scripts/audit-active-output-paths.js",
+      "result": "PASS",
+      "executed": true,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "notTested": 0,
+      "exitCode": 0
+    },
+    {
+      "name": "brand-assets",
+      "command": "node scripts/generate-brand-assets.js --check",
+      "result": "PASS",
+      "executed": true,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "notTested": 0,
+      "exitCode": 0
+    },
+    {
+      "name": "application-knowledge",
+      "command": "node scripts/generate-application-knowledge.js --check",
+      "result": "PASS",
+      "executed": true,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "notTested": 0,
+      "exitCode": 0
+    },
+    {
+      "name": "active-output-runtime-matrix",
+      "command": "node --test test/output-runtime-matrix.test.js",
+      "result": "PASS",
+      "executed": true,
+      "passed": 30,
+      "failed": 0,
+      "skipped": 0,
+      "notTested": 0,
+      "exitCode": 0
+    }
+  ],
+  "browserEvidence": {
+    "historicalRevisionWorkflow": {
+      "pass": 2,
+      "fail": 0,
+      "skip": 0,
+      "notTested": 0
+    },
+    "versionComparison": {
+      "pass": 1,
+      "fail": 0,
+      "skip": 0,
+      "notTested": 0
+    },
+    "negativeRevisionChecks": {
+      "pass": 2,
+      "fail": 0,
+      "skip": 0,
+      "notTested": 0
+    },
+    "taggedAndCurrencyControls": {
+      "pass": 6,
+      "fail": 0,
+      "skip": 0,
+      "notTested": 0
+    },
+    "ui5FirstRefreshAndFailedSave": {
+      "pass": 3,
+      "fail": 0,
+      "skip": 0,
+      "notTested": 0
+    }
+  },
+  "status": "Mandatory local gates passed; not a production readiness or live sign-off"
+}

@@ -602,7 +602,7 @@ async function shareBusinessCase(savedScenarioId) {
   if(!savedScenarioId&&!window._calcScenarioId)return showToast('Save and select the exact scenario version before publishing.');
   if(!savedScenarioId&&typeof persistThreeWhys==='function'){
     saveThreeWhys({persist:false});
-    if(!await persistThreeWhys())return showToast('Wait for the narrative save to finish, then retry publishing.');
+    if(!await persistThreeWhys({onlyIfDirty:true}))return showToast('Wait for the narrative save to finish, then retry publishing.');
   }
   const scenarioId=savedScenarioId||window._calcScenarioId;
   let reviewAcknowledged=false;

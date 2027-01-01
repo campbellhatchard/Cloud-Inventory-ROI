@@ -72,7 +72,14 @@ test('REG-6945-04 completed evidence leaves the local queue and cannot be upload
 
 test('REG-6945-05 legacy scenario financial summary preserves authoritative values and null semantics',()=>{
  const legacy=scenarioFinancialSummary({currency:'USD',annualBenefit:21200000,contractTermMonths:36,roi:810,npv5:40348000,netBenefit:31800000,paybackFromSigning:8,invest:900000},{scenarioVersion:2});
- assert.deepEqual({term:legacy.contractTermMonths,roi:legacy.contractROI,npv:legacy.NPV,npv5:legacy.fiveYearNpv,net:legacy.netEconomicBenefit,payback:legacy.paybackMonths},{term:36,roi:810,npv:null,npv5:40348000,net:31800000,payback:8});
+ // ROI1: an untagged result cannot inherit an unsupported contract interpretation
+ // from generic raw legacy fields. A stored term alone is not proof of contract ROI.
+ assert.deepEqual({term:legacy.contractTermMonths,roi:legacy.contractROI,npv:legacy.NPV,npv5:legacy.fiveYearNpv,net:legacy.netEconomicBenefit,payback:legacy.paybackMonths},{term:36,roi:null,npv:null,npv5:40348000,net:null,payback:null});
+ assert.equal(legacy.historicalSnapshot,true);assert.equal(legacy.modelVersion,null);
+ const explicit=scenarioFinancialSummary({annualBenefit:21200000,contractTermMonths:36,totalContractRoi:810,totalContractNetBenefit:31800000,contractPayback:8,npv5:40348000});
+ assert.deepEqual({term:explicit.contractTermMonths,roi:explicit.contractROI,npv:explicit.NPV,npv5:explicit.fiveYearNpv,net:explicit.netEconomicBenefit,payback:explicit.paybackMonths},{term:36,roi:810,npv:null,npv5:40348000,net:31800000,payback:8});
+ const modern=scenarioFinancialSummary({modelVersion:28,roi:810,netBenefit:31800000,paybackFromSigning:8});
+ assert.deepEqual({roi:modern.contractROI,net:modern.netEconomicBenefit,payback:modern.paybackMonths},{roi:810,net:31800000,payback:8});
  const absent=scenarioFinancialSummary({annualBenefit:0});assert.equal(absent.annualCustomerBenefit,0);assert.equal(absent.contractROI,null);assert.equal(absent.NPV,null);assert.equal(absent.paybackMonths,null);
  const routes=read('src/routes/scenarios.js'),app=read('public/app.js');assert.match(routes,/scenarioFinancialSummary\(financialSource/);assert.doesNotMatch(app,/annualBenefit:\s*parseFloat\(r\.annual_benefit\)\s*\|\|\s*0/);
 });

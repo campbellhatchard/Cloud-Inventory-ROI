@@ -166,8 +166,8 @@ test('executive Three Whys autosave to the active scenario and AI output saves i
   assert.match(narrative, /threeWhysMeta/);
   assert.match(narrative, /\/api\/scenarios\/.*\/narrative/);
   assert.match(narrative, /await persistThreeWhys\(\)/);
-  assert.match(app, /await persistThreeWhys\(\)/);
-  assert.match(clientApi, /await window\.persistThreeWhys\(\)/);
+  assert.match(app, /await persistThreeWhys\(\{onlyIfDirty:true\}\)/);
+  assert.match(clientApi, /await window\.persistThreeWhys\(\{onlyIfDirty:true\}\)/);
   assert.match(scenarioRoutes, /router\.patch\('\/:id\/narrative'/);
   assert.match(scenarioRoutes, /current_target AS/);
   assert.match(scenarioRoutes, /SET data = s\.data \|\| \$1::jsonb, updated_at = NOW\(\)/);

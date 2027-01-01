@@ -113,7 +113,7 @@
     /* Narrative edits autosave independently from full scenario versioning.
        Wait for the final write while the authenticated session is still valid. */
     if (typeof window.persistThreeWhys === 'function') {
-      try { await window.persistThreeWhys(); } catch(e) {}
+      try { await window.persistThreeWhys({onlyIfDirty:true}); } catch(e) {}
     }
     if (typeof window.clearCalcDirty === 'function') window.clearCalcDirty();
     try {
